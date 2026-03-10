@@ -347,10 +347,10 @@
     "timeToTog": "الوقت إلى TOG",
     "togToTime": "TOG إلى الوقت",
     "visibleDays": "الأيام المرئية",
-    "monthlyTotal": "TOG (المجموع الشهري)",
-    "monthlyAvg": "TOG (المعدل الشهري)",
+    "monthlyTotal": "TOG (مليون دينار)",
+    "monthlyAvg": "المتوسط ​​الشهري",
     "jumpToToday": "الانتقال إلى اليوم",
-    "wkAvg": "معدل أسبوعي",
+    "wkAvg": "متوسط ​​الأسبوع",
     "total": "المجموع",
     "calcFirst": "احسب أولاً!",
     "inserted": "تم الإدراج!",
@@ -368,6 +368,8 @@
     "dataConverterPlaceholder": "الصق بياناتك الأولية هنا... على سبيل المثال.\nيوليو 2025\n1\n5.67 ساعة\nضمان الجودة...",
     "convertData": "تحويل البيانات",
     "downloadJson": "تحميل جيسون",
-    "restoreDirectly": "قم بالاستعادة مباشرة إلى TOGtracker"
+    "restoreDirectly": "قم بالاستعادة مباشرة إلى TOGtracker",
+    "expectedPerDay": "المتوقع / اليوم",
+    "pasteTip": "لصق في الخلايا مع"
   }
 }

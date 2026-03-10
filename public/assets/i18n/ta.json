@@ -347,10 +347,10 @@
     "timeToTog": "நேரம் TOGக்கு",
     "togToTime": "TOG நேரத்திற்கு",
     "visibleDays": "தெரியும் நாட்கள்",
-    "monthlyTotal": "TOG (மாதாந்திர மொத்தம்)",
-    "monthlyAvg": "TOG (மாதாந்திர சராசரி)",
+    "monthlyTotal": "TOG (MTD)",
+    "monthlyAvg": "மாதாந்திர சராசரி",
     "jumpToToday": "இன்றுக்கு செல்",
-    "wkAvg": "வாராந்திர சராசரி",
+    "wkAvg": "Wk சராசரி",
     "total": "மொத்தம்",
     "calcFirst": "முதலில் கணக்கிடுங்கள்!",
     "inserted": "செருகப்பட்டது!",
@@ -368,6 +368,8 @@
     "dataConverterPlaceholder": "உங்கள் மூலத் தரவை இங்கே ஒட்டவும்... எ.கா.\nஜூலை 2025\n1\n5.67 மணி\nQA...",
     "convertData": "தரவை மாற்றவும்",
     "downloadJson": "JSON ஐப் பதிவிறக்கவும்",
-    "restoreDirectly": "நேரடியாக TOGtracker இல் மீட்டமைக்கவும்"
+    "restoreDirectly": "நேரடியாக TOGtracker இல் மீட்டமைக்கவும்",
+    "expectedPerDay": "எதிர்பார்க்கப்பட்டது / நாள்",
+    "pasteTip": "உடன் செல்களில் ஒட்டவும்"
   }
 }

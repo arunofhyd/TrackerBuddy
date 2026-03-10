@@ -347,8 +347,8 @@
     "timeToTog": "时间转 TOG",
     "togToTime": "TOG 转时间",
     "visibleDays": "可见天数",
-    "monthlyTotal": "TOG (月总计)",
-    "monthlyAvg": "TOG (月平均)",
+    "monthlyTotal": "TOG (MTD)",
+    "monthlyAvg": "每月平均",
     "jumpToToday": "跳到今天",
     "wkAvg": "周平均",
     "total": "总计",
@@ -368,6 +368,8 @@
     "dataConverterPlaceholder": "将您的原始数据粘贴到此处...例如\n2025 年 7 月\n1\n5.67小时\n质量保证...",
     "convertData": "转换数据",
     "downloadJson": "下载 JSON",
-    "restoreDirectly": "直接恢复到 TOGtracker"
+    "restoreDirectly": "直接恢复到 TOGtracker",
+    "expectedPerDay": "预计/天",
+    "pasteTip": "粘贴到单元格中"
   }
 }

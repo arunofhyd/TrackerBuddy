@@ -347,10 +347,10 @@
     "timeToTog": "ZEIT ZU TOG",
     "togToTime": "TOG ZU ZEIT",
     "visibleDays": "Sichtbare Tage",
-    "monthlyTotal": "TOG (Monatssumme)",
-    "monthlyAvg": "TOG (Monatsdurchschnitt)",
+    "monthlyTotal": "TOG (MTD)",
+    "monthlyAvg": "Monatlicher Durchschn",
     "jumpToToday": "Zu Heute springen",
-    "wkAvg": "Wochenschnitt",
+    "wkAvg": "Durchschn. Woche",
     "total": "Gesamt",
     "calcFirst": "Zuerst berechnen!",
     "inserted": "Eingefügt!",
@@ -368,6 +368,8 @@
     "dataConverterPlaceholder": "Fügen Sie hier Ihre Rohdaten ein... z.B.\nJuli 2025\n1\n5,67 Std\nQualitätssicherung...",
     "convertData": "Daten konvertieren",
     "downloadJson": "Laden Sie JSON herunter",
-    "restoreDirectly": "Direkt in TOGtracker wiederherstellen"
+    "restoreDirectly": "Direkt in TOGtracker wiederherstellen",
+    "expectedPerDay": "ERWARTET / TAG",
+    "pasteTip": "In Zellen einfügen mit"
   }
 }
