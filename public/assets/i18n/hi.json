@@ -347,10 +347,10 @@
     "timeToTog": "समय से TOG",
     "togToTime": "TOG से समय",
     "visibleDays": "दृश्यमान दिन",
-    "monthlyTotal": "TOG (मासिक योग)",
-    "monthlyAvg": "TOG (मासिक औसत)",
+    "monthlyTotal": "मासिक कुल",
+    "monthlyAvg": "मासिक औसत",
     "jumpToToday": "आज पर जाएं",
-    "wkAvg": "साप्ताहिक औसत",
+    "wkAvg": "सप्ताह औसत",
     "total": "योग",
     "calcFirst": "पहले गणना करें!",
     "inserted": "डाला गया!",
@@ -368,6 +368,8 @@
     "dataConverterPlaceholder": "अपना कच्चा डेटा यहां चिपकाएं... उदा.\nजुलाई 2025\n1\n5.67 घंटा\nप्रश्नोत्तरी...",
     "convertData": "डेटा कनवर्ट करें",
     "downloadJson": "JSON डाउनलोड करें",
-    "restoreDirectly": "सीधे TOGtracker में पुनर्स्थापित करें"
+    "restoreDirectly": "सीधे TOGtracker में पुनर्स्थापित करें",
+    "expectedPerDay": "अपेक्षित/दिन",
+    "pasteTip": "के साथ कोशिकाओं में चिपकाएँ"
   }
 }

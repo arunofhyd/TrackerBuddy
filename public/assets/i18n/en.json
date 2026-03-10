@@ -352,8 +352,8 @@
     "timeToTog": "TIME TO TOG",
     "togToTime": "TOG TO TIME",
     "visibleDays": "Visible Days",
-    "monthlyTotal": "TOG (Monthly Total)",
-    "monthlyAvg": "TOG (Monthly Avg)",
+    "monthlyTotal": "Monthly Total",
+    "monthlyAvg": "Monthly Avg",
     "jumpToToday": "Jump to Today",
     "wkAvg": "Wk Avg",
     "total": "Total",
@@ -373,6 +373,8 @@
     "dataConverterPlaceholder": "Paste your raw data here... e.g.\nJuly 2025\n1\n5.67hr\nQA...",
     "convertData": "Convert Data",
     "downloadJson": "Download JSON",
-    "restoreDirectly": "Restore directly into TOGtracker"
+    "restoreDirectly": "Restore directly into TOGtracker",
+    "expectedPerDay": "EXPECTED / DAY",
+    "pasteTip": "Paste into cells with"
   }
 }

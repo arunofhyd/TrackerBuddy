@@ -347,10 +347,10 @@
     "timeToTog": "เวลาเป็น TOG",
     "togToTime": "TOG เป็นเวลา",
     "visibleDays": "วันที่มองเห็น",
-    "monthlyTotal": "TOG (รวมรายเดือน)",
-    "monthlyAvg": "TOG (เฉลี่ยรายเดือน)",
+    "monthlyTotal": "ยอดรวมรายเดือน",
+    "monthlyAvg": "เฉลี่ยรายเดือน",
     "jumpToToday": "ไปที่วันนี้",
-    "wkAvg": "เฉลี่ยต่อสัปดาห์",
+    "wkAvg": "สัปดาห์เฉลี่ย",
     "total": "รวม",
     "calcFirst": "คำนวณก่อน!",
     "inserted": "แทรกแล้ว!",
@@ -368,6 +368,8 @@
     "dataConverterPlaceholder": "วางข้อมูลดิบของคุณที่นี่... เช่น\nกรกฎาคม 2025\n1\n5.67น\nประกันคุณภาพ...",
     "convertData": "แปลงข้อมูล",
     "downloadJson": "ดาวน์โหลด JSON",
-    "restoreDirectly": "กู้คืนโดยตรงไปยัง TOGtracker"
+    "restoreDirectly": "กู้คืนโดยตรงไปยัง TOGtracker",
+    "expectedPerDay": "ที่คาดหวัง / วัน",
+    "pasteTip": "วางลงในเซลล์ด้วย"
   }
 }

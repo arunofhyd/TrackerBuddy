@@ -291,15 +291,20 @@
                 </button>
             </div>
 
-            <div class="flex gap-6 items-center bg-slate-50 dark:bg-slate-800/50 px-5 py-2 rounded-lg border border-slate-100 dark:border-slate-800 md:justify-self-end">
+            <div class="flex gap-4 items-center bg-slate-50 dark:bg-slate-800/50 px-4 py-2 rounded-lg border border-slate-100 dark:border-slate-800 md:justify-self-end">
+                <div class="text-center md:text-right flex flex-col items-center md:items-end gap-1">
+                    <label for="tog-expectedDaily" class="block text-[9px] uppercase font-bold text-slate-400 cursor-pointer" data-i18n="tog.expectedPerDay">Expected / Day</label>
+                    <input type="number" id="tog-expectedDaily" class="w-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded px-1 py-0.5 text-center text-sm font-bold focus:ring-1 focus:ring-blue-500 focus:outline-none" value="5.2" step="0.1">
+                </div>
+                <div class="w-px h-8 bg-slate-200 dark:bg-slate-700"></div>
                 <div class="text-center md:text-right">
-                    <span class="block text-[9px] uppercase font-bold text-slate-400" data-i18n="tog.monthlyTotal">TOG (Monthly Total)</span>
+                    <span class="block text-[9px] uppercase font-bold text-slate-400" data-i18n="tog.monthlyTotal">Monthly Total</span>
                     <span id="tog-monthTotal" class="text-lg font-bold text-slate-900 dark:text-white leading-none">0.0</span>
                 </div>
                 <div class="w-px h-8 bg-slate-200 dark:bg-slate-700"></div>
                 <div class="text-center md:text-right">
-                    <span class="block text-[9px] uppercase font-bold text-slate-400" data-i18n="tog.monthlyAvg">TOG (Monthly Avg)</span>
-                    <span id="tog-monthAvg" class="text-lg font-bold text-blue-600 dark:text-blue-400 leading-none">0.0</span>
+                    <span class="block text-[9px] uppercase font-bold text-slate-400" data-i18n="tog.monthlyAvg">Monthly Avg</span>
+                    <div id="tog-monthAvg" class="text-lg font-bold leading-none flex items-baseline justify-center md:justify-end gap-1">0.0</div>
                 </div>
             </div>
         </div>
@@ -332,9 +337,15 @@
             </div>
 
             <!-- Memory (Center) -->
-            <div class="bg-white border border-slate-200 dark:bg-slate-900 dark:border-slate-800 p-4 rounded-xl shadow-sm flex flex-col items-center justify-center">
+            <div class="bg-white border border-slate-200 dark:bg-slate-900 dark:border-slate-800 p-4 rounded-xl shadow-sm flex flex-col items-center justify-center relative group">
                 <span class="text-[10px] text-slate-400 uppercase font-bold tracking-wider mb-1" data-i18n="tog.memory">Memory</span>
                 <span id="tog-globalMemory" class="font-mono font-bold text-3xl text-blue-600 dark:text-blue-400">0.0</span>
+                <div class="mt-2 text-[10px] text-slate-400 text-center flex items-center justify-center gap-1">
+                    <span data-i18n="tog.pasteTip">Paste into cells with</span>
+                    <span class="inline-flex items-center justify-center bg-slate-100 dark:bg-slate-800 rounded p-0.5 border border-slate-200 dark:border-slate-700">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down-to-line"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
+                    </span>
+                </div>
             </div>
 
             <!-- Tog to Time -->

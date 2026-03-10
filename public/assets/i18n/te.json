@@ -347,10 +347,10 @@
     "timeToTog": "సమయం TOGకి",
     "togToTime": "TOG సమయానికి",
     "visibleDays": "కనిపించే రోజులు",
-    "monthlyTotal": "TOG (నెలవారీ మొత్తం)",
-    "monthlyAvg": "TOG (నెలవారీ సగటు)",
+    "monthlyTotal": "నెలవారీ మొత్తం",
+    "monthlyAvg": "నెలవారీ సగటు",
     "jumpToToday": "ఈ రోజుకి వెళ్లండి",
-    "wkAvg": "వారపు సగటు",
+    "wkAvg": "Wk సగటు",
     "total": "మొత్తం",
     "calcFirst": "మొదట లెక్కించండి!",
     "inserted": "చొప్పించబడింది!",
@@ -368,6 +368,8 @@
     "dataConverterPlaceholder": "మీ ముడి డేటాను ఇక్కడ అతికించండి... ఉదా.\nజూలై 2025\n1\n5.67గం\nQA...",
     "convertData": "డేటాను మార్చండి",
     "downloadJson": "JSONని డౌన్‌లోడ్ చేయండి",
-    "restoreDirectly": "నేరుగా TOGtrackerలోకి పునరుద్ధరించండి"
+    "restoreDirectly": "నేరుగా TOGtrackerలోకి పునరుద్ధరించండి",
+    "expectedPerDay": "ఊహించినది / రోజు",
+    "pasteTip": "తో సెల్‌లలో అతికించండి"
   }
 }

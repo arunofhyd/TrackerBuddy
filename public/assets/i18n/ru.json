@@ -347,10 +347,10 @@
     "timeToTog": "ВРЕМЯ В TOG",
     "togToTime": "TOG ВО ВРЕМЯ",
     "visibleDays": "Видимые дни",
-    "monthlyTotal": "TOG (Мес. итог)",
-    "monthlyAvg": "TOG (Мес. среднее)",
+    "monthlyTotal": "Итого за месяц",
+    "monthlyAvg": "Среднемесячное значение",
     "jumpToToday": "Перейти к сегодня",
-    "wkAvg": "Сред. нед.",
+    "wkAvg": "Среднее за неделю",
     "total": "Всего",
     "calcFirst": "Сначала посчитайте!",
     "inserted": "Вставлено!",
@@ -368,6 +368,8 @@
     "dataConverterPlaceholder": "Вставьте сюда свои необработанные данные... например.\nиюль 2025 г.\n1\n5,67 часа\nОК...",
     "convertData": "Преобразование данных",
     "downloadJson": "Скачать JSON",
-    "restoreDirectly": "Восстановление прямо в TOGtracker"
+    "restoreDirectly": "Восстановление прямо в TOGtracker",
+    "expectedPerDay": "ОЖИДАЕМОЕ/ДЕНЬ",
+    "pasteTip": "Вставить в ячейки с помощью"
   }
 }

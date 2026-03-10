@@ -347,10 +347,10 @@
     "timeToTog": "THỜI GIAN SANG TOG",
     "togToTime": "TOG SANG THỜI GIAN",
     "visibleDays": "Ngày hiển thị",
-    "monthlyTotal": "TOG (Tổng hàng tháng)",
-    "monthlyAvg": "TOG (Trung bình tháng)",
+    "monthlyTotal": "Tổng số hàng tháng",
+    "monthlyAvg": "Trung bình hàng tháng",
     "jumpToToday": "Đến hôm nay",
-    "wkAvg": "TB Tuần",
+    "wkAvg": "Trung bình tuần",
     "total": "Tổng",
     "calcFirst": "Tính toán trước!",
     "inserted": "Đã chèn!",
@@ -368,6 +368,8 @@
     "dataConverterPlaceholder": "Dán dữ liệu thô của bạn vào đây... ví dụ:\ntháng 7 năm 2025\n1\n5,67 giờ\nQA...",
     "convertData": "Chuyển đổi dữ liệu",
     "downloadJson": "Tải xuống JSON",
-    "restoreDirectly": "Khôi phục trực tiếp vào TOGtracker"
+    "restoreDirectly": "Khôi phục trực tiếp vào TOGtracker",
+    "expectedPerDay": "DỰ KIẾN/ NGÀY",
+    "pasteTip": "Dán vào ô với"
   }
 }

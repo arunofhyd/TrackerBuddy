@@ -347,10 +347,10 @@
     "timeToTog": "TIEMPO A TOG",
     "togToTime": "TOG A TIEMPO",
     "visibleDays": "Días Visibles",
-    "monthlyTotal": "TOG (Total Mensual)",
-    "monthlyAvg": "TOG (Promedio Mensual)",
+    "monthlyTotal": "Total Mensual",
+    "monthlyAvg": "Promedio mensual",
     "jumpToToday": "Ir a Hoy",
-    "wkAvg": "Prom. Sem.",
+    "wkAvg": "Promedio semanal",
     "total": "Total",
     "calcFirst": "¡Calcula primero!",
     "inserted": "¡Insertado!",
@@ -368,6 +368,8 @@
     "dataConverterPlaceholder": "Pegue sus datos sin procesar aquí... p.e.\njulio 2025\n1\n5,67 h\nControl de calidad...",
     "convertData": "Convertir datos",
     "downloadJson": "Descargar JSON",
-    "restoreDirectly": "Restaurar directamente en TOGtracker"
+    "restoreDirectly": "Restaurar directamente en TOGtracker",
+    "expectedPerDay": "ESPERADO / DÍA",
+    "pasteTip": "Pegar en las celdas con"
   }
 }

@@ -347,10 +347,10 @@
     "timeToTog": "時間をTOGへ",
     "togToTime": "TOGを時間へ",
     "visibleDays": "表示日",
-    "monthlyTotal": "TOG (月間合計)",
-    "monthlyAvg": "TOG (月間平均)",
+    "monthlyTotal": "月々の合計",
+    "monthlyAvg": "月平均",
     "jumpToToday": "今日へジャンプ",
-    "wkAvg": "週間平均",
+    "wkAvg": "週平均",
     "total": "合計",
     "calcFirst": "先に計算してください！",
     "inserted": "挿入しました！",
@@ -368,6 +368,8 @@
     "dataConverterPlaceholder": "ここに生データを貼り付けます...例:\n2025年7月\n1\n5.67時間\nQA...",
     "convertData": "データの変換",
     "downloadJson": "JSONをダウンロード",
-    "restoreDirectly": "TOGtracker に直接復元"
+    "restoreDirectly": "TOGtracker に直接復元",
+    "expectedPerDay": "予想/日",
+    "pasteTip": "を使用してセルに貼り付けます"
   }
 }

@@ -347,10 +347,10 @@
     "timeToTog": "시간을 TOG로",
     "togToTime": "TOG를 시간으로",
     "visibleDays": "표시된 요일",
-    "monthlyTotal": "TOG (월 합계)",
-    "monthlyAvg": "TOG (월 평균)",
+    "monthlyTotal": "월간 합계",
+    "monthlyAvg": "월간 평균",
     "jumpToToday": "오늘로 이동",
-    "wkAvg": "주간 평균",
+    "wkAvg": "주 평균",
     "total": "합계",
     "calcFirst": "먼저 계산하세요!",
     "inserted": "삽입됨!",
@@ -368,6 +368,8 @@
     "dataConverterPlaceholder": "여기에 원시 데이터를 붙여넣으세요. 예:\n2025년 7월\n1\n5.67시간\n품질보증...",
     "convertData": "데이터 변환",
     "downloadJson": "JSON 다운로드",
-    "restoreDirectly": "TOGtracker로 직접 복원"
+    "restoreDirectly": "TOGtracker로 직접 복원",
+    "expectedPerDay": "예상 / 일",
+    "pasteTip": "다음을 사용하여 셀에 붙여넣습니다."
   }
 }

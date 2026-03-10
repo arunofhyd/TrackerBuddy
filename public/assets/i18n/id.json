@@ -347,10 +347,10 @@
     "timeToTog": "WAKTU KE TOG",
     "togToTime": "TOG KE WAKTU",
     "visibleDays": "Hari Terlihat",
-    "monthlyTotal": "TOG (Total Bulanan)",
-    "monthlyAvg": "TOG (Rata-rata Bulanan)",
+    "monthlyTotal": "Jumlah Bulanan",
+    "monthlyAvg": "Rata-rata Bulanan",
     "jumpToToday": "Lompat ke Hari Ini",
-    "wkAvg": "Rata-rata Mingguan",
+    "wkAvg": "Minggu Rata-rata",
     "total": "Total",
     "calcFirst": "Hitung dulu!",
     "inserted": "Disisipkan!",
@@ -368,6 +368,8 @@
     "dataConverterPlaceholder": "Tempelkan data mentah Anda di sini... mis.\nJuli 2025\n1\n5.67 jam\nQA...",
     "convertData": "Konversi Data",
     "downloadJson": "Unduh JSON",
-    "restoreDirectly": "Pulihkan langsung ke TOGtracker"
+    "restoreDirectly": "Pulihkan langsung ke TOGtracker",
+    "expectedPerDay": "DIHARAPKAN / HARI",
+    "pasteTip": "Tempel ke dalam sel dengan"
   }
 }

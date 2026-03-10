@@ -347,10 +347,10 @@
     "timeToTog": "TIJD NAAR TOG",
     "togToTime": "TOG NAAR TIJD",
     "visibleDays": "Zichtbare Dagen",
-    "monthlyTotal": "TOG (Maandtotaal)",
-    "monthlyAvg": "TOG (Maandgemiddelde)",
+    "monthlyTotal": "Maandelijks totaal",
+    "monthlyAvg": "Maandelijks Gem",
     "jumpToToday": "Ga naar Vandaag",
-    "wkAvg": "Weekgem.",
+    "wkAvg": "Week Gem",
     "total": "Totaal",
     "calcFirst": "Eerst berekenen!",
     "inserted": "Ingevoegd!",
@@ -368,6 +368,8 @@
     "dataConverterPlaceholder": "Plak hier uw onbewerkte gegevens... b.v.\nJuli 2025\n1\n5.67 uur\nVraag...",
     "convertData": "Gegevens converteren",
     "downloadJson": "JSON downloaden",
-    "restoreDirectly": "Herstel direct in TOGtracker"
+    "restoreDirectly": "Herstel direct in TOGtracker",
+    "expectedPerDay": "VERWACHT / DAG",
+    "pasteTip": "Plak in cellen met"
   }
 }

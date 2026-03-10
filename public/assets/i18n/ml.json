@@ -347,10 +347,10 @@
     "timeToTog": "സമയം TOG-ലേക്ക്",
     "togToTime": "TOG സമയത്തിലേക്ക്",
     "visibleDays": "ദൃശ്യമായ ദിവസങ്ങൾ",
-    "monthlyTotal": "TOG (പ്രതിമാസ ആകെ)",
-    "monthlyAvg": "TOG (പ്രതിമാസ ശരാശരി)",
+    "monthlyTotal": "പ്രതിമാസ ആകെത്തുക",
+    "monthlyAvg": "പ്രതിമാസ ശരാശരി",
     "jumpToToday": "ഇന്നത്തേക്ക് പോകൂ",
-    "wkAvg": "പ്രതിവാര ശരാശരി",
+    "wkAvg": "ആഴ്ച ശരാശരി",
     "total": "ആകെ",
     "calcFirst": "ആദ്യം കണക്കാക്കൂ!",
     "inserted": "ചേർത്തു!",
@@ -368,6 +368,8 @@
     "dataConverterPlaceholder": "നിങ്ങളുടെ റോ ഡാറ്റ ഇവിടെ ഒട്ടിക്കുക... ഉദാ.\nജൂലൈ 2025\n1\n5.67 മണിക്കൂർ\nQA...",
     "convertData": "ഡാറ്റ പരിവർത്തനം ചെയ്യുക",
     "downloadJson": "JSON ഡൗൺലോഡ് ചെയ്യുക",
-    "restoreDirectly": "TOGtracker-ലേക്ക് നേരിട്ട് പുനഃസ്ഥാപിക്കുക"
+    "restoreDirectly": "TOGtracker-ലേക്ക് നേരിട്ട് പുനഃസ്ഥാപിക്കുക",
+    "expectedPerDay": "പ്രതീക്ഷിക്കുന്നത് / ദിവസം",
+    "pasteTip": "ഉപയോഗിച്ച് സെല്ലുകളിലേക്ക് ഒട്ടിക്കുക"
   }
 }
