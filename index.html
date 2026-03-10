@@ -337,9 +337,15 @@
             </div>
 
             <!-- Memory (Center) -->
-            <div class="bg-white border border-slate-200 dark:bg-slate-900 dark:border-slate-800 p-4 rounded-xl shadow-sm flex flex-col items-center justify-center">
+            <div class="bg-white border border-slate-200 dark:bg-slate-900 dark:border-slate-800 p-4 rounded-xl shadow-sm flex flex-col items-center justify-center relative group">
                 <span class="text-[10px] text-slate-400 uppercase font-bold tracking-wider mb-1" data-i18n="tog.memory">Memory</span>
                 <span id="tog-globalMemory" class="font-mono font-bold text-3xl text-blue-600 dark:text-blue-400">0.0</span>
+                <div class="mt-2 text-[10px] text-slate-400 text-center flex items-center justify-center gap-1">
+                    <span data-i18n="tog.pasteTip">Paste into cells with</span>
+                    <span class="inline-flex items-center justify-center bg-slate-100 dark:bg-slate-800 rounded p-0.5 border border-slate-200 dark:border-slate-700">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down-to-line"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
+                    </span>
+                </div>
             </div>
 
             <!-- Tog to Time -->
