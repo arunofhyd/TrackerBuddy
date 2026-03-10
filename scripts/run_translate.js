@@ -41,7 +41,7 @@ const files = fs.readdirSync(localesDir).filter(f => f.endsWith('.json'));
 const stringsToTranslate = {
     'expectedPerDay': 'EXPECTED / DAY',
     'pasteTip': 'Paste into cells with',
-    'monthlyTotal': 'TOG (MTD)',
+    'monthlyTotal': 'Monthly Total',
     'monthlyAvg': 'Monthly Avg',
     'wkAvg': 'Wk Avg'
 };
