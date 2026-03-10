@@ -16,7 +16,8 @@ let state = {
     trackerLeaveTypes: [],
     showTrackerData: false,
     showConverters: true,
-    showVisibleDays: true
+    showVisibleDays: true,
+    expectedDaily: 5.2
 };
 
 const DOM = {};
@@ -42,8 +43,11 @@ export function initTog(userId, db, auth, i18n) {
             if(state.storedData._dayVisibility) state.dayVisibility = state.storedData._dayVisibility;
             if(state.storedData._showConverters !== undefined) state.showConverters = state.storedData._showConverters;
             if(state.storedData._showVisibleDays !== undefined) state.showVisibleDays = state.storedData._showVisibleDays;
+            if(state.storedData._expectedDaily !== undefined) state.expectedDaily = state.storedData._expectedDaily;
         } catch(e) { console.error(e); }
     }
+
+    if (DOM.expectedDaily) DOM.expectedDaily.value = state.expectedDaily;
 
     applyToggleState();
 
@@ -69,6 +73,8 @@ function cacheDOM() {
     DOM.calendarGrid = document.getElementById('tog-calendarGrid');
     DOM.monthTotal = document.getElementById('tog-monthTotal');
     DOM.monthAvg = document.getElementById('tog-monthAvg');
+    DOM.monthStatus = document.getElementById('tog-monthStatus');
+    DOM.expectedDaily = document.getElementById('tog-expectedDaily');
 
     DOM.avatarBtn = document.getElementById('tog-user-avatar-btn');
     DOM.dropdown = document.getElementById('tog-user-dropdown');
@@ -237,6 +243,15 @@ async function restoreConvertedTogData() {
 }
 
 function bindEvents() {
+    if(DOM.expectedDaily) {
+        DOM.expectedDaily.addEventListener('input', (e) => {
+            const val = parseFloat(e.target.value) || 0;
+            state.expectedDaily = val;
+            saveData('_expectedDaily', val);
+            renderCalendar();
+        });
+    }
+
     if(DOM.c1_h) [DOM.c1_h, DOM.c1_m].forEach(el => el.addEventListener('input', calcTime));
     if(DOM.c2_d) DOM.c2_d.addEventListener('input', calcDecimal);
 
@@ -437,6 +452,10 @@ function subscribeToData(userId) {
             }
             if(state.storedData._showConverters !== undefined) state.showConverters = state.storedData._showConverters;
             if(state.storedData._showVisibleDays !== undefined) state.showVisibleDays = state.storedData._showVisibleDays;
+            if(state.storedData._expectedDaily !== undefined) {
+                state.expectedDaily = state.storedData._expectedDaily;
+                if (DOM.expectedDaily) DOM.expectedDaily.value = state.expectedDaily;
+            }
 
             applyToggleState();
 
@@ -787,16 +806,33 @@ export function renderCalendar(preserveFocus = false) {
         weekNodes.forEach(node => DOM.calendarGrid.appendChild(node));
 
         // Weekly Stats
+        const weekExpected = weekActiveDays * state.expectedDaily;
+        const weekDiff = weekTotal - weekExpected;
         const weekAvg = weekActiveDays > 0 ? (weekTotal / weekActiveDays) : 0;
+
+        let weekStatusColorClass = "text-slate-700 dark:text-slate-300";
+        let weekDiffString = "";
+
+        if (weekDiff > 0) {
+            weekStatusColorClass = "text-emerald-600 dark:text-emerald-400";
+            weekDiffString = ` (+${weekDiff.toFixed(2)})`;
+        } else if (weekDiff < 0) {
+            weekStatusColorClass = "text-red-500 dark:text-red-400";
+            weekDiffString = ` (${weekDiff.toFixed(2)})`;
+        }
+
         const statCard = document.createElement('div');
-        statCard.className = "stats-card min-h-[100px] bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800";
+        statCard.className = "stats-card min-h-[100px] bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 flex flex-col justify-center items-center py-2";
         statCard.innerHTML = `
-            <div class="flex flex-col gap-2 text-center">
-                <div>
+            <div class="flex flex-col gap-2 text-center w-full">
+                <div class="flex flex-col items-center">
                     <span class="text-[9px] uppercase font-bold text-slate-400 block">${state.i18n?.t('tog.wkAvg') || "Wk Avg"}</span>
-                    <span class="text-lg font-mono font-bold text-emerald-600 dark:text-emerald-400">${weekAvg.toFixed(2)}</span>
+                    <div class="${weekStatusColorClass} leading-none flex items-baseline justify-center gap-0.5 mt-0.5">
+                        <span class="text-base font-mono font-bold">${weekAvg.toFixed(2)}</span>
+                        ${weekDiffString ? `<span class="text-[10px] font-bold opacity-80 font-mono">${weekDiffString}</span>` : ''}
+                    </div>
                 </div>
-                <div class="border-t border-slate-200 dark:border-slate-700 pt-1">
+                <div class="border-t border-slate-200 dark:border-slate-700 pt-1 w-full">
                     <span class="text-[9px] uppercase font-bold text-slate-400 block">${state.i18n?.t('tog.total') || "Total"}</span>
                     <span class="text-sm font-mono font-bold text-slate-700 dark:text-slate-300">${weekTotal.toFixed(2)}</span>
                 </div>
@@ -806,9 +842,35 @@ export function renderCalendar(preserveFocus = false) {
     }
 
     // Month Stats
+    const monthExpected = monthActiveDays * state.expectedDaily;
+    const monthDiff = monthTotal - monthExpected;
     const monthAvg = monthActiveDays > 0 ? (monthTotal / monthActiveDays) : 0;
-    if(DOM.monthTotal) DOM.monthTotal.innerText = monthTotal.toFixed(2);
-    if(DOM.monthAvg) DOM.monthAvg.innerText = monthAvg.toFixed(2);
+
+    if(DOM.monthTotal) {
+        DOM.monthTotal.innerText = monthTotal.toFixed(2);
+        DOM.monthTotal.className = "text-lg font-bold text-slate-900 dark:text-white leading-none";
+    }
+
+    if(DOM.monthAvg) {
+        let monthStatusColorClass = "text-slate-900 dark:text-white";
+        let monthDiffString = "";
+
+        if (monthDiff > 0) {
+            monthStatusColorClass = "text-emerald-600 dark:text-emerald-400";
+            monthDiffString = `(+${monthDiff.toFixed(2)})`;
+        } else if (monthDiff < 0) {
+            monthStatusColorClass = "text-red-500 dark:text-red-400";
+            monthDiffString = `(${monthDiff.toFixed(2)})`;
+        }
+
+        DOM.monthAvg.innerHTML = `
+            <div class="flex items-baseline justify-center md:justify-end gap-1 ${monthStatusColorClass}">
+                <span class="text-xl font-bold leading-none">${monthAvg.toFixed(2)}</span>
+                ${monthDiffString ? `<span class="text-xs font-bold opacity-80">${monthDiffString}</span>` : ''}
+            </div>
+        `;
+        DOM.monthAvg.className = "w-full";
+    }
 
     if (focusedKey) {
         const el = document.querySelector(`input[data-key="${focusedKey}"][data-type="${focusedType}"]`);

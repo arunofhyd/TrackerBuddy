@@ -291,15 +291,20 @@
                 </button>
             </div>
 
-            <div class="flex gap-6 items-center bg-slate-50 dark:bg-slate-800/50 px-5 py-2 rounded-lg border border-slate-100 dark:border-slate-800 md:justify-self-end">
+            <div class="flex gap-4 items-center bg-slate-50 dark:bg-slate-800/50 px-4 py-2 rounded-lg border border-slate-100 dark:border-slate-800 md:justify-self-end">
+                <div class="text-center md:text-right flex flex-col items-center md:items-end gap-1">
+                    <label for="tog-expectedDaily" class="block text-[9px] uppercase font-bold text-slate-400 cursor-pointer" data-i18n="tog.expectedPerDay">Expected / Day</label>
+                    <input type="number" id="tog-expectedDaily" class="w-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded px-1 py-0.5 text-center text-sm font-bold focus:ring-1 focus:ring-blue-500 focus:outline-none" value="5.2" step="0.1">
+                </div>
+                <div class="w-px h-8 bg-slate-200 dark:bg-slate-700"></div>
                 <div class="text-center md:text-right">
-                    <span class="block text-[9px] uppercase font-bold text-slate-400" data-i18n="tog.monthlyTotal">TOG (Monthly Total)</span>
+                    <span class="block text-[9px] uppercase font-bold text-slate-400">TOG (MTD)</span>
                     <span id="tog-monthTotal" class="text-lg font-bold text-slate-900 dark:text-white leading-none">0.0</span>
                 </div>
                 <div class="w-px h-8 bg-slate-200 dark:bg-slate-700"></div>
                 <div class="text-center md:text-right">
-                    <span class="block text-[9px] uppercase font-bold text-slate-400" data-i18n="tog.monthlyAvg">TOG (Monthly Avg)</span>
-                    <span id="tog-monthAvg" class="text-lg font-bold text-blue-600 dark:text-blue-400 leading-none">0.0</span>
+                    <span class="block text-[9px] uppercase font-bold text-slate-400">Monthly Avg</span>
+                    <span id="tog-monthAvg" class="text-lg font-bold leading-none">0.0</span>
                 </div>
             </div>
         </div>
