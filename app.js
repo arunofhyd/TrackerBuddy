@@ -3614,6 +3614,17 @@ async function kickMember() {
 }
 
 function openTeamDashboard() {
+    if (!state.teamDashboardViewMode) {
+        state.teamDashboardViewMode = 'week';
+    }
+    state.teamDashboardStartDate = new Date(state.selectedDate || new Date());
+    // Adjust to the start of the week (Sunday) if weekly
+    if (state.teamDashboardViewMode === 'week') {
+        state.teamDashboardStartDate.setDate(state.teamDashboardStartDate.getDate() - state.teamDashboardStartDate.getDay());
+    } else {
+        // For monthly, adjust to start of the month
+        state.teamDashboardStartDate.setDate(1);
+    }
     DOM.teamDashboardModal.classList.add('visible');
     renderTeamDashboard();
 }
@@ -3649,6 +3660,144 @@ function renderTeamDashboard() {
     ];
 
     const dashboardYear = state.currentMonth.getFullYear().toString();
+
+
+    // --- BUILD CALENDAR ---
+    if (!state.teamDashboardViewMode) {
+        state.teamDashboardViewMode = 'week';
+    }
+
+    if (!state.teamDashboardStartDate) {
+        state.teamDashboardStartDate = new Date(state.selectedDate || new Date());
+        if (state.teamDashboardViewMode === 'week') {
+            state.teamDashboardStartDate.setDate(state.teamDashboardStartDate.getDate() - state.teamDashboardStartDate.getDay());
+        } else {
+            state.teamDashboardStartDate.setDate(1);
+        }
+    }
+
+    const daysKey = (isMobileDevice() && i18n.getValue('common.shortDays')) ? 'common.shortDays' : 'common.days';
+    const days = i18n.getValue(daysKey) || ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const calendarHeaderHTML = days.map((day, i) => `<div class="py-3 text-center text-sm font-semibold ${i === 0 ? 'text-red-500' : 'text-gray-700'}">${day}</div>`).join('');
+
+    const today = new Date();
+    const leavesByDate = {}; // dateKey -> array of { member, leaveType, dayType, color }
+
+    const isWeekView = state.teamDashboardViewMode === 'week';
+    const numDays = isWeekView ? 7 : new Date(state.teamDashboardStartDate.getFullYear(), state.teamDashboardStartDate.getMonth() + 1, 0).getDate();
+
+    // Determine the array of days to render
+    const displayDays = [];
+    if (isWeekView) {
+        for (let i = 0; i < 7; i++) {
+            const d = new Date(state.teamDashboardStartDate);
+            d.setDate(d.getDate() + i);
+            displayDays.push(d);
+        }
+    } else {
+        for (let day = 1; day <= numDays; day++) {
+            const d = new Date(state.teamDashboardStartDate.getFullYear(), state.teamDashboardStartDate.getMonth(), day);
+            displayDays.push(d);
+        }
+    }
+
+    // Pre-process leaves for the displayed days
+    displayDays.forEach(date => {
+        const dateKey = getYYYYMMDD(date);
+        const yearStr = date.getFullYear().toString();
+
+        sortedMembers.forEach(member => {
+            const memberLeaves = member.summary.yearlyLeaves ? (member.summary.yearlyLeaves[yearStr] || {}) : {};
+            const leaveOnDate = memberLeaves[dateKey];
+
+            if (leaveOnDate) {
+                if (!leavesByDate[dateKey]) leavesByDate[dateKey] = [];
+                const balances = member.summary.yearlyLeaveBalances ? (member.summary.yearlyLeaveBalances[yearStr] || {}) : {};
+                const leaveDetails = balances[leaveOnDate.typeId] || { name: 'Leave', color: '#9ca3af' };
+
+                leavesByDate[dateKey].push({
+                    member: member,
+                    leaveType: leaveOnDate.typeId,
+                    leaveName: leaveDetails.name,
+                    color: leaveDetails.color,
+                    dayType: leaveOnDate.dayType
+                });
+            }
+        });
+    });
+
+    let emptyCellsBeforeHTML = '';
+    let emptyCellsAfterHTML = '';
+
+    if (!isWeekView) {
+        const firstDay = new Date(state.teamDashboardStartDate.getFullYear(), state.teamDashboardStartDate.getMonth(), 1).getDay();
+        emptyCellsBeforeHTML = Array.from({ length: firstDay }, () => `<div class="calendar-day-cell other-month"><div class="calendar-day-content"></div></div>`).join('');
+
+        const totalCells = firstDay + numDays;
+        const remainingCells = Math.ceil(totalCells / 7) * 7 - totalCells;
+        emptyCellsAfterHTML = Array.from({ length: remainingCells }, () => `<div class="calendar-day-cell other-month"><div class="calendar-day-content"></div></div>`).join('');
+    }
+
+    const dayCellsHTML = displayDays.map(date => {
+        const dateKey = getYYYYMMDD(date);
+        const isToday = getYYYYMMDD(date) === getYYYYMMDD(today);
+        const isSunday = date.getDay() === 0;
+
+        const dayLeaves = leavesByDate[dateKey] || [];
+
+        let indicatorsHTML = '';
+        if (dayLeaves.length > 0) {
+            indicatorsHTML = `<div class="flex flex-wrap justify-center gap-1 mt-1">` +
+                dayLeaves.map(l => `<div class="w-2 h-2 rounded-full" style="background-color: ${l.color};" title="${sanitizeHTML(l.member.displayName)}"></div>`).join('') +
+                `</div>`;
+        }
+
+        const classes = ['calendar-day-cell', 'current-month', 'cursor-pointer'];
+        if (isSunday) classes.push('is-sunday');
+        if (isToday) classes.push('is-today');
+
+        return `
+            <div class="${classes.join(' ')}" data-dashboard-date="${dateKey}">
+                <div class="calendar-day-content pointer-events-none">
+                    <div class="day-number" style="${isSunday ? 'color: #ef4444' : ''}">${date.getDate()}</div>
+                    ${indicatorsHTML}
+                </div>
+            </div>
+        `;
+    }).join('');
+
+    const headerDateText = state.teamDashboardStartDate.toLocaleDateString(i18n.currentLang, { month: 'long', year: 'numeric' });
+
+    const calendarHTML = `
+        <div class="mb-6">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-4 gap-4">
+                <div class="flex items-center w-full md:w-auto justify-between md:justify-start gap-2 sm:gap-4">
+                    <button id="team-cal-prev" class="icon-btn hover:bg-gray-100 rounded-full transition-colors" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+                    <h3 id="team-cal-header-text" class="text-lg sm:text-xl font-bold text-center flex-grow md:flex-grow-0 cursor-pointer hover:text-blue-600 transition-colors">${headerDateText}</h3>
+                    <button id="team-cal-next" class="icon-btn hover:bg-gray-100 rounded-full transition-colors" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+
+                <div class="flex flex-row items-center justify-between w-full md:w-auto gap-4">
+                    <button id="team-cal-today" class="px-3 py-1.5 text-sm font-semibold text-blue-600 bg-blue-50 hover:bg-blue-100 rounded-full transition-colors flex-shrink-0" data-i18n="common.jumpToToday">Jump to Today</button>
+
+                    <div class="day-type-toggle relative flex w-32 h-8 items-center rounded-full bg-gray-200 dark:bg-gray-700 p-1 cursor-pointer flex-shrink-0" data-selected-value="${state.teamDashboardViewMode}">
+                        <div class="toggle-bg absolute top-1 h-6 w-[calc(50%-0.25rem)] rounded-full bg-blue-500 shadow-md transition-transform duration-300 ease-in-out ${state.teamDashboardViewMode === 'month' ? 'translate-x-full' : ''}"></div>
+                        <button type="button" class="toggle-btn relative z-10 w-1/2 h-full text-center text-xs font-semibold ${state.teamDashboardViewMode === 'week' ? 'active text-white' : 'text-gray-600 dark:text-gray-300'}" data-value="week" data-i18n="common.week">Week</button>
+                        <button type="button" class="toggle-btn relative z-10 w-1/2 h-full text-center text-xs font-semibold ${state.teamDashboardViewMode === 'month' ? 'active text-white' : 'text-gray-600 dark:text-gray-300'}" data-value="month" data-i18n="common.month">Month</button>
+                    </div>
+                </div>
+            </div>
+            <div class="calendar-grid grid grid-cols-7 gap-1 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-2">
+                ${calendarHeaderHTML}
+                ${emptyCellsBeforeHTML}
+                ${dayCellsHTML}
+                ${emptyCellsAfterHTML}
+            </div>
+            <div id="team-dashboard-date-details" class="mt-4 hidden bg-gray-50 dark:bg-gray-800 rounded-lg p-4 border border-gray-100 dark:border-gray-700">
+                <!-- Details injected here -->
+            </div>
+        </div>
+    `;
 
 
     const membersHTML = sortedMembers.map(member => {
@@ -3737,10 +3886,128 @@ function renderTeamDashboard() {
     }).join('');
 
     DOM.teamDashboardContent.innerHTML = `
+        ${calendarHTML}
+        <h3 class="text-xl font-bold mb-4" data-i18n="team.members">Team Members</h3>
         <div class="space-y-3">
             ${membersHTML}
         </div>
     `;
+
+    // Attach Calendar Navigation Listeners
+    document.getElementById('team-cal-header-text')?.addEventListener('click', () => {
+        state.pickerYear = state.teamDashboardStartDate.getFullYear();
+        state.pickerCallback = (selectedDate) => {
+            state.teamDashboardStartDate = new Date(selectedDate);
+            if (state.teamDashboardViewMode === 'week') {
+                state.teamDashboardStartDate.setDate(state.teamDashboardStartDate.getDate() - state.teamDashboardStartDate.getDay());
+            }
+            renderTeamDashboard();
+        };
+        renderMonthPicker();
+        DOM.monthPickerModal.classList.add('visible');
+    });
+
+    document.getElementById('team-cal-prev')?.addEventListener('click', () => {
+        if (state.teamDashboardViewMode === 'week') {
+            state.teamDashboardStartDate.setDate(state.teamDashboardStartDate.getDate() - 7);
+        } else {
+            state.teamDashboardStartDate.setMonth(state.teamDashboardStartDate.getMonth() - 1);
+            state.teamDashboardStartDate.setDate(1);
+        }
+        renderTeamDashboard();
+    });
+
+    document.getElementById('team-cal-next')?.addEventListener('click', () => {
+        if (state.teamDashboardViewMode === 'week') {
+            state.teamDashboardStartDate.setDate(state.teamDashboardStartDate.getDate() + 7);
+        } else {
+            state.teamDashboardStartDate.setMonth(state.teamDashboardStartDate.getMonth() + 1);
+            state.teamDashboardStartDate.setDate(1);
+        }
+        renderTeamDashboard();
+    });
+
+    document.getElementById('team-cal-today')?.addEventListener('click', () => {
+        state.teamDashboardStartDate = new Date();
+        if (state.teamDashboardViewMode === 'week') {
+            state.teamDashboardStartDate.setDate(state.teamDashboardStartDate.getDate() - state.teamDashboardStartDate.getDay());
+        } else {
+            state.teamDashboardStartDate.setDate(1);
+        }
+        renderTeamDashboard();
+    });
+
+    const viewToggle = DOM.teamDashboardContent.querySelector('.day-type-toggle');
+    if (viewToggle) {
+        viewToggle.addEventListener('click', (e) => {
+            const btn = e.target.closest('.toggle-btn');
+            if (!btn) return;
+            const val = btn.dataset.value;
+            if (val && val !== state.teamDashboardViewMode) {
+                state.teamDashboardViewMode = val;
+
+                if (val === 'week') {
+                    const snapDate = new Date(state.teamDashboardStartDate);
+                    snapDate.setDate(snapDate.getDate() - snapDate.getDay());
+                    state.teamDashboardStartDate = snapDate;
+                } else {
+                    state.teamDashboardStartDate.setDate(1);
+                }
+                renderTeamDashboard();
+            }
+        });
+    }
+
+    // Attach Calendar Cell Listeners
+    DOM.teamDashboardContent.querySelectorAll('.calendar-day-cell.current-month').forEach(cell => {
+        cell.addEventListener('click', (e) => {
+            const dateKey = cell.dataset.dashboardDate;
+            if (!dateKey) return;
+
+            // Highlight selected cell
+            DOM.teamDashboardContent.querySelectorAll('.calendar-day-cell.selected-day').forEach(c => c.classList.remove('selected-day'));
+            cell.classList.add('selected-day');
+
+            const dayLeaves = leavesByDate[dateKey] || [];
+            const detailsContainer = document.getElementById('team-dashboard-date-details');
+
+            if (dayLeaves.length === 0) {
+                detailsContainer.innerHTML = `<p class="text-gray-500 text-center text-sm py-2">No team members on leave on ${formatDateForDisplay(dateKey, i18n.currentLang)}.</p>`;
+            } else {
+                let html = `<h4 class="font-bold mb-3">Leaves on ${formatDateForDisplay(dateKey, i18n.currentLang)}:</h4><ul class="space-y-2">`;
+                dayLeaves.forEach(l => {
+                    html += `
+                        <li class="flex items-center justify-between bg-white dark:bg-gray-700 p-2 rounded shadow-sm">
+                            <a href="#" class="team-dash-member-link text-blue-600 dark:text-blue-400 hover:underline font-medium" data-target-user="${l.member.userId}">
+                                ${sanitizeHTML(l.member.displayName)}
+                            </a>
+                            <div class="flex items-center text-sm text-gray-600 dark:text-gray-300">
+                                <span class="w-3 h-3 rounded-full mr-2" style="background-color: ${l.color};"></span>
+                                ${sanitizeHTML(l.leaveName)} (${l.dayType === LEAVE_DAY_TYPES.HALF ? 'Half Day' : 'Full Day'})
+                            </div>
+                        </li>
+                    `;
+                });
+                html += `</ul>`;
+                detailsContainer.innerHTML = html;
+
+                // Attach listeners to member links
+                detailsContainer.querySelectorAll('.team-dash-member-link').forEach(link => {
+                    link.addEventListener('click', (ev) => {
+                        ev.preventDefault();
+                        const targetId = link.dataset.targetUser;
+                        const detailElement = DOM.teamDashboardContent.querySelector(`details[data-user-id="${targetId}"]`);
+                        if (detailElement) {
+                            detailElement.open = true;
+                            detailElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                    });
+                });
+            }
+            detailsContainer.classList.remove('hidden');
+        });
+    });
+
     // Restore the open state of the rows that were open before.
     if (openMemberIds.size > 0) {
         openMemberIds.forEach(userId => {
