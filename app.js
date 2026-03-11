@@ -3773,7 +3773,7 @@ function renderTeamDashboard() {
             <div class="flex flex-col md:flex-row justify-between items-center mb-4 gap-4">
                 <div class="flex items-center w-full md:w-auto justify-between md:justify-start gap-2 sm:gap-4">
                     <button id="team-cal-prev" class="icon-btn hover:bg-gray-100 rounded-full transition-colors" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
-                    <h3 class="text-lg sm:text-xl font-bold text-center flex-grow md:flex-grow-0">${headerDateText}</h3>
+                    <h3 id="team-cal-header-text" class="text-lg sm:text-xl font-bold text-center flex-grow md:flex-grow-0 cursor-pointer hover:text-blue-600 transition-colors">${headerDateText}</h3>
                     <button id="team-cal-next" class="icon-btn hover:bg-gray-100 rounded-full transition-colors" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
                 </div>
 
@@ -3894,6 +3894,19 @@ function renderTeamDashboard() {
     `;
 
     // Attach Calendar Navigation Listeners
+    document.getElementById('team-cal-header-text')?.addEventListener('click', () => {
+        state.pickerYear = state.teamDashboardStartDate.getFullYear();
+        state.pickerCallback = (selectedDate) => {
+            state.teamDashboardStartDate = new Date(selectedDate);
+            if (state.teamDashboardViewMode === 'week') {
+                state.teamDashboardStartDate.setDate(state.teamDashboardStartDate.getDate() - state.teamDashboardStartDate.getDay());
+            }
+            renderTeamDashboard();
+        };
+        renderMonthPicker();
+        DOM.monthPickerModal.classList.add('visible');
+    });
+
     document.getElementById('team-cal-prev')?.addEventListener('click', () => {
         if (state.teamDashboardViewMode === 'week') {
             state.teamDashboardStartDate.setDate(state.teamDashboardStartDate.getDate() - 7);
