@@ -82,6 +82,7 @@ async function calculateAndSaveMemberSummary(userId, teamId, userData, memberInf
     const leaveTypes = userData.leaveTypes || [];
 
     const yearlyLeaveBalances = {};
+    const yearlyLeaves = {};
     const systemYear = new Date().getFullYear().toString();
 
     const relevantYears = new Set(Object.keys(yearlyData));
@@ -99,15 +100,27 @@ async function calculateAndSaveMemberSummary(userId, teamId, userData, memberInf
             leaveCounts[lt.id] = 0;
         });
 
-        Object.values(activities).forEach(dayData => {
+        const leavesForYear = {};
+
+        Object.entries(activities).forEach(([dateKey, dayData]) => {
             if (dayData && dayData.leave && typeof dayData.leave === 'object' && dayData.leave.typeId) {
                 const leaveInfo = dayData.leave;
                 const leaveValue = leaveInfo.dayType === LEAVE_DAY_TYPES.HALF ? 0.5 : 1;
+
+                leavesForYear[dateKey] = {
+                    typeId: leaveInfo.typeId,
+                    dayType: leaveInfo.dayType
+                };
+
                 if (leaveCounts.hasOwnProperty(leaveInfo.typeId)) {
                     leaveCounts[leaveInfo.typeId] += leaveValue;
                 }
             }
         });
+
+        if (Object.keys(leavesForYear).length > 0) {
+            yearlyLeaves[year] = leavesForYear;
+        }
 
         const leaveBalancesForYear = {};
         leaveTypes.forEach(lt => {
@@ -139,6 +152,7 @@ async function calculateAndSaveMemberSummary(userId, teamId, userData, memberInf
         displayName: memberInfo.displayName,
         role: memberInfo.role,
         yearlyLeaveBalances: yearlyLeaveBalances,
+        yearlyLeaves: yearlyLeaves,
         lastUpdated: admin.firestore.FieldValue.serverTimestamp()
     };
 

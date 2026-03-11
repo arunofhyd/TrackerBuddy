@@ -3651,6 +3651,100 @@ function renderTeamDashboard() {
     const dashboardYear = state.currentMonth.getFullYear().toString();
 
 
+    // --- BUILD CALENDAR ---
+    const daysKey = (isMobileDevice() && i18n.getValue('common.shortDays')) ? 'common.shortDays' : 'common.days';
+    const days = i18n.getValue(daysKey) || ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const calendarHeaderHTML = days.map((day, i) => `<div class="py-3 text-center text-sm font-semibold ${i === 0 ? 'text-red-500' : 'text-gray-700'}">${day}</div>`).join('');
+
+    const currentYear = state.currentMonth.getFullYear();
+    const currentMonth = state.currentMonth.getMonth();
+    const firstDayOfMonth = new Date(currentYear, currentMonth, 1);
+    const lastDayOfMonth = new Date(currentYear, currentMonth + 1, 0);
+    const today = new Date();
+
+    const emptyCellsBeforeHTML = Array.from({ length: firstDayOfMonth.getDay() }, () => `<div class="calendar-day-cell other-month"><div class="calendar-day-content"></div></div>`).join('');
+
+    const leavesByDate = {}; // dateKey -> array of { member, leaveType, dayType, color }
+
+    // Pre-process leaves for the current month
+    for (let day = 1; day <= lastDayOfMonth.getDate(); day++) {
+        const date = new Date(currentYear, currentMonth, day);
+        const dateKey = getYYYYMMDD(date);
+
+        sortedMembers.forEach(member => {
+            const memberLeaves = member.summary.yearlyLeaves ? (member.summary.yearlyLeaves[currentYear.toString()] || {}) : {};
+            const leaveOnDate = memberLeaves[dateKey];
+
+            if (leaveOnDate) {
+                if (!leavesByDate[dateKey]) leavesByDate[dateKey] = [];
+                const balances = member.summary.yearlyLeaveBalances ? (member.summary.yearlyLeaveBalances[currentYear.toString()] || {}) : {};
+                const leaveDetails = balances[leaveOnDate.typeId] || { name: 'Leave', color: '#9ca3af' };
+
+                leavesByDate[dateKey].push({
+                    member: member,
+                    leaveType: leaveOnDate.typeId,
+                    leaveName: leaveDetails.name,
+                    color: leaveDetails.color,
+                    dayType: leaveOnDate.dayType
+                });
+            }
+        });
+    }
+
+    const dayCellsHTML = [];
+    for (let day = 1; day <= lastDayOfMonth.getDate(); day++) {
+        const date = new Date(currentYear, currentMonth, day);
+        const dateKey = getYYYYMMDD(date);
+        const isToday = getYYYYMMDD(date) === getYYYYMMDD(today);
+        const isSunday = date.getDay() === 0;
+
+        const dayLeaves = leavesByDate[dateKey] || [];
+
+        let indicatorsHTML = '';
+        if (dayLeaves.length > 0) {
+            indicatorsHTML = `<div class="flex flex-wrap justify-center gap-1 mt-1">` +
+                dayLeaves.map(l => `<div class="w-2 h-2 rounded-full" style="background-color: ${l.color};" title="${sanitizeHTML(l.member.displayName)}"></div>`).join('') +
+                `</div>`;
+        }
+
+        const classes = ['calendar-day-cell', 'current-month', 'cursor-pointer'];
+        if (isSunday) classes.push('is-sunday');
+        if (isToday) classes.push('is-today');
+
+        dayCellsHTML.push(`
+            <div class="${classes.join(' ')}" data-dashboard-date="${dateKey}">
+                <div class="calendar-day-content pointer-events-none">
+                    <div class="day-number" style="${isSunday ? 'color: #ef4444' : ''}">${day}</div>
+                    ${indicatorsHTML}
+                </div>
+            </div>
+        `);
+    }
+
+    const totalCells = firstDayOfMonth.getDay() + lastDayOfMonth.getDate();
+    const remainingCells = 42 - totalCells;
+    const emptyCellsAfterHTML = Array.from({ length: remainingCells }, () => `<div class="calendar-day-cell other-month"><div class="calendar-day-content"></div></div>`).join('');
+
+    const calendarHTML = `
+        <div class="mb-6">
+            <div class="flex justify-between items-center mb-4">
+                <button id="team-cal-prev" class="icon-btn hover:bg-gray-100 rounded-full transition-colors"><i class="fa-solid fa-chevron-left"></i></button>
+                <h3 class="text-xl font-bold">${formatDateForDisplay(getYYYYMMDD(state.currentMonth), i18n.currentLang).split(',')[1] || state.currentMonth.toLocaleDateString(i18n.currentLang, { month: 'long', year: 'numeric' })}</h3>
+                <button id="team-cal-next" class="icon-btn hover:bg-gray-100 rounded-full transition-colors"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+            <div class="calendar-grid grid grid-cols-7 gap-1 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-2">
+                ${calendarHeaderHTML}
+                ${emptyCellsBeforeHTML}
+                ${dayCellsHTML.join('')}
+                ${emptyCellsAfterHTML}
+            </div>
+            <div id="team-dashboard-date-details" class="mt-4 hidden bg-gray-50 dark:bg-gray-800 rounded-lg p-4 border border-gray-100 dark:border-gray-700">
+                <!-- Details injected here -->
+            </div>
+        </div>
+    `;
+
+
     const membersHTML = sortedMembers.map(member => {
         const balances = member.summary.yearlyLeaveBalances ? (member.summary.yearlyLeaveBalances[dashboardYear] || {}) : {};
         const isAdmin = member.role === TEAM_ROLES.ADMIN;
@@ -3737,10 +3831,74 @@ function renderTeamDashboard() {
     }).join('');
 
     DOM.teamDashboardContent.innerHTML = `
+        ${calendarHTML}
+        <h3 class="text-xl font-bold mb-4" data-i18n="team.members">Team Members</h3>
         <div class="space-y-3">
             ${membersHTML}
         </div>
     `;
+
+    // Attach Calendar Navigation Listeners
+    document.getElementById('team-cal-prev')?.addEventListener('click', () => {
+        state.currentMonth.setMonth(state.currentMonth.getMonth() - 1);
+        renderTeamDashboard();
+    });
+
+    document.getElementById('team-cal-next')?.addEventListener('click', () => {
+        state.currentMonth.setMonth(state.currentMonth.getMonth() + 1);
+        renderTeamDashboard();
+    });
+
+    // Attach Calendar Cell Listeners
+    DOM.teamDashboardContent.querySelectorAll('.calendar-day-cell.current-month').forEach(cell => {
+        cell.addEventListener('click', (e) => {
+            const dateKey = cell.dataset.dashboardDate;
+            if (!dateKey) return;
+
+            // Highlight selected cell
+            DOM.teamDashboardContent.querySelectorAll('.calendar-day-cell.selected-day').forEach(c => c.classList.remove('selected-day'));
+            cell.classList.add('selected-day');
+
+            const dayLeaves = leavesByDate[dateKey] || [];
+            const detailsContainer = document.getElementById('team-dashboard-date-details');
+
+            if (dayLeaves.length === 0) {
+                detailsContainer.innerHTML = `<p class="text-gray-500 text-center text-sm py-2">No team members on leave on ${formatDateForDisplay(dateKey, i18n.currentLang)}.</p>`;
+            } else {
+                let html = `<h4 class="font-bold mb-3">Leaves on ${formatDateForDisplay(dateKey, i18n.currentLang)}:</h4><ul class="space-y-2">`;
+                dayLeaves.forEach(l => {
+                    html += `
+                        <li class="flex items-center justify-between bg-white dark:bg-gray-700 p-2 rounded shadow-sm">
+                            <a href="#" class="team-dash-member-link text-blue-600 dark:text-blue-400 hover:underline font-medium" data-target-user="${l.member.userId}">
+                                ${sanitizeHTML(l.member.displayName)}
+                            </a>
+                            <div class="flex items-center text-sm text-gray-600 dark:text-gray-300">
+                                <span class="w-3 h-3 rounded-full mr-2" style="background-color: ${l.color};"></span>
+                                ${sanitizeHTML(l.leaveName)} (${l.dayType === LEAVE_DAY_TYPES.HALF ? 'Half Day' : 'Full Day'})
+                            </div>
+                        </li>
+                    `;
+                });
+                html += `</ul>`;
+                detailsContainer.innerHTML = html;
+
+                // Attach listeners to member links
+                detailsContainer.querySelectorAll('.team-dash-member-link').forEach(link => {
+                    link.addEventListener('click', (ev) => {
+                        ev.preventDefault();
+                        const targetId = link.dataset.targetUser;
+                        const detailElement = DOM.teamDashboardContent.querySelector(`details[data-user-id="${targetId}"]`);
+                        if (detailElement) {
+                            detailElement.open = true;
+                            detailElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                    });
+                });
+            }
+            detailsContainer.classList.remove('hidden');
+        });
+    });
+
     // Restore the open state of the rows that were open before.
     if (openMemberIds.size > 0) {
         openMemberIds.forEach(userId => {
