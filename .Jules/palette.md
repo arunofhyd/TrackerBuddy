@@ -1,0 +1,3 @@
+## 2024-05-19 - Missing ARIA Labels on Form Inputs and Icon Buttons
+**Learning:** In this application, form inputs that rely on placeholders instead of explicit `<label>` elements, as well as icon-only navigation and action buttons (like `#tog-prev-month-btn`), frequently lack `aria-label`s, causing severe accessibility issues for screen reader users.
+**Action:** When working on UI components in this app, proactively inspect inputs and icon-only buttons for missing `aria-label`s and add them systematically to ensure full keyboard and screen reader accessibility.
