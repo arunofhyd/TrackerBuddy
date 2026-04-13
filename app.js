@@ -4778,12 +4778,19 @@ function setupEventListeners() {
     const showContextMenu = (e, dateKey, x, y) => {
         if (state.selectedLeaveTypeId) return; // Don't show if in selection mode
 
-        // Ensure the day actually has a leave before showing
         const year = new Date(dateKey + 'T00:00:00').getFullYear();
-        if (!state.yearlyData[year]?.activities?.[dateKey]?.leave) return;
+        const hasLeave = !!state.yearlyData[year]?.activities?.[dateKey]?.leave;
 
         e.preventDefault(); // Prevent standard right-click menu or other long-press behaviors
         state.contextMenuDate = dateKey;
+
+        if (hasLeave) {
+            DOM.contextEditLeaveBtn.style.display = 'flex';
+            DOM.contextDeleteLeaveBtn.style.display = 'flex';
+        } else {
+            DOM.contextEditLeaveBtn.style.display = 'none';
+            DOM.contextDeleteLeaveBtn.style.display = 'none';
+        }
 
         // Position the menu
         // Keep it inside the viewport
@@ -4864,15 +4871,26 @@ function setupEventListeners() {
         const dateKey = state.contextMenuDate;
         hideContextMenu();
         if (dateKey) {
-            // Extract the leave type ID so we can enter selection mode for that specific type
             const year = new Date(dateKey + 'T00:00:00').getFullYear();
             const leaveData = state.yearlyData[year]?.activities?.[dateKey]?.leave;
+
             if (leaveData) {
+                // Extract the leave type ID so we can enter selection mode for that specific type
                 setState({
                     selectedLeaveTypeId: leaveData.typeId,
                     leaveSelection: new Set([dateKey])
                 });
                 updateView();
+            } else {
+                // No leave on this day. Fallback to the first available leave type.
+                const visibleLeaveTypes = getVisibleLeaveTypesForYear(year);
+                if (visibleLeaveTypes.length > 0) {
+                    setState({
+                        selectedLeaveTypeId: visibleLeaveTypes[0].id,
+                        leaveSelection: new Set([dateKey])
+                    });
+                    updateView();
+                }
             }
         }
     });
