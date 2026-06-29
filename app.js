@@ -1,5 +1,15 @@
 // Import Firebase modules
 // Dynamic imports for auth and firestore
+// --- Local fonts & icons (bundled, no external CDN needed) ---
+import '@fontsource/inter/300.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
+import '@fontsource/inter/800.css';
+import '@fontsource/league-spartan/400.css';
+import '@fontsource/league-spartan/600.css';
+import '@fortawesome/fontawesome-free/css/all.min.css';
 import { html, render } from 'lit-html';
 import { format } from 'date-fns';
 import { TranslationService } from './services/i18n.js';

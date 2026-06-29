@@ -1,6 +1,10 @@
 // services/i18n.js
 import { LOCAL_STORAGE_KEYS } from '../constants.js';
 
+// Bundle all translation JSON at build time so the app works as a single,
+// self-contained file (no runtime fetch / network needed for i18n).
+const BUNDLED_TRANSLATIONS = import.meta.glob('../public/assets/i18n/*.json', { eager: true });
+
 /**
  * Service to handle application localization.
  */
@@ -81,6 +85,14 @@ export class TranslationService {
      * @returns {Promise<void>}
      */
     async loadTranslations(lang) {
+        // Prefer build-time bundled translations (works offline / single-file).
+        const bundledKey = `../public/assets/i18n/${lang}.json`;
+        const bundled = BUNDLED_TRANSLATIONS[bundledKey];
+        if (bundled) {
+            this.translations = bundled.default || bundled;
+            return;
+        }
+        // Fallback: runtime fetch (used when served normally, e.g. dev/hosting).
         try {
             const response = await fetch(`/assets/i18n/${lang}.json`);
             this.translations = await response.json();
