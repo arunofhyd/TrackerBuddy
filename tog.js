@@ -719,17 +719,17 @@ export function renderCalendar(preserveFocus = false) {
             const numBonus = parseFloat(bonusVal) || 0;
             const dailySum = numVal + numBonus;
 
+            weekTotal += dailySum;
+
+            if(isCurrentMonth) {
+                monthTotal += dailySum;
+                if ((rawVal !== undefined && rawVal !== "") || (rawBonus !== undefined && rawBonus !== "")) monthActiveDays++;
+            }
+            if ((rawVal !== undefined && rawVal !== "") || (rawBonus !== undefined && rawBonus !== "")) {
+                weekActiveDays++;
+            }
+
             if (state.dayVisibility[i]) {
-                weekTotal += dailySum;
-
-                if(isCurrentMonth) {
-                    monthTotal += dailySum;
-                    if (rawVal !== undefined && rawVal !== "") monthActiveDays++;
-                }
-                if (rawVal !== undefined && rawVal !== "") {
-                    weekActiveDays++;
-                }
-
                 const baseOpacity = isCurrentMonth ? 'opacity-100' : 'opacity-40 hover:opacity-100 transition-opacity';
                 let cardBg = isToday ? 'bg-blue-50 dark:bg-blue-900/20' : 'bg-white dark:bg-slate-900';
                 const cardBorder = isToday ? 'border-blue-500 ring-1 ring-blue-500' : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700';
