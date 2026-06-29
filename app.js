@@ -1814,7 +1814,7 @@ async function signUpWithEmail(email, password) {
 
     setButtonLoadingState(button, true);
     try {
-        const newUser = await authService.signUpWithEmailPassword(email, password);
+        const newUser = await authService.signUpWithEmail(email, password);
         handleUserLogin(newUser);
     } catch (error) {
         if (error.code === 'auth/email-already-in-use') {
@@ -1868,7 +1868,7 @@ async function signInWithEmail(email, password) {
 
     setButtonLoadingState(button, true);
     try {
-        const signedInUser = await authService.signInWithEmailPassword(email, password);
+        const signedInUser = await authService.signInWithEmail(email, password);
         handleUserLogin(signedInUser);
     } catch (error) {
         if (error.code === 'auth/invalid-credential' || error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password') {
@@ -1904,7 +1904,7 @@ async function signInWithGoogle() {
     const button = DOM.googleSigninBtn;
     setButtonLoadingState(button, true);
     try {
-        const user = await authService.signInWithGoogle();
+        const user = await authService.signInWithSSO();
         handleUserLogin(user);
     } catch (error) {
         showMessage(i18n.t("auth.msgGoogleFailed").replace('{error}', error.message), 'error');

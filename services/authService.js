@@ -54,21 +54,22 @@ export function onAuthChange(callback) {
 
 // --- Sign-in / sign-up / sign-out actions ---------------------------------
 
-// Sign in with Google. Returns the signed-in user.
-export async function signInWithGoogle() {
+// Sign in via Single Sign-On (currently Google; swap to Apple SSO later).
+// Returns the signed-in user.
+export async function signInWithSSO() {
     const provider = new GoogleAuthProvider();
     const result = await signInWithPopup(auth, provider);
     return result.user;
 }
 
 // Sign in with email + password. Returns the signed-in user.
-export async function signInWithEmailPassword(email, password) {
+export async function signInWithEmail(email, password) {
     const credential = await signInWithEmailAndPassword(auth, email, password);
     return credential.user;
 }
 
 // Create a new account with email + password. Returns the new user.
-export async function signUpWithEmailPassword(email, password) {
+export async function signUpWithEmail(email, password) {
     const credential = await createUserWithEmailAndPassword(auth, email, password);
     return credential.user;
 }
