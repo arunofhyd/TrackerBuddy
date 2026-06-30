@@ -905,7 +905,7 @@ export function renderCalendar(preserveFocus = false) {
 function handleInputChange(key, value) { saveData(key, value); }
 
 function insertValue(key, type) {
-    if(state.lastCalculatedDecimal == 0) { showToast(state.i18n?.t('tog.calcFirst') || "Calculate first!", 'error'); return; }
+    if(state.lastCalculatedDecimal === 0) { showToast(state.i18n?.t('tog.calcFirst') || "Calculate first!", 'error'); return; }
     saveData(key, state.lastCalculatedDecimal);
     showToast(state.i18n?.t('tog.inserted') || "Inserted!", 'success');
 }
