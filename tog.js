@@ -583,11 +583,30 @@ async function saveData(key, value) {
 
                  const fieldPath = `togData.${year}.${month}.${datePart}`;
 
+                 // Legacy/flat copies of this date may also exist at the root of togData
+                 // (e.g. from a restore/import or an older format). We must always clear
+                 // those flat keys too, otherwise the onSnapshot listener reads them back
+                 // and "resurrects" a value the user just deleted. This is the cause of the
+                 // intermittent "delete doesn't stick" bug.
+                 const legacyMainPath = `togData.${datePart}`;
+                 const legacyBonusPath = `togData.bonus_${datePart}`;
+
                  try {
                      if (Object.keys(dayObj).length === 0) {
-                         await updateDoc(userRef, { [fieldPath]: deleteField() });
+                         // Deleting the whole day: remove nested AND any legacy flat copies.
+                         await updateDoc(userRef, {
+                             [fieldPath]: deleteField(),
+                             [legacyMainPath]: deleteField(),
+                             [legacyBonusPath]: deleteField()
+                         });
                      } else {
-                         await updateDoc(userRef, { [fieldPath]: dayObj });
+                         // Writing the day: store nested, and remove legacy flat copies so
+                         // there's a single source of truth (prevents stale flat values).
+                         await updateDoc(userRef, {
+                             [fieldPath]: dayObj,
+                             [legacyMainPath]: deleteField(),
+                             [legacyBonusPath]: deleteField()
+                         });
                      }
                  } catch(e) {
                      console.warn("Update failed, trying set/merge", e);
@@ -602,6 +621,9 @@ async function saveData(key, value) {
                      } else {
                          payload.togData[year][month][datePart] = dayObj;
                      }
+                     // Also clear legacy flat copies in the fallback path.
+                     payload.togData[datePart] = deleteField();
+                     payload.togData[`bonus_${datePart}`] = deleteField();
 
                      await setDoc(userRef, payload, { merge: true });
                  }
