@@ -1417,7 +1417,7 @@ async function deleteActivity(dateKey, timeKey) {
     const timestamp = Date.now();
     state.lastUpdated = timestamp;
 
-    const year = new Date(dateKey).getFullYear();
+    const year = parseInt(dateKey.split('-')[0], 10);
     const originalYearlyData = JSON.parse(JSON.stringify(state.yearlyData));
     const updatedYearlyData = JSON.parse(JSON.stringify(state.yearlyData));
 
@@ -1442,7 +1442,7 @@ async function deleteActivity(dateKey, timeKey) {
 
         // Persist the changes
         if (state.isOnlineMode && state.userId) {
-            const userDocRef = doc(db, "users", state.userId);
+            const userDocRef = doc(db, COLLECTIONS.USERS, state.userId);
             const fieldPathToDelete = `yearlyData.${year}.activities.${dateKey}.${timeKey}`;
             const updates = {
                 [fieldPathToDelete]: deleteField(),
@@ -2439,7 +2439,7 @@ async function deleteLeaveType() {
         try {
             if (state.isOnlineMode && state.userId) {
                 const batch = writeBatch(db);
-                const userDocRef = doc(db, "users", state.userId);
+                const userDocRef = doc(db, COLLECTIONS.USERS, state.userId);
 
                 batch.update(userDocRef, {
                     [`yearlyData.${currentYear}.leaveOverrides.${id}.hidden`]: true,
@@ -2527,7 +2527,7 @@ async function deleteLeaveType() {
                 // To actually DELETE fields in Firestore via merge, we need `deleteField()`.
 
                 const batch = writeBatch(db);
-                const userDocRef = doc(db, "users", state.userId);
+                const userDocRef = doc(db, COLLECTIONS.USERS, state.userId);
 
                 // 1. Update Leave Types
                 batch.update(userDocRef, {
@@ -2750,7 +2750,7 @@ async function editLeaveDay(dateKey) {
 }
 
 async function deleteLeaveDay(dateKey) {
-    const year = new Date(dateKey).getFullYear();
+    const year = parseInt(dateKey.split('-')[0], 10);
     const updatedYearlyData = JSON.parse(JSON.stringify(state.yearlyData));
 
     if (!updatedYearlyData[year] || !updatedYearlyData[year].activities || !updatedYearlyData[year].activities[dateKey] || !updatedYearlyData[year].activities[dateKey].leave) {
@@ -3185,7 +3185,7 @@ async function saveLoggedLeaves() {
 
         if (state.isOnlineMode && state.userId) {
             const batch = writeBatch(db);
-            const userDocRef = doc(db, "users", state.userId);
+            const userDocRef = doc(db, COLLECTIONS.USERS, state.userId);
             let opCount = 0;
 
             // Handle deletions
@@ -5092,7 +5092,7 @@ function setupEventListeners() {
 
             const item = toggleBtn.closest('.leave-overview-item');
             const dateKey = item.dataset.dateKey;
-            const year = new Date(dateKey).getFullYear();
+            const year = parseInt(dateKey.split('-')[0], 10);
 
             const updatedYearlyData = JSON.parse(JSON.stringify(state.yearlyData));
             const leaveData = updatedYearlyData[year]?.activities[dateKey]?.leave;
