@@ -1,19 +1,16 @@
 // Service Worker for TrackerBuddy
 // Cache version - increment to invalidate cache
-const CACHE_NAME = 'trackerbuddy-v3-dynamic-firebase';
+const CACHE_NAME = 'trackerbuddy-v4-dynamic-firebase';
 
-// Static core assets to cache immediately
+// Static core assets to cache immediately.
+// NOTE: Only list files that actually exist in the built output. The app's JS/CSS
+// are bundled by Vite into hashed files under /assets/ (cached dynamically at fetch
+// time), so we must NOT list /app.js, /services/*.js, or /manifest.json here —
+// cache.addAll() rejects entirely if any single entry 404s, which would break
+// offline caching completely.
 const CORE_ASSETS = [
     '/',
     '/index.html',
-    '/app.js',
-    '/constants.js',
-    '/services/i18n.js',
-    '/services/utils.js',
-    '/services/state.js',
-    '/services/logger.js',
-    '/services/firebase.js',
-    '/manifest.json',
     '/assets/logo_rounded.webp',
     '/assets/splashbg.webp',
     '/assets/splashtext.webp'
