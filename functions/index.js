@@ -867,3 +867,107 @@ exports.revokeProWhitelist = onCall({ region: REGION, maxInstances: 10 }, async 
         throw new HttpsError("internal", "Failed to revoke pro whitelist.");
     }
 });
+
+// ---------------------------------------------------------------------------
+// Auth onDelete trigger: clean up all data belonging to a deleted account.
+//
+// Fires automatically (server-side) whenever a user's auth account is deleted
+// — via the Firebase console, the Admin SDK, or a future "Delete My Account"
+// UI. There is no user present to prompt, so this applies the simple default
+// policy:
+//   • If the deleted user was a TEAM ADMIN  -> delete the whole team and
+//     remove every member's team membership (team-transfer is a separate,
+//     future user-facing feature, not handled here).
+//   • If the deleted user was a regular MEMBER -> just remove them from the
+//     team and delete their member summary.
+//   • Always -> delete the user's own document, their history subcollection,
+//     and any leftover pro-whitelist entry.
+//
+// Each step is best-effort (wrapped so one failure doesn't abort the rest),
+// because there is no client to report errors back to.
+// ---------------------------------------------------------------------------
+exports.cleanupDeletedUser = functions
+    .region(REGION)
+    .auth.user()
+    .onDelete(async (user) => {
+        const userId = user.uid;
+        const userEmail = user.email || null;
+        Logger.info(`Cleaning up data for deleted user ${userId}`);
+
+        // 1. Read the user's document to discover team membership.
+        let userData = {};
+        try {
+            const userSnap = await db.collection(COLLECTIONS.USERS).doc(userId).get();
+            userData = userSnap.exists ? userSnap.data() : {};
+        } catch (error) {
+            Logger.error(`Failed to read user doc for ${userId}:`, error);
+        }
+
+        const teamId = userData.teamId || null; // team doc id === roomCode
+
+        // 2. Handle team membership.
+        if (teamId) {
+            try {
+                const teamRef = db.collection(COLLECTIONS.TEAMS).doc(teamId);
+                const teamSnap = await teamRef.get();
+
+                if (teamSnap.exists) {
+                    const teamData = teamSnap.data();
+                    const isAdmin = teamData.adminId === userId;
+
+                    if (isAdmin) {
+                        // Admin deleted -> delete the whole team, kick everyone.
+                        const summaryPath = `${COLLECTIONS.TEAMS}/${teamId}/${COLLECTIONS.MEMBER_SUMMARIES}`;
+                        await deleteCollection(summaryPath);
+
+                        const members = teamData.members || {};
+                        const batch = db.batch();
+                        Object.keys(members).forEach((memberId) => {
+                            // Don't rewrite the deleted user's own doc (removed below).
+                            if (memberId === userId) return;
+                            const memberRef = db.collection(COLLECTIONS.USERS).doc(memberId);
+                            batch.set(memberRef, { teamId: null, teamRole: null }, { merge: true });
+                        });
+                        batch.delete(teamRef);
+                        await batch.commit();
+                        Logger.info(`Deleted team ${teamId} (admin ${userId} removed) and kicked members.`);
+                    } else {
+                        // Regular member deleted -> remove from team + delete summary.
+                        await teamRef.update({
+                            [`members.${userId}`]: admin.firestore.FieldValue.delete()
+                        });
+                        await deleteMemberSummary(userId, teamId);
+                        Logger.info(`Removed member ${userId} from team ${teamId}.`);
+                    }
+                }
+            } catch (error) {
+                Logger.error(`Failed team cleanup for user ${userId} (team ${teamId}):`, error);
+            }
+        }
+
+        // 3. Delete the user's history subcollection (defensive; may be empty).
+        try {
+            await deleteCollection(`${COLLECTIONS.USERS}/${userId}/history`);
+        } catch (error) {
+            Logger.error(`Failed to delete history for ${userId}:`, error);
+        }
+
+        // 4. Delete the user's own document.
+        try {
+            await db.collection(COLLECTIONS.USERS).doc(userId).delete();
+        } catch (error) {
+            Logger.error(`Failed to delete user doc for ${userId}:`, error);
+        }
+
+        // 5. Remove any leftover pro-whitelist entry (keyed by email).
+        if (userEmail) {
+            try {
+                await db.collection(COLLECTIONS.PRO_WHITELIST).doc(userEmail).delete();
+            } catch (error) {
+                // Non-fatal: entry may not exist.
+            }
+        }
+
+        Logger.info(`Cleanup complete for deleted user ${userId}`);
+        return null;
+    });
