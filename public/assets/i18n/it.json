@@ -182,7 +182,8 @@
     "excludeWeekendsMessage": "Includere questi giorni?",
     "days": "giorni",
     "applyToAllYears": "Applica a tutti gli anni",
-    "selectMore": "Seleziona di più"
+    "selectMore": "Seleziona di più",
+    "deleteLeaveEntry": "Elimina Lascia"
   },
   "search": {
     "placeholder": "Cerca...",
@@ -291,7 +292,8 @@
     "upgrade": "Passa a Pro",
     "standard": "Standard",
     "labelPro": "Pro",
-    "coAdmin": "Co-Admin"
+    "coAdmin": "Co-Admin",
+    "msgRoleUpdated": "Ruolo utente aggiornato a {role}."
   },
   "admin": {
     "dashboard": "Admin",
@@ -325,7 +327,11 @@
     "emptyCSV": "CSV vuoto o non valido.",
     "restoreSuccess": "{count} record ripristinati.",
     "restoreError": "Errore ripristino.",
-    "readError": "Errore lettura file."
+    "readError": "Errore lettura file.",
+    "realTimeEnabled": "Aggiornamenti in tempo reale abilitati.",
+    "realTimeDisabled": "Aggiornamenti in tempo reale disabilitati.",
+    "syncSuccess": "Sincronizzazione riuscita.",
+    "syncFailed": "Sincronizzazione non riuscita."
   },
   "colors": {
     "red": "Rosso",
@@ -371,5 +377,19 @@
     "restoreDirectly": "Ripristina direttamente in TOGtracker",
     "expectedPerDay": "PREVISTO/GIORNO",
     "pasteTip": "Incolla nelle celle con"
+  },
+  "togHelp": {
+    "howToUse": "Come utilizzare TOG Tracker",
+    "title": "Come utilizzare TOG Tracker",
+    "enterTitle": "Orari di ingresso",
+    "enterDesc": "Digita le ore lavorate (come decimale, ad esempio 5.2) direttamente nella casella bianca per ogni giorno. Si salva automaticamente.",
+    "bonusTitle": "Iniezioni manuali (riga gialla)",
+    "bonusDesc": "La riga gialla sotto ogni casella bianca indica le ore extra o bonus. Utilizza i convertitori per calcolare un valore in Memoria, quindi tocca l'icona della freccia per inserirlo in una cella.",
+    "leaveTitle": "Visualizzazione dei dati relativi alle ferie",
+    "leaveDesc": "Premi il pulsante con il logo TrackerBuddy al centro per sovrapporre i dati delle ferie da TrackerBuddy a questo calendario. Premerlo di nuovo per nasconderlo.",
+    "convertTitle": "Convertitori",
+    "convertDesc": "Utilizza Time to TOG per trasformare ore e minuti in un numero decimale o TOG to Time per fare il contrario. Il risultato viene conservato in memoria per l'iniezione.",
+    "viewTitle": "Visualizza opzioni",
+    "viewDesc": "Utilizza il menu per mostrare o nascondere i convertitori, scegli quali giorni della settimana sono visibili e imposta le ore giornaliere previste per i totali e le medie."
   }
 }

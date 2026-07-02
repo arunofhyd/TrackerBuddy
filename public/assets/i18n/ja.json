@@ -182,7 +182,8 @@
     "excludeWeekendsMessage": "これらの日を含めますか？",
     "days": "日",
     "applyToAllYears": "すべての年に適用する",
-    "selectMore": "さらに選択"
+    "selectMore": "さらに選択",
+    "deleteLeaveEntry": "休暇の削除"
   },
   "search": {
     "placeholder": "活動、メモを検索...",
@@ -325,7 +326,11 @@
     "emptyCSV": "CSVファイルが空か無効です。",
     "restoreSuccess": "{count}件のレコードを復元しました。",
     "restoreError": "CSVからのデータ復元エラー。",
-    "readError": "ファイル読み込みエラー。"
+    "readError": "ファイル読み込みエラー。",
+    "realTimeEnabled": "リアルタイム更新が有効になりました。",
+    "realTimeDisabled": "リアルタイム更新が無効になっています。",
+    "syncSuccess": "正常に同期されました。",
+    "syncFailed": "同期に失敗しました。"
   },
   "colors": {
     "red": "赤",
@@ -371,5 +376,19 @@
     "restoreDirectly": "TOGtracker に直接復元",
     "expectedPerDay": "予想/日",
     "pasteTip": "を使用してセルに貼り付けます"
+  },
+  "togHelp": {
+    "howToUse": "TOGトラッカーの使い方",
+    "title": "TOGトラッカーの使い方",
+    "enterTitle": "時間の入力",
+    "enterDesc": "毎日の労働時間を白いボックスに直接入力します (小数として、例: 5.2)。自動的に保存されます。",
+    "bonusTitle": "手動注射（黄色の列）",
+    "bonusDesc": "各白いボックスの下の黄色の行は追加時間またはボーナス時間です。コンバータを使用してメモリ内の値を計算し、矢印アイコンをタップしてセルに値を挿入します。",
+    "leaveTitle": "休暇データの表示",
+    "leaveDesc": "中央にある TrackerBuddy のロゴ ボタンを押すと、TrackerBuddy からの休暇データがこのカレンダーにオーバーレイされます。もう一度押すと非表示になります。",
+    "convertTitle": "コンバーター",
+    "convertDesc": "Time to TOG を使用して時と分を小数に変換するか、TOG to Time を使用してその逆を行います。結果は注入のためにメモリに保持されます。",
+    "viewTitle": "表示オプション",
+    "viewDesc": "メニューを使用してコンバータを表示または非表示にし、表示する平日を選択し、合計と平均の 1 日あたりの予想時間を設定します。"
   }
 }

@@ -182,7 +182,8 @@
     "excludeWeekendsMessage": "Incluir estes dias?",
     "days": "dias",
     "applyToAllYears": "Aplicar a todos os anos",
-    "selectMore": "Selecionar Mais"
+    "selectMore": "Selecionar Mais",
+    "deleteLeaveEntry": "Excluir licença"
   },
   "search": {
     "placeholder": "Pesquisar...",
@@ -291,7 +292,8 @@
     "upgrade": "Melhorar para Pro",
     "standard": "Normal",
     "labelPro": "Pro",
-    "coAdmin": "Co-Administrador"
+    "coAdmin": "Co-Administrador",
+    "msgRoleUpdated": "Função do usuário atualizada para {role}."
   },
   "admin": {
     "dashboard": "Painel Admin",
@@ -325,7 +327,11 @@
     "emptyCSV": "CSV vazio ou inválido.",
     "restoreSuccess": "{count} registos recuperados.",
     "restoreError": "Erro ao restaurar.",
-    "readError": "Erro ao ler ficheiro."
+    "readError": "Erro ao ler ficheiro.",
+    "realTimeEnabled": "Atualizações em tempo real habilitadas.",
+    "realTimeDisabled": "Atualizações em tempo real desativadas.",
+    "syncSuccess": "Sincronizado com sucesso.",
+    "syncFailed": "Falha na sincronização."
   },
   "colors": {
     "red": "Vermelho",
@@ -371,5 +377,19 @@
     "restoreDirectly": "Restaure diretamente no TOGtracker",
     "expectedPerDay": "ESPERADO / DIA",
     "pasteTip": "Cole nas células com"
+  },
+  "togHelp": {
+    "howToUse": "Como usar o TOG Tracker",
+    "title": "Como usar o TOG Tracker",
+    "enterTitle": "Inserindo horas",
+    "enterDesc": "Digite suas horas trabalhadas (como decimal, por exemplo, 5,2) diretamente na caixa branca para cada dia. Ele salva automaticamente.",
+    "bonusTitle": "Injeções manuais (linha amarela)",
+    "bonusDesc": "A linha amarela abaixo de cada caixa branca é para horas extras ou bônus. Use os conversores para calcular um valor na memória e toque no ícone de seta para injetá-lo em uma célula.",
+    "leaveTitle": "Visualizando dados de licença",
+    "leaveDesc": "Pressione o botão do logotipo do TrackerBuddy no centro para sobrepor os dados de licença do TrackerBuddy neste calendário. Pressione novamente para ocultá-lo.",
+    "convertTitle": "Conversores",
+    "convertDesc": "Use Time to TOG para transformar horas e minutos em números decimais ou TOG to Time para fazer o inverso. O resultado é mantido na memória para injeção.",
+    "viewTitle": "Ver opções",
+    "viewDesc": "Use o menu para mostrar ou ocultar os conversores, escolher quais dias da semana ficarão visíveis e definir as horas esperadas por dia para totais e médias."
   }
 }

@@ -182,7 +182,8 @@
     "excludeWeekendsMessage": "是否计入周末？",
     "days": "天",
     "applyToAllYears": "应用于所有年份",
-    "selectMore": "选择更多"
+    "selectMore": "选择更多",
+    "deleteLeaveEntry": "删除休假"
   },
   "search": {
     "placeholder": "搜索...",
@@ -291,7 +292,8 @@
     "upgrade": "升级 Pro",
     "standard": "标准版",
     "labelPro": "Pro",
-    "coAdmin": "副管"
+    "coAdmin": "副管",
+    "msgRoleUpdated": "用户角色已更新为 {role}。"
   },
   "admin": {
     "dashboard": "管理后台",
@@ -325,7 +327,11 @@
     "emptyCSV": "文件无效。",
     "restoreSuccess": "成功恢复 {count} 条记录。",
     "restoreError": "恢复失败。",
-    "readError": "读取失败。"
+    "readError": "读取失败。",
+    "realTimeEnabled": "启用实时更新。",
+    "realTimeDisabled": "实时更新已禁用。",
+    "syncSuccess": "同步成功。",
+    "syncFailed": "同步失败。"
   },
   "colors": {
     "red": "红",
@@ -371,5 +377,19 @@
     "restoreDirectly": "直接恢复到 TOGtracker",
     "expectedPerDay": "预计/天",
     "pasteTip": "粘贴到单元格中"
+  },
+  "togHelp": {
+    "howToUse": "如何使用 TOG 追踪器",
+    "title": "如何使用 TOG 追踪器",
+    "enterTitle": "输入时间",
+    "enterDesc": "直接在白色框中输入每天的工作时间（以小数形式，例如 5.2）。它会自动保存。",
+    "bonusTitle": "手动注射（黄行）",
+    "bonusDesc": "每个白框下方的黄色行表示额外或奖励时间。使用转换器将值计算到内存中，然后点击箭头图标将其注入单元格中。",
+    "leaveTitle": "查看休假数据",
+    "leaveDesc": "按中间的 TrackerBuddy 徽标按钮，将 TrackerBuddy 的休假数据叠加到此日历上。再按一次即可将其隐藏。",
+    "convertTitle": "转换器",
+    "convertDesc": "使用 Time to TOG 将小时和分钟转换为小数，或使用 TOG to Time 进行相反的操作。结果保存在内存中以供注入。",
+    "viewTitle": "查看选项",
+    "viewDesc": "使用菜单显示或隐藏转换器，选择可见的工作日，并设置每天的总计和平均值的预期小时数。"
   }
 }
