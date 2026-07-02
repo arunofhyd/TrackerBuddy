@@ -182,7 +182,8 @@
     "excludeWeekendsMessage": "Voulez-vous inclure ces jours ?",
     "days": "jours",
     "applyToAllYears": "Appliquer à toutes les années",
-    "selectMore": "Sélectionner plus"
+    "selectMore": "Sélectionner plus",
+    "deleteLeaveEntry": "Supprimer un congé"
   },
   "search": {
     "placeholder": "Rechercher des activités, des notes...",
@@ -325,7 +326,11 @@
     "emptyCSV": "Le fichier CSV est vide ou invalide.",
     "restoreSuccess": "{count} enregistrements restaurés avec succès.",
     "restoreError": "Erreur lors de la restauration des données depuis le CSV.",
-    "readError": "Erreur lors de la lecture du fichier."
+    "readError": "Erreur lors de la lecture du fichier.",
+    "realTimeEnabled": "Mises à jour en temps réel activées.",
+    "realTimeDisabled": "Mises à jour en temps réel désactivées.",
+    "syncSuccess": "Synchronisé avec succès.",
+    "syncFailed": "La synchronisation a échoué."
   },
   "colors": {
     "red": "Rouge",
@@ -371,5 +376,19 @@
     "restoreDirectly": "Restaurer directement dans TOGtracker",
     "expectedPerDay": "PRÉVU / JOUR",
     "pasteTip": "Coller dans les cellules avec"
+  },
+  "togHelp": {
+    "howToUse": "Comment utiliser TOG Tracker",
+    "title": "Comment utiliser TOG Tracker",
+    "enterTitle": "Saisir les heures",
+    "enterDesc": "Tapez vos heures travaillées (sous forme décimale, par exemple 5,2) directement dans la case blanche de chaque jour. Il enregistre automatiquement.",
+    "bonusTitle": "Injections manuelles (rangée jaune)",
+    "bonusDesc": "La ligne jaune sous chaque case blanche correspond aux heures supplémentaires ou bonus. Utilisez les convertisseurs pour calculer une valeur en mémoire, puis appuyez sur l'icône en forme de flèche pour l'injecter dans une cellule.",
+    "leaveTitle": "Affichage des données de congé",
+    "leaveDesc": "Appuyez sur le bouton du logo TrackerBuddy au centre pour superposer vos données de congé de TrackerBuddy sur ce calendrier. Appuyez à nouveau dessus pour le masquer.",
+    "convertTitle": "Convertisseurs",
+    "convertDesc": "Utilisez Time to TOG pour transformer les heures et les minutes en décimales, ou TOG to Time pour faire l'inverse. Le résultat est conservé en mémoire pour injection.",
+    "viewTitle": "Afficher les options",
+    "viewDesc": "Utilisez le menu pour afficher ou masquer les convertisseurs, choisissez les jours de la semaine qui sont visibles et définissez vos heures par jour prévues pour les totaux et les moyennes."
   }
 }

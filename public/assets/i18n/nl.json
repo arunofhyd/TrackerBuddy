@@ -182,7 +182,8 @@
     "excludeWeekendsMessage": "Wil je deze dagen opnemen?",
     "days": "dagen",
     "applyToAllYears": "Toepassen op alle jaren",
-    "selectMore": "Selecteer meer"
+    "selectMore": "Selecteer meer",
+    "deleteLeaveEntry": "Verlof verwijderen"
   },
   "search": {
     "placeholder": "Zoek activiteiten, notities...",
@@ -325,7 +326,11 @@
     "emptyCSV": "Het CSV-bestand is leeg of ongeldig.",
     "restoreSuccess": "{count} records succesvol hersteld.",
     "restoreError": "Fout bij herstellen gegevens uit CSV.",
-    "readError": "Fout bij lezen bestand."
+    "readError": "Fout bij lezen bestand.",
+    "realTimeEnabled": "Realtime updates ingeschakeld.",
+    "realTimeDisabled": "Realtime updates uitgeschakeld.",
+    "syncSuccess": "Gesynchroniseerd.",
+    "syncFailed": "Synchronisatie mislukt."
   },
   "colors": {
     "red": "Rood",
@@ -371,5 +376,19 @@
     "restoreDirectly": "Herstel direct in TOGtracker",
     "expectedPerDay": "VERWACHT / DAG",
     "pasteTip": "Plak in cellen met"
+  },
+  "togHelp": {
+    "howToUse": "Hoe TOG Tracker te gebruiken",
+    "title": "Hoe TOG Tracker te gebruiken",
+    "enterTitle": "Uren invoeren",
+    "enterDesc": "Typ uw gewerkte uren (als decimaal, bijvoorbeeld 5.2) voor elke dag rechtstreeks in het witte vak. Het wordt automatisch opgeslagen.",
+    "bonusTitle": "Handmatige injecties (gele rij)",
+    "bonusDesc": "De gele rij onder elk wit vakje is voor extra- of bonusuren. Gebruik de conversieprogramma's om een ​​waarde in het geheugen te berekenen en tik vervolgens op het pijlpictogram om deze in een cel te injecteren.",
+    "leaveTitle": "Verlofgegevens bekijken",
+    "leaveDesc": "Druk op de TrackerBuddy-logoknop in het midden om uw verlofgegevens van TrackerBuddy op deze kalender te plaatsen. Druk er nogmaals op om het te verbergen.",
+    "convertTitle": "Converters",
+    "convertDesc": "Gebruik Time to TOG om uren en minuten om te zetten in een decimaal getal, of TOG to Time om het omgekeerde te doen. Het resultaat wordt in het geheugen bewaard voor injectie.",
+    "viewTitle": "Bekijk opties",
+    "viewDesc": "Gebruik het menu om de converters te tonen of te verbergen, kies welke weekdagen zichtbaar zijn en stel uw verwachte uren per dag in voor de totalen en gemiddelden."
   }
 }

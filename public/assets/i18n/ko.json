@@ -182,7 +182,8 @@
     "excludeWeekendsMessage": "이 요일을 포함하시겠습니까?",
     "days": "일",
     "applyToAllYears": "모든 연도에 적용",
-    "selectMore": "더 선택"
+    "selectMore": "더 선택",
+    "deleteLeaveEntry": "휴가 삭제"
   },
   "search": {
     "placeholder": "활동, 메모 검색...",
@@ -325,7 +326,11 @@
     "emptyCSV": "CSV 파일이 비어 있거나 유효하지 않습니다.",
     "restoreSuccess": "{count}개의 레코드가 성공적으로 복원되었습니다.",
     "restoreError": "CSV에서 데이터 복원 오류.",
-    "readError": "파일 읽기 오류."
+    "readError": "파일 읽기 오류.",
+    "realTimeEnabled": "실시간 업데이트가 활성화되었습니다.",
+    "realTimeDisabled": "실시간 업데이트가 비활성화되었습니다.",
+    "syncSuccess": "성공적으로 동기화되었습니다.",
+    "syncFailed": "동기화에 실패했습니다."
   },
   "colors": {
     "red": "빨강",
@@ -371,5 +376,19 @@
     "restoreDirectly": "TOGtracker로 직접 복원",
     "expectedPerDay": "예상 / 일",
     "pasteTip": "다음을 사용하여 셀에 붙여넣습니다."
+  },
+  "togHelp": {
+    "howToUse": "TOG 추적기 사용 방법",
+    "title": "TOG 추적기 사용 방법",
+    "enterTitle": "입장시간",
+    "enterDesc": "매일 흰색 상자에 근무 시간(소수점, 예: 5.2)을 직접 입력하세요. 자동으로 저장됩니다.",
+    "bonusTitle": "수동 주사(노란색 줄)",
+    "bonusDesc": "각 흰색 상자 아래의 노란색 줄은 추가 시간 또는 보너스 시간을 나타냅니다. 변환기를 사용하여 메모리의 값을 계산한 다음 화살표 아이콘을 탭하여 셀에 삽입합니다.",
+    "leaveTitle": "휴가 데이터 보기",
+    "leaveDesc": "중앙에 있는 TrackerBuddy 로고 버튼을 누르면 TrackerBuddy의 휴가 데이터가 이 달력에 오버레이됩니다. 숨기려면 다시 누르세요.",
+    "convertTitle": "변환기",
+    "convertDesc": "시간을 TOG로 사용하여 시간과 분을 소수로 바꾸거나, TOG를 시간으로 바꾸어 그 반대로 바꿉니다. 결과는 주입을 위해 메모리에 보관됩니다.",
+    "viewTitle": "보기 옵션",
+    "viewDesc": "메뉴를 사용하여 변환기를 표시하거나 숨기고, 표시할 평일을 선택하고, 총계 및 평균에 대한 일일 예상 시간을 설정하십시오."
   }
 }

@@ -182,7 +182,8 @@
     "excludeWeekendsMessage": "Kira Sabtu/Ahad juga?",
     "days": "hari",
     "applyToAllYears": "Gunakan untuk semua tahun",
-    "selectMore": "Pilih Lebih Banyak"
+    "selectMore": "Pilih Lebih Banyak",
+    "deleteLeaveEntry": "Padam Cuti"
   },
   "search": {
     "placeholder": "Cari...",
@@ -291,7 +292,8 @@
     "upgrade": "Tingkat ke Pro",
     "standard": "Standard",
     "labelPro": "Pro",
-    "coAdmin": "Pentadbir Bersama"
+    "coAdmin": "Pentadbir Bersama",
+    "msgRoleUpdated": "Peranan pengguna dikemas kini kepada {role}."
   },
   "admin": {
     "dashboard": "Dashboard Admin",
@@ -325,7 +327,11 @@
     "emptyCSV": "Fail CSV kosong atau rosak",
     "restoreSuccess": "{count} item dipulihkan",
     "restoreError": "Gagal pulihkan",
-    "readError": "Gagal baca fail"
+    "readError": "Gagal baca fail",
+    "realTimeEnabled": "Kemas kini masa nyata didayakan.",
+    "realTimeDisabled": "Kemas kini masa nyata dilumpuhkan.",
+    "syncSuccess": "Berjaya disegerakkan.",
+    "syncFailed": "Penyegerakan gagal."
   },
   "colors": {
     "red": "Merah",
@@ -371,5 +377,19 @@
     "restoreDirectly": "Pulihkan terus ke TOGtracker",
     "expectedPerDay": "DIJANGKA / HARI",
     "pasteTip": "Tampal ke dalam sel dengan"
+  },
+  "togHelp": {
+    "howToUse": "Cara menggunakan TOG Tracker",
+    "title": "Cara menggunakan TOG Tracker",
+    "enterTitle": "Memasuki Waktu",
+    "enterDesc": "Taipkan waktu kerja anda (sebagai perpuluhan, cth. 5.2) terus ke dalam kotak putih untuk setiap hari. Ia menjimatkan secara automatik.",
+    "bonusTitle": "Suntikan Manual (Baris Kuning)",
+    "bonusDesc": "Barisan kuning di bawah setiap kotak putih adalah untuk jam tambahan atau bonus. Gunakan penukar untuk mengira nilai ke dalam Memori, kemudian ketik ikon anak panah untuk menyuntiknya ke dalam sel.",
+    "leaveTitle": "Melihat Data Cuti",
+    "leaveDesc": "Tekan butang logo TrackerBuddy di tengah untuk menindih data cuti anda daripada TrackerBuddy ke kalendar ini. Tekan sekali lagi untuk menyembunyikannya.",
+    "convertTitle": "Penukar",
+    "convertDesc": "Gunakan Masa untuk TOG untuk menukar jam dan minit kepada perpuluhan, atau TOG kepada Masa untuk melakukan sebaliknya. Hasilnya disimpan dalam Memori untuk disuntik.",
+    "viewTitle": "Lihat Pilihan",
+    "viewDesc": "Gunakan menu untuk menunjukkan atau menyembunyikan penukar, pilih hari bekerja yang boleh dilihat dan tetapkan jam jangkaan anda setiap hari untuk jumlah dan purata."
   }
 }

@@ -182,7 +182,8 @@
     "excludeWeekendsMessage": "Có tính luôn thứ 7, CN không?",
     "days": "ngày",
     "applyToAllYears": "Áp dụng cho tất cả các năm",
-    "selectMore": "Chọn thêm"
+    "selectMore": "Chọn thêm",
+    "deleteLeaveEntry": "Xóa nghỉ phép"
   },
   "search": {
     "placeholder": "Tìm kiếm...",
@@ -291,7 +292,8 @@
     "upgrade": "Nâng cấp Pro",
     "standard": "Thường",
     "labelPro": "Pro",
-    "coAdmin": "Co-Admin"
+    "coAdmin": "Co-Admin",
+    "msgRoleUpdated": "Vai trò của người dùng đã được cập nhật thành {role}."
   },
   "admin": {
     "dashboard": "Trang Admin",
@@ -325,7 +327,11 @@
     "emptyCSV": "File rỗng hoặc lỗi.",
     "restoreSuccess": "Khôi phục {count} mục.",
     "restoreError": "Lỗi khôi phục.",
-    "readError": "Lỗi đọc file."
+    "readError": "Lỗi đọc file.",
+    "realTimeEnabled": "Đã bật cập nhật theo thời gian thực.",
+    "realTimeDisabled": "Cập nhật thời gian thực bị vô hiệu hóa.",
+    "syncSuccess": "Đã đồng bộ hóa thành công.",
+    "syncFailed": "Đồng bộ hóa không thành công."
   },
   "colors": {
     "red": "Đỏ",
@@ -371,5 +377,19 @@
     "restoreDirectly": "Khôi phục trực tiếp vào TOGtracker",
     "expectedPerDay": "DỰ KIẾN/ NGÀY",
     "pasteTip": "Dán vào ô với"
+  },
+  "togHelp": {
+    "howToUse": "Cách sử dụng TOG Tracker",
+    "title": "Cách sử dụng TOG Tracker",
+    "enterTitle": "Đang nhập giờ",
+    "enterDesc": "Nhập trực tiếp số giờ làm việc của bạn (dưới dạng số thập phân, ví dụ: 5.2) vào hộp màu trắng cho mỗi ngày. Nó tự động lưu.",
+    "bonusTitle": "Tiêm thủ công (Hàng vàng)",
+    "bonusDesc": "Hàng màu vàng bên dưới mỗi ô màu trắng dành cho số giờ làm thêm hoặc thưởng. Sử dụng bộ chuyển đổi để tính giá trị vào Bộ nhớ, sau đó nhấn vào biểu tượng mũi tên để đưa giá trị đó vào một ô.",
+    "leaveTitle": "Xem dữ liệu nghỉ phép",
+    "leaveDesc": "Nhấn nút logo TrackerBuddy ở giữa để phủ dữ liệu nghỉ phép của bạn từ TrackerBuddy lên lịch này. Nhấn lại lần nữa để ẩn nó.",
+    "convertTitle": "Bộ chuyển đổi",
+    "convertDesc": "Sử dụng Time to TOG để chuyển giờ và phút thành số thập phân hoặc TOG to Time để làm ngược lại. Kết quả được lưu trong Bộ nhớ để tiêm.",
+    "viewTitle": "Xem tùy chọn",
+    "viewDesc": "Sử dụng menu để hiển thị hoặc ẩn bộ chuyển đổi, chọn những ngày trong tuần hiển thị và đặt số giờ dự kiến ​​mỗi ngày của bạn cho tổng số và số trung bình."
   }
 }

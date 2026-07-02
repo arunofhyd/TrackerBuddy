@@ -102,6 +102,10 @@ function cacheDOM() {
     DOM.converterRestoreBtn = document.getElementById('tog-converter-restore-btn');
     DOM.converterOutput = document.getElementById('tog-converter-output');
     DOM.converterCancelBtn = document.getElementById('tog-converter-cancel-btn');
+
+    DOM.helpBtn = document.getElementById('tog-help-btn');
+    DOM.helpModal = document.getElementById('tog-help-modal');
+    DOM.closeHelpBtn = document.getElementById('tog-close-help-btn');
 }
 
 let convertedJSON = null;
@@ -301,6 +305,20 @@ function bindEvents() {
     DOM.converterDownloadBtn?.addEventListener('click', downloadConvertedTogData);
     DOM.converterRestoreBtn?.addEventListener('click', restoreConvertedTogData);
     DOM.converterCancelBtn?.addEventListener('click', closeTogDataConverterModal);
+
+    // How to use TOG Tracker help modal
+    DOM.helpBtn?.addEventListener('click', () => {
+        DOM.helpModal?.classList.add('visible');
+        closeDropdown();
+    });
+    DOM.closeHelpBtn?.addEventListener('click', () => {
+        DOM.helpModal?.classList.remove('visible');
+    });
+    DOM.helpModal?.addEventListener('click', (e) => {
+        if (e.target === DOM.helpModal) {
+            DOM.helpModal.classList.remove('visible');
+        }
+    });
 
     document.getElementById('tog-logout-btn')?.addEventListener('click', () => {
         if(window.appSignOut) window.appSignOut();

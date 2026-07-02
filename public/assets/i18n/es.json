@@ -182,7 +182,8 @@
     "excludeWeekendsMessage": "¿Quieres contar estos días?",
     "days": "días",
     "applyToAllYears": "Aplicar a todos los años",
-    "selectMore": "Seleccionar más"
+    "selectMore": "Seleccionar más",
+    "deleteLeaveEntry": "Eliminar salir"
   },
   "search": {
     "placeholder": "Buscar...",
@@ -291,7 +292,8 @@
     "upgrade": "Mejorar a Pro",
     "standard": "Estándar",
     "labelPro": "Pro",
-    "coAdmin": "Co-Admin"
+    "coAdmin": "Co-Admin",
+    "msgRoleUpdated": "Rol de usuario actualizado a {role}."
   },
   "admin": {
     "dashboard": "Panel Admin",
@@ -325,7 +327,11 @@
     "emptyCSV": "CSV vacío o mal.",
     "restoreSuccess": "{count} registros recuperados.",
     "restoreError": "Error al restaurar.",
-    "readError": "Error leyendo archivo."
+    "readError": "Error leyendo archivo.",
+    "realTimeEnabled": "Actualizaciones en tiempo real habilitadas.",
+    "realTimeDisabled": "Actualizaciones en tiempo real deshabilitadas.",
+    "syncSuccess": "Sincronizado correctamente.",
+    "syncFailed": "Error de sincronización."
   },
   "colors": {
     "red": "Rojo",
@@ -371,5 +377,19 @@
     "restoreDirectly": "Restaurar directamente en TOGtracker",
     "expectedPerDay": "ESPERADO / DÍA",
     "pasteTip": "Pegar en las celdas con"
+  },
+  "togHelp": {
+    "howToUse": "Cómo utilizar TOG Tracker",
+    "title": "Cómo utilizar TOG Tracker",
+    "enterTitle": "Introducir horas",
+    "enterDesc": "Escriba sus horas trabajadas (como decimal, por ejemplo, 5,2) directamente en el cuadro blanco para cada día. Se guarda automáticamente.",
+    "bonusTitle": "Inyecciones manuales (fila amarilla)",
+    "bonusDesc": "La fila amarilla debajo de cada cuadro blanco es para horas extra o bonificaciones. Utilice los convertidores para calcular un valor en la Memoria, luego toque el icono de flecha para inyectarlo en una celda.",
+    "leaveTitle": "Visualización de datos de licencia",
+    "leaveDesc": "Presione el botón del logotipo de TrackerBuddy en el centro para superponer los datos de sus licencias de TrackerBuddy en este calendario. Presiónelo nuevamente para ocultarlo.",
+    "convertTitle": "Convertidores",
+    "convertDesc": "Utilice Time to TOG para convertir horas y minutos a decimales, o TOG to Time para hacer lo contrario. El resultado se guarda en la memoria para inyectarlo.",
+    "viewTitle": "Ver opciones",
+    "viewDesc": "Utilice el menú para mostrar u ocultar los convertidores, elija qué días de la semana son visibles y establezca las horas previstas por día para los totales y promedios."
   }
 }
