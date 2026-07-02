@@ -239,6 +239,10 @@
                                 <p id="tog-menu-user-email" class="text-xs text-slate-500 dark:text-slate-400 truncate">Guest</p>
                             </div>
                         </div>
+                        <button id="tog-help-btn" class="w-full text-left px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg flex items-center gap-2 transition-colors">
+                            <i class="fas fa-circle-question w-4 text-center"></i>
+                            <span data-i18n="togHelp.howToUse">How to use TOG Tracker</span>
+                        </button>
                         <button id="tog-data-converter-btn" class="w-full text-left px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg flex items-center gap-2 transition-colors">
                             <i class="fas fa-exchange-alt w-4 text-center flex-shrink-0"></i>
                             <span data-i18n="tog.dataConverter" data-i18n-title="tog.dataConverter" title="Data Converter">Data Converter</span>
@@ -615,6 +619,63 @@
                 <div>
                     <h4 class="font-bold text-lg mb-1" data-i18n="help.manageLeaveTitle">Managing Leaves</h4>
                     <p class="text-sm text-gray-600 dark:text-gray-400" data-i18n="help.manageLeaveDesc">Right-click (or long-press on mobile) any logged day on the calendar to instantly Delete, Edit, or Select More.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="tog-help-modal" class="smooth-modal fixed inset-0 flex items-center justify-center p-4 z-50 modal-backdrop">
+    <div class="modal-container rounded-xl shadow-2xl p-6 w-full max-w-md max-h-[85vh] overflow-y-auto">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold" data-i18n="togHelp.title">How to use TOG Tracker</h2>
+            <button id="tog-close-help-btn" class="icon-btn rounded-full active:scale-95 transition-all duration-200" aria-label="Close help" data-i18n-aria-label="help.close">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+        <div class="space-y-8">
+            <div class="flex items-start gap-5">
+                <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0 text-blue-600 shadow-sm mt-1">
+                    <i class="fas fa-keyboard text-xl"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-1" data-i18n="togHelp.enterTitle">Entering Hours</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-400" data-i18n="togHelp.enterDesc">Type your worked hours (as a decimal, e.g. 5.2) directly into the white box for each day. It saves automatically.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-5">
+                <div class="w-12 h-12 rounded-full bg-yellow-100 flex items-center justify-center flex-shrink-0 text-yellow-600 shadow-sm mt-1">
+                    <i class="fas fa-arrow-down-to-line text-xl"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-1" data-i18n="togHelp.bonusTitle">Manual Injections (Yellow Row)</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-400" data-i18n="togHelp.bonusDesc">The yellow row beneath each white box is for extra/bonus hours. Use the converters to calculate a value into Memory, then tap the arrow icon to inject it into a cell.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-5">
+                <div class="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center flex-shrink-0 text-purple-600 shadow-sm mt-1">
+                    <i class="fas fa-clock-rotate-left text-xl"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-1" data-i18n="togHelp.leaveTitle">Viewing Leave Data</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-400" data-i18n="togHelp.leaveDesc">Press the TrackerBuddy logo button in the center to overlay your leave data (from TrackerBuddy) onto this calendar. Press it again to hide it.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-5">
+                <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0 text-green-600 shadow-sm mt-1">
+                    <i class="fas fa-calculator text-xl"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-1" data-i18n="togHelp.convertTitle">Converters</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-400" data-i18n="togHelp.convertDesc">Use "Time to TOG" to turn hours &amp; minutes into a decimal, or "TOG to Time" to do the reverse. The result is held in Memory for injecting.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-5">
+                <div class="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center flex-shrink-0 text-slate-600 shadow-sm mt-1">
+                    <i class="fas fa-sliders text-xl"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-1" data-i18n="togHelp.viewTitle">View Options</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-400" data-i18n="togHelp.viewDesc">Use the menu to show/hide the converters, choose which weekdays are visible, and set your expected hours per day for the totals and averages.</p>
                 </div>
             </div>
         </div>

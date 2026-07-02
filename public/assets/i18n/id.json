@@ -182,7 +182,8 @@
     "excludeWeekendsMessage": "Apakah Anda ingin menyertakan hari-hari ini?",
     "days": "hari",
     "applyToAllYears": "Terapkan untuk semua tahun",
-    "selectMore": "Pilih Lebih Banyak"
+    "selectMore": "Pilih Lebih Banyak",
+    "deleteLeaveEntry": "Hapus Cuti"
   },
   "search": {
     "placeholder": "Cari aktivitas, catatan...",
@@ -325,7 +326,11 @@
     "emptyCSV": "File CSV kosong atau tidak valid.",
     "restoreSuccess": "Berhasil memulihkan {count} catatan.",
     "restoreError": "Kesalahan memulihkan data dari CSV.",
-    "readError": "Kesalahan membaca file."
+    "readError": "Kesalahan membaca file.",
+    "realTimeEnabled": "Pembaruan waktu nyata diaktifkan.",
+    "realTimeDisabled": "Pembaruan waktu nyata dinonaktifkan.",
+    "syncSuccess": "Berhasil disinkronkan.",
+    "syncFailed": "Sinkronisasi gagal."
   },
   "colors": {
     "red": "Merah",
@@ -371,5 +376,19 @@
     "restoreDirectly": "Pulihkan langsung ke TOGtracker",
     "expectedPerDay": "DIHARAPKAN / HARI",
     "pasteTip": "Tempel ke dalam sel dengan"
+  },
+  "togHelp": {
+    "howToUse": "Cara menggunakan Pelacak TOG",
+    "title": "Cara menggunakan Pelacak TOG",
+    "enterTitle": "Memasuki Jam",
+    "enterDesc": "Ketik jam kerja Anda (dalam bentuk desimal, misalnya 5.2) langsung ke dalam kotak putih untuk setiap hari. Ini menghemat secara otomatis.",
+    "bonusTitle": "Suntikan Manual (Baris Kuning)",
+    "bonusDesc": "Baris kuning di bawah setiap kotak putih adalah untuk jam tambahan atau bonus. Gunakan konverter untuk menghitung nilai ke dalam Memori, lalu ketuk ikon panah untuk memasukkannya ke dalam sel.",
+    "leaveTitle": "Melihat Data Cuti",
+    "leaveDesc": "Tekan tombol logo TrackerBuddy di tengah untuk menampilkan data cuti Anda dari TrackerBuddy ke kalender ini. Tekan lagi untuk menyembunyikannya.",
+    "convertTitle": "Pengonversi",
+    "convertDesc": "Gunakan Time to TOG untuk mengubah jam dan menit menjadi desimal, atau TOG to Time untuk melakukan sebaliknya. Hasilnya disimpan di Memori untuk disuntikkan.",
+    "viewTitle": "Lihat Opsi",
+    "viewDesc": "Gunakan menu untuk menampilkan atau menyembunyikan konverter, memilih hari kerja mana yang terlihat, dan mengatur perkiraan jam kerja per hari untuk total dan rata-rata."
   }
 }

@@ -182,7 +182,8 @@
     "excludeWeekendsMessage": "Czy chcesz uwzględnić te dni?",
     "days": "dni",
     "applyToAllYears": "Zastosuj do wszystkich lat",
-    "selectMore": "Wybierz więcej"
+    "selectMore": "Wybierz więcej",
+    "deleteLeaveEntry": "Usuń Opuść"
   },
   "search": {
     "placeholder": "Szukaj aktywności, notatek...",
@@ -325,7 +326,11 @@
     "emptyCSV": "Plik CSV jest pusty lub nieprawidłowy.",
     "restoreSuccess": "Pomyślnie przywrócono {count} rekordów.",
     "restoreError": "Błąd przywracania danych z CSV.",
-    "readError": "Błąd odczytu pliku."
+    "readError": "Błąd odczytu pliku.",
+    "realTimeEnabled": "Włączono aktualizacje w czasie rzeczywistym.",
+    "realTimeDisabled": "Aktualizacje w czasie rzeczywistym wyłączone.",
+    "syncSuccess": "Zsynchronizowano pomyślnie.",
+    "syncFailed": "Synchronizacja nie powiodła się."
   },
   "colors": {
     "red": "Czerwony",
@@ -371,5 +376,19 @@
     "restoreDirectly": "Przywróć bezpośrednio do TOGtracker",
     "expectedPerDay": "OCZEKIWANY / DZIEŃ",
     "pasteTip": "Wklej do komórek za pomocą"
+  },
+  "togHelp": {
+    "howToUse": "Jak korzystać z narzędzia śledzącego TOG",
+    "title": "Jak korzystać z narzędzia śledzącego TOG",
+    "enterTitle": "Wprowadzanie godzin",
+    "enterDesc": "Wpisz przepracowane godziny (w postaci ułamka dziesiętnego, np. 5,2) bezpośrednio w białym polu dla każdego dnia. Zapisuje się automatycznie.",
+    "bonusTitle": "Wstrzyknięcia ręczne (rząd żółty)",
+    "bonusDesc": "Żółty rząd pod każdym białym polem dotyczy godzin dodatkowych lub bonusowych. Użyj konwerterów, aby przeliczyć wartość w pamięci, a następnie dotknij ikony strzałki, aby wstawić ją do komórki.",
+    "leaveTitle": "Przeglądanie danych urlopowych",
+    "leaveDesc": "Naciśnij przycisk z logo TrackerBuddy pośrodku, aby nałożyć dane urlopowe z TrackerBuddy na ten kalendarz. Naciśnij go ponownie, aby go ukryć.",
+    "convertTitle": "Konwertery",
+    "convertDesc": "Użyj funkcji Time to TOG, aby zamienić godziny i minuty na liczbę dziesiętną, lub TOG to Time, aby zrobić odwrotnie. Wynik jest przechowywany w pamięci w celu wstrzyknięcia.",
+    "viewTitle": "Wyświetl opcje",
+    "viewDesc": "Użyj menu, aby pokazać lub ukryć konwertery, wybrać dni tygodnia, które mają być widoczne, i ustawić oczekiwaną liczbę godzin dziennie dla sum i średnich."
   }
 }

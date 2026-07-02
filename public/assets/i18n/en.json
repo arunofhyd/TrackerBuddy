@@ -376,5 +376,19 @@
     "restoreDirectly": "Restore directly into TOGtracker",
     "expectedPerDay": "EXPECTED / DAY",
     "pasteTip": "Paste into cells with"
+  },
+  "togHelp": {
+    "howToUse": "How to use TOG Tracker",
+    "title": "How to use TOG Tracker",
+    "enterTitle": "Entering Hours",
+    "enterDesc": "Type your worked hours (as a decimal, e.g. 5.2) directly into the white box for each day. It saves automatically.",
+    "bonusTitle": "Manual Injections (Yellow Row)",
+    "bonusDesc": "The yellow row beneath each white box is for extra or bonus hours. Use the converters to calculate a value into Memory, then tap the arrow icon to inject it into a cell.",
+    "leaveTitle": "Viewing Leave Data",
+    "leaveDesc": "Press the TrackerBuddy logo button in the center to overlay your leave data from TrackerBuddy onto this calendar. Press it again to hide it.",
+    "convertTitle": "Converters",
+    "convertDesc": "Use Time to TOG to turn hours and minutes into a decimal, or TOG to Time to do the reverse. The result is held in Memory for injecting.",
+    "viewTitle": "View Options",
+    "viewDesc": "Use the menu to show or hide the converters, choose which weekdays are visible, and set your expected hours per day for the totals and averages."
   }
 }

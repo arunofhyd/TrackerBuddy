@@ -182,7 +182,8 @@
     "excludeWeekendsMessage": "Möchtest du diese Tage einschließen?",
     "days": "Tage",
     "applyToAllYears": "Auf alle Jahre anwenden",
-    "selectMore": "Mehr auswählen"
+    "selectMore": "Mehr auswählen",
+    "deleteLeaveEntry": "Urlaub löschen"
   },
   "search": {
     "placeholder": "Suche nach Aktivitäten, Notizen...",
@@ -325,7 +326,11 @@
     "emptyCSV": "Die CSV-Datei ist leer oder ungültig.",
     "restoreSuccess": "{count} Datensätze erfolgreich wiederhergestellt.",
     "restoreError": "Fehler beim Wiederherstellen der Daten aus CSV.",
-    "readError": "Fehler beim Lesen der Datei."
+    "readError": "Fehler beim Lesen der Datei.",
+    "realTimeEnabled": "Echtzeit-Updates aktiviert.",
+    "realTimeDisabled": "Echtzeit-Updates deaktiviert.",
+    "syncSuccess": "Erfolgreich synchronisiert.",
+    "syncFailed": "Die Synchronisierung ist fehlgeschlagen."
   },
   "colors": {
     "red": "Rot",
@@ -371,5 +376,19 @@
     "restoreDirectly": "Direkt in TOGtracker wiederherstellen",
     "expectedPerDay": "ERWARTET / TAG",
     "pasteTip": "In Zellen einfügen mit"
+  },
+  "togHelp": {
+    "howToUse": "So verwenden Sie den TOG-Tracker",
+    "title": "So verwenden Sie den TOG-Tracker",
+    "enterTitle": "Stunden eingeben",
+    "enterDesc": "Geben Sie Ihre geleisteten Arbeitsstunden (als Dezimalzahl, z. B. 5,2) für jeden Tag direkt in das weiße Feld ein. Es speichert automatisch.",
+    "bonusTitle": "Manuelle Injektionen (gelbe Reihe)",
+    "bonusDesc": "Die gelbe Reihe unter jedem weißen Kästchen steht für Extra- oder Bonusstunden. Verwenden Sie die Konverter, um einen Wert im Speicher zu berechnen, und tippen Sie dann auf das Pfeilsymbol, um ihn in eine Zelle einzufügen.",
+    "leaveTitle": "Urlaubsdaten anzeigen",
+    "leaveDesc": "Klicken Sie auf die Schaltfläche mit dem TrackerBuddy-Logo in der Mitte, um Ihre Urlaubsdaten von TrackerBuddy in diesen Kalender einzublenden. Drücken Sie erneut darauf, um es auszublenden.",
+    "convertTitle": "Konverter",
+    "convertDesc": "Verwenden Sie Time to TOG, um Stunden und Minuten in eine Dezimalzahl umzuwandeln, oder TOG to Time, um das Gegenteil zu tun. Das Ergebnis wird zur Injektion im Speicher gehalten.",
+    "viewTitle": "Optionen anzeigen",
+    "viewDesc": "Verwenden Sie das Menü, um die Umrechner anzuzeigen oder auszublenden, auszuwählen, welche Wochentage sichtbar sind, und Ihre erwarteten Stunden pro Tag für die Gesamt- und Durchschnittswerte festzulegen."
   }
 }
