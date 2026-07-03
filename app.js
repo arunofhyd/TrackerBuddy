@@ -1756,8 +1756,24 @@ function performLogoutCleanup() {
         unsubscribeFromTeam: null,
         unsubscribeFromTeamMembers: [],
         isUpdating: false,
-        lastUpdated: 0
+        lastUpdated: 0,
+        // Reset role/admin state so admin-only UI is cleared on logout
+        userRole: USER_ROLES.STANDARD,
+        superAdmins: []
     });
+
+    // Hide the TOG nav button (it was shown on login) so it doesn't linger
+    // on the login screen.
+    if (DOM.navTogBtn) DOM.navTogBtn.classList.add('hidden');
+
+    // Remove the admin dashboard button if present. With userRole/superAdmins
+    // now reset above, renderAdminButton() will remove the existing button.
+    renderAdminButton();
+
+    // Ensure BOTH app-related views are hidden (not just the one that was
+    // faded out) so neither the tracker nor the tog view can show behind login.
+    if (DOM.appView) DOM.appView.classList.add('hidden');
+    if (DOM.togView) DOM.togView.classList.add('hidden');
 
     // 5. Show Login View
     // Since appView is now strictly hidden (display: none), switchView will only handle showing loginView
