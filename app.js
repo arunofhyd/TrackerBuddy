@@ -5793,6 +5793,82 @@ function dismissSplashScreen() {
     }, 500);
 }
 
+// ---------------------------------------------------------------------------
+// Accessibility: modal dialog semantics + focus management (Tier 1 + 2)
+//
+// Rather than annotate 18 modals by hand, this centralizes it: every element
+// with the `smooth-modal` class is treated as a dialog. When it becomes
+// visible we move focus inside, trap Tab within it, close on Escape, and
+// restore focus to whatever was focused before it opened.
+// ---------------------------------------------------------------------------
+function setupModalAccessibility() {
+    const modals = document.querySelectorAll('.smooth-modal, .spotlight-overlay');
+    let lastFocusedBeforeModal = null;
+
+    const getFocusable = (container) =>
+        Array.from(container.querySelectorAll(
+            'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )).filter(el => el.offsetParent !== null); // visible only
+
+    modals.forEach((modal) => {
+        // Static dialog semantics
+        modal.setAttribute('role', 'dialog');
+        modal.setAttribute('aria-modal', 'true');
+        // Point the accessible name at the modal's heading if it has one
+        const heading = modal.querySelector('h1, h2, h3');
+        if (heading) {
+            if (!heading.id) heading.id = `modal-title-${Math.random().toString(36).slice(2, 8)}`;
+            modal.setAttribute('aria-labelledby', heading.id);
+        }
+
+        // Watch the `visible` class toggling to manage focus.
+        const observer = new MutationObserver(() => {
+            const isOpen = modal.classList.contains('visible');
+            if (isOpen && !modal.dataset.a11yOpen) {
+                modal.dataset.a11yOpen = 'true';
+                lastFocusedBeforeModal = document.activeElement;
+                // Move focus to the first focusable element inside the modal
+                const focusable = getFocusable(modal);
+                if (focusable.length) {
+                    setTimeout(() => focusable[0].focus(), 50);
+                }
+            } else if (!isOpen && modal.dataset.a11yOpen) {
+                delete modal.dataset.a11yOpen;
+                // Return focus to whatever opened the modal
+                if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') {
+                    lastFocusedBeforeModal.focus();
+                    lastFocusedBeforeModal = null;
+                }
+            }
+        });
+        observer.observe(modal, { attributes: true, attributeFilter: ['class'] });
+
+        // Trap Tab within the modal, and close on Escape.
+        modal.addEventListener('keydown', (e) => {
+            if (!modal.classList.contains('visible')) return;
+
+            if (e.key === 'Escape') {
+                modal.classList.remove('visible');
+                return;
+            }
+
+            if (e.key === 'Tab') {
+                const focusable = getFocusable(modal);
+                if (focusable.length === 0) return;
+                const first = focusable[0];
+                const last = focusable[focusable.length - 1];
+                if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
+            }
+        });
+    });
+}
+
 async function init() {
     initUI();
 
@@ -5813,6 +5889,8 @@ async function init() {
     initSplashScreen();
     loadSplashScreenVideo();
     initAuth(); // Call immediately
+
+    setupModalAccessibility(); // A11y: role/aria-modal, focus management, Escape-to-close
 
     // Register Service Worker
     if ('serviceWorker' in navigator) {
