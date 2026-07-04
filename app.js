@@ -1,5 +1,16 @@
 // Import Firebase modules
 // Dynamic imports for auth and firestore
+// --- Local fonts (bundled, no external CDN needed) ---
+// (Font Awesome is imported at the top of assets/style.css so Tailwind's
+//  utilities like .hidden correctly override its icon display rules.)
+import '@fontsource/inter/300.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
+import '@fontsource/inter/800.css';
+import '@fontsource/league-spartan/400.css';
+import '@fontsource/league-spartan/600.css';
 import { html, render } from 'lit-html';
 import { format } from 'date-fns';
 import { TranslationService } from './services/i18n.js';
@@ -23,14 +34,13 @@ import { createInitialState } from './services/state.js';
 import { Logger } from './services/logger.js';
 import {
     app,
-    auth,
     db,
     loadFirebaseModules,
     getFunctionsInstance,
-    getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, sendPasswordResetEmail,
     getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection, query, where, getDocs, updateDoc, getDoc, writeBatch, addDoc, deleteField, initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
     enableNetwork, disableNetwork, waitForPendingWrites, serverTimestamp
 } from './services/firebase.js';
+import * as authService from './services/authService.js';
 import { initTog, performReset as performTogReset, refreshTogUI, updateLeaveData } from './tog.js';
 import { hasSeenWelcomeScreen, showWelcomeScreen, setupWelcomeScreenListener } from './welcome.js';
 
@@ -1771,8 +1781,8 @@ function performLogoutCleanup() {
 }
 
 async function initAuth() {
-    await loadFirebaseModules();
-    onAuthStateChanged(auth, (user) => {
+    await authService.initAuthBackend();
+    authService.onAuthChange((user) => {
         // If the user hasn't seen the current version of the Welcome Screen, intercept the flow
         if (!hasSeenWelcomeScreen()) {
             showWelcomeScreen(DOM, switchView, setupSplashTapListener, user);
@@ -1821,8 +1831,8 @@ async function signUpWithEmail(email, password) {
 
     setButtonLoadingState(button, true);
     try {
-        const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-        handleUserLogin(userCredential.user);
+        const newUser = await authService.signUpWithEmail(email, password);
+        handleUserLogin(newUser);
     } catch (error) {
         if (error.code === 'auth/email-already-in-use') {
             showMessage(i18n.t("auth.msgAccountExists"), 'error');
@@ -1875,8 +1885,8 @@ async function signInWithEmail(email, password) {
 
     setButtonLoadingState(button, true);
     try {
-        const userCredential = await signInWithEmailAndPassword(auth, email, password);
-        handleUserLogin(userCredential.user);
+        const signedInUser = await authService.signInWithEmail(email, password);
+        handleUserLogin(signedInUser);
     } catch (error) {
         if (error.code === 'auth/invalid-credential' || error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password') {
             showMessage(i18n.t("auth.msgAuthFailed"), 'error');
@@ -1897,7 +1907,7 @@ async function resetPassword(email) {
     setButtonLoadingState(button, true);
     button.classList.add('loading');
     try {
-        await sendPasswordResetEmail(auth, email);
+        await authService.sendPasswordReset(email);
         showMessage(i18n.t("auth.msgResetEmailSent"), 'success');
     } catch (error) {
         showMessage(i18n.t("auth.msgResetEmailFailed").replace('{error}', error.message), 'error');
@@ -1908,12 +1918,11 @@ async function resetPassword(email) {
 }
 
 async function signInWithGoogle() {
-    const provider = new GoogleAuthProvider();
     const button = DOM.googleSigninBtn;
     setButtonLoadingState(button, true);
     try {
-        const result = await signInWithPopup(auth, provider);
-        handleUserLogin(result.user);
+        const user = await authService.signInWithSSO();
+        handleUserLogin(user);
     } catch (error) {
         showMessage(i18n.t("auth.msgGoogleFailed").replace('{error}', error.message), 'error');
     } finally {
@@ -1925,7 +1934,7 @@ async function appSignOut() {
     if (state.isOnlineMode) {
         try {
             setState({ isLoggingOut: true });
-            await signOut(auth);
+            await authService.logOut();
             handleUserLogout();
         } catch (error) {
             setState({ isLoggingOut: false });
@@ -3289,7 +3298,7 @@ function renderTeamSection() {
     }
 
     // Check for Pro Access
-    const isSuperAdmin = state.superAdmins.includes(auth?.currentUser?.email);
+    const isSuperAdmin = state.superAdmins.includes(authService.getCurrentUser()?.email);
     const isPro = state.userRole === 'pro' || state.userRole === 'co-admin' || isSuperAdmin;
 
     if (!state.currentTeam) {
@@ -3397,7 +3406,7 @@ function renderTeamSection() {
 }
 
 function openCreateTeamModal() {
-    const isSuperAdmin = state.superAdmins.includes(auth?.currentUser?.email);
+    const isSuperAdmin = state.superAdmins.includes(authService.getCurrentUser()?.email);
     const isPro = state.userRole === 'pro' || state.userRole === 'co-admin' || isSuperAdmin;
 
     // Reset visibility of content parts
@@ -5279,7 +5288,8 @@ function exitSearchMode() {
 
 function renderAdminButton() {
     // Only render if user matches state.superAdmins or is a co-admin
-    const isSuperAdmin = auth?.currentUser && state.superAdmins.includes(auth.currentUser.email);
+    const currentUser = authService.getCurrentUser();
+    const isSuperAdmin = currentUser && state.superAdmins.includes(currentUser.email);
     const isCoAdmin = state.userRole === 'co-admin';
 
     if (!isSuperAdmin && !isCoAdmin) {
@@ -5982,7 +5992,7 @@ function switchToTogMode(viewToHide = DOM.appView) {
     if (state.userId && state.isOnlineMode) {
         saveDataToFirestore(null, { lastViewMode: 'tog' }).catch(console.error);
     }
-    initTog(state.userId, db, auth, i18n);
+    initTog(state.userId, db, authService.getAuthInstance(), i18n);
     switchView(DOM.togView, viewToHide);
     if (DOM.navTogBtn) {
         DOM.navTogBtn.innerHTML = `<i class="fas fa-chart-pie text-base"></i><span class="hidden sm:inline">${APP_NAME}</span>`;

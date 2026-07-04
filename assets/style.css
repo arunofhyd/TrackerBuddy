@@ -1,3 +1,7 @@
+/* Font Awesome icons — imported BEFORE Tailwind so Tailwind's utilities
+   (e.g. .hidden) correctly override Font Awesome's icon display rules.
+   Bundled locally (no external CDN needed). */
+@import '@fortawesome/fontawesome-free/css/all.min.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
