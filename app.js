@@ -889,6 +889,17 @@ function formatBytes(bytes, decimals = 1) {
 }
 
 function renderStorageUsage(byteSize) {
+    // --- DISABLED ---------------------------------------------------------
+    // The storage-usage indicator was tied to Firestore's ~1MB document size
+    // limit. Guest mode (localStorage) is effectively unlimited for this data,
+    // and the online quota is no longer meaningfully limited for our use.
+    // So this indicator is turned off. The original implementation is kept
+    // below (after this return) so it can be re-enabled/edited in the future
+    // if a real storage limit ever needs to be surfaced again.
+    // The matching HTML block (#storage-usage-container) in index.html is
+    // also commented out.
+    return;
+    /* eslint-disable no-unreachable */
     const container = document.getElementById('storage-usage-container');
     const bar = document.getElementById('storage-usage-bar');
     const text = document.getElementById('storage-text');
@@ -915,6 +926,7 @@ function renderStorageUsage(byteSize) {
     }
 
     container.classList.remove('hidden');
+    /* eslint-enable no-unreachable */
 }
 
 
