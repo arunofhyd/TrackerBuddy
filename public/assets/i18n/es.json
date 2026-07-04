@@ -376,7 +376,8 @@
     "downloadJson": "Descargar JSON",
     "restoreDirectly": "Restaurar directamente en TOGtracker",
     "expectedPerDay": "ESPERADO / DÍA",
-    "pasteTip": "Pegar en las celdas con"
+    "pasteTip": "Pegar en las celdas con",
+    "toggleLeaveOverlay": "Alternar Dejar superposición"
   },
   "togHelp": {
     "howToUse": "Cómo utilizar TOG Tracker",

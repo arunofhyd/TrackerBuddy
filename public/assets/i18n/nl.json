@@ -375,7 +375,8 @@
     "downloadJson": "JSON downloaden",
     "restoreDirectly": "Herstel direct in TOGtracker",
     "expectedPerDay": "VERWACHT / DAG",
-    "pasteTip": "Plak in cellen met"
+    "pasteTip": "Plak in cellen met",
+    "toggleLeaveOverlay": "Schakel Overlay verlaten in of uit"
   },
   "togHelp": {
     "howToUse": "Hoe TOG Tracker te gebruiken",

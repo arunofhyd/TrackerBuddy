@@ -376,7 +376,8 @@
     "downloadJson": "Скачать JSON",
     "restoreDirectly": "Восстановление прямо в TOGtracker",
     "expectedPerDay": "ОЖИДАЕМОЕ/ДЕНЬ",
-    "pasteTip": "Вставить в ячейки с помощью"
+    "pasteTip": "Вставить в ячейки с помощью",
+    "toggleLeaveOverlay": "Переключить наложение «Выйти»"
   },
   "togHelp": {
     "howToUse": "Как использовать ТОГ Трекер",

@@ -375,7 +375,8 @@
     "downloadJson": "تحميل جيسون",
     "restoreDirectly": "قم بالاستعادة مباشرة إلى TOGtracker",
     "expectedPerDay": "المتوقع / اليوم",
-    "pasteTip": "لصق في الخلايا مع"
+    "pasteTip": "لصق في الخلايا مع",
+    "toggleLeaveOverlay": "تبديل ترك التراكب"
   },
   "togHelp": {
     "howToUse": "كيفية استخدام TOG Tracker",

@@ -376,7 +376,8 @@
     "downloadJson": "Scarica JSON",
     "restoreDirectly": "Ripristina direttamente in TOGtracker",
     "expectedPerDay": "PREVISTO/GIORNO",
-    "pasteTip": "Incolla nelle celle con"
+    "pasteTip": "Incolla nelle celle con",
+    "toggleLeaveOverlay": "Attiva/disattiva la sovrapposizione Lascia"
   },
   "togHelp": {
     "howToUse": "Come utilizzare TOG Tracker",

@@ -375,7 +375,8 @@
     "downloadJson": "Pobierz JSON-a",
     "restoreDirectly": "Przywróć bezpośrednio do TOGtracker",
     "expectedPerDay": "OCZEKIWANY / DZIEŃ",
-    "pasteTip": "Wklej do komórek za pomocą"
+    "pasteTip": "Wklej do komórek za pomocą",
+    "toggleLeaveOverlay": "Przełącz opcję Opuść nakładkę"
   },
   "togHelp": {
     "howToUse": "Jak korzystać z narzędzia śledzącego TOG",

@@ -376,7 +376,8 @@
     "downloadJson": "Muat turun JSON",
     "restoreDirectly": "Pulihkan terus ke TOGtracker",
     "expectedPerDay": "DIJANGKA / HARI",
-    "pasteTip": "Tampal ke dalam sel dengan"
+    "pasteTip": "Tampal ke dalam sel dengan",
+    "toggleLeaveOverlay": "Togol Tindanan Cuti"
   },
   "togHelp": {
     "howToUse": "Cara menggunakan TOG Tracker",
