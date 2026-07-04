@@ -375,7 +375,8 @@
     "downloadJson": "JSON 다운로드",
     "restoreDirectly": "TOGtracker로 직접 복원",
     "expectedPerDay": "예상 / 일",
-    "pasteTip": "다음을 사용하여 셀에 붙여넣습니다."
+    "pasteTip": "다음을 사용하여 셀에 붙여넣습니다.",
+    "toggleLeaveOverlay": "오버레이 나가기 전환"
   },
   "togHelp": {
     "howToUse": "TOG 추적기 사용 방법",

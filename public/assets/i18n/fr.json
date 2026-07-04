@@ -375,7 +375,8 @@
     "downloadJson": "Télécharger JSON",
     "restoreDirectly": "Restaurer directement dans TOGtracker",
     "expectedPerDay": "PRÉVU / JOUR",
-    "pasteTip": "Coller dans les cellules avec"
+    "pasteTip": "Coller dans les cellules avec",
+    "toggleLeaveOverlay": "Basculer la superposition des congés"
   },
   "togHelp": {
     "howToUse": "Comment utiliser TOG Tracker",

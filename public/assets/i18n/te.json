@@ -375,7 +375,8 @@
     "downloadJson": "JSONని డౌన్‌లోడ్ చేయండి",
     "restoreDirectly": "నేరుగా TOGtrackerలోకి పునరుద్ధరించండి",
     "expectedPerDay": "ఊహించినది / రోజు",
-    "pasteTip": "తో సెల్‌లలో అతికించండి"
+    "pasteTip": "తో సెల్‌లలో అతికించండి",
+    "toggleLeaveOverlay": "ఓవర్‌లే వదిలివేయడాన్ని టోగుల్ చేయండి"
   },
   "togHelp": {
     "howToUse": "TOG ట్రాకర్‌ని ఎలా ఉపయోగించాలి",

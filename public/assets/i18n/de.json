@@ -375,7 +375,8 @@
     "downloadJson": "Laden Sie JSON herunter",
     "restoreDirectly": "Direkt in TOGtracker wiederherstellen",
     "expectedPerDay": "ERWARTET / TAG",
-    "pasteTip": "In Zellen einfügen mit"
+    "pasteTip": "In Zellen einfügen mit",
+    "toggleLeaveOverlay": "Schalten Sie die Option „Überlagerung verlassen“ ein"
   },
   "togHelp": {
     "howToUse": "So verwenden Sie den TOG-Tracker",

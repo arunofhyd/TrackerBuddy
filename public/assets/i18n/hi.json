@@ -375,7 +375,8 @@
     "downloadJson": "JSON डाउनलोड करें",
     "restoreDirectly": "सीधे TOGtracker में पुनर्स्थापित करें",
     "expectedPerDay": "अपेक्षित/दिन",
-    "pasteTip": "के साथ कोशिकाओं में चिपकाएँ"
+    "pasteTip": "के साथ कोशिकाओं में चिपकाएँ",
+    "toggleLeaveOverlay": "लीव ओवरले को टॉगल करें"
   },
   "togHelp": {
     "howToUse": "टीओजी ट्रैकर का उपयोग कैसे करें",
