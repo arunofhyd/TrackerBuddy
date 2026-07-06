@@ -1045,3 +1045,13 @@ body.dark .tog-bonus-input { color: #eab308 !important; } /* text-yellow-500 */
     #tog-view .scroll-container { overflow-x: auto; padding-bottom: 10px; }
     #tog-view .calendar-grid { min-width: 900px; }
 }
+
+/* Hide arrows in number inputs for Safari/Chrome */
+#tog-view input[type="number"]::-webkit-inner-spin-button,
+#tog-view input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+#tog-view input[type="number"] {
+    -moz-appearance: textfield; /* Firefox */
+}
