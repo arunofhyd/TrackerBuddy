@@ -377,7 +377,8 @@
     "restoreDirectly": "直接恢复到 TOGtracker",
     "expectedPerDay": "预计/天",
     "pasteTip": "粘贴到单元格中",
-    "toggleLeaveOverlay": "切换休假叠加"
+    "toggleLeaveOverlay": "切换休假叠加",
+    "toggleHalfDayCapping": "半天 TG 上限"
   },
   "togHelp": {
     "howToUse": "如何使用 TOG 追踪器",

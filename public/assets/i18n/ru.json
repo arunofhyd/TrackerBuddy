@@ -377,7 +377,8 @@
     "restoreDirectly": "Восстановление прямо в TOGtracker",
     "expectedPerDay": "ОЖИДАЕМОЕ/ДЕНЬ",
     "pasteTip": "Вставить в ячейки с помощью",
-    "toggleLeaveOverlay": "Переключить наложение «Выйти»"
+    "toggleLeaveOverlay": "Переключить наложение «Выйти»",
+    "toggleHalfDayCapping": "Ограничение трансляций на полдня"
   },
   "togHelp": {
     "howToUse": "Как использовать ТОГ Трекер",

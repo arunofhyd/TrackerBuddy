@@ -377,7 +377,8 @@
     "restoreDirectly": "TOGtracker-ലേക്ക് നേരിട്ട് പുനഃസ്ഥാപിക്കുക",
     "expectedPerDay": "പ്രതീക്ഷിക്കുന്നത് / ദിവസം",
     "pasteTip": "ഉപയോഗിച്ച് സെല്ലുകളിലേക്ക് ഒട്ടിക്കുക",
-    "toggleLeaveOverlay": "ഓവർലേ വിടുക ടോഗിൾ ചെയ്യുക"
+    "toggleLeaveOverlay": "ഓവർലേ വിടുക ടോഗിൾ ചെയ്യുക",
+    "toggleHalfDayCapping": "ഹാഫ് ഡേ ടിജി ക്യാപ്പിംഗ്"
   },
   "togHelp": {
     "howToUse": "TOG ട്രാക്കർ എങ്ങനെ ഉപയോഗിക്കാം",

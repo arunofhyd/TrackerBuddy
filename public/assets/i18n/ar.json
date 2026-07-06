@@ -376,7 +376,8 @@
     "restoreDirectly": "قم بالاستعادة مباشرة إلى TOGtracker",
     "expectedPerDay": "المتوقع / اليوم",
     "pasteTip": "لصق في الخلايا مع",
-    "toggleLeaveOverlay": "تبديل ترك التراكب"
+    "toggleLeaveOverlay": "تبديل ترك التراكب",
+    "toggleHalfDayCapping": "نصف يوم TG السد"
   },
   "togHelp": {
     "howToUse": "كيفية استخدام TOG Tracker",

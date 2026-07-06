@@ -376,7 +376,8 @@
     "restoreDirectly": "Herstel direct in TOGtracker",
     "expectedPerDay": "VERWACHT / DAG",
     "pasteTip": "Plak in cellen met",
-    "toggleLeaveOverlay": "Schakel Overlay verlaten in of uit"
+    "toggleLeaveOverlay": "Schakel Overlay verlaten in of uit",
+    "toggleHalfDayCapping": "TG-limiet van een halve dag"
   },
   "togHelp": {
     "howToUse": "Hoe TOG Tracker te gebruiken",

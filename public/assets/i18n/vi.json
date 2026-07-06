@@ -377,7 +377,8 @@
     "restoreDirectly": "Khôi phục trực tiếp vào TOGtracker",
     "expectedPerDay": "DỰ KIẾN/ NGÀY",
     "pasteTip": "Dán vào ô với",
-    "toggleLeaveOverlay": "Chuyển đổi lớp phủ nghỉ phép"
+    "toggleLeaveOverlay": "Chuyển đổi lớp phủ nghỉ phép",
+    "toggleHalfDayCapping": "Giới hạn TG nửa ngày"
   },
   "togHelp": {
     "howToUse": "Cách sử dụng TOG Tracker",

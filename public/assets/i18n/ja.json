@@ -376,7 +376,8 @@
     "restoreDirectly": "TOGtracker に直接復元",
     "expectedPerDay": "予想/日",
     "pasteTip": "を使用してセルに貼り付けます",
-    "toggleLeaveOverlay": "オーバーレイを残すの切り替え"
+    "toggleLeaveOverlay": "オーバーレイを残すの切り替え",
+    "toggleHalfDayCapping": "半日TGキャッピング"
   },
   "togHelp": {
     "howToUse": "TOGトラッカーの使い方",

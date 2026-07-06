@@ -376,7 +376,8 @@
     "restoreDirectly": "நேரடியாக TOGtracker இல் மீட்டமைக்கவும்",
     "expectedPerDay": "எதிர்பார்க்கப்பட்டது / நாள்",
     "pasteTip": "உடன் செல்களில் ஒட்டவும்",
-    "toggleLeaveOverlay": "மேலடுக்கை விடுங்கள்"
+    "toggleLeaveOverlay": "மேலடுக்கை விடுங்கள்",
+    "toggleHalfDayCapping": "அரை நாள் டிஜி கேப்பிங்"
   },
   "togHelp": {
     "howToUse": "TOG டிராக்கரை எவ்வாறு பயன்படுத்துவது",
