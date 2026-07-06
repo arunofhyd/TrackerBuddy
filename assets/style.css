@@ -140,7 +140,7 @@
         .calendar-day-cell:hover { background-color: #e2e8f0; transform: translateY(-1px); box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
         .day-number { font-weight: 600; font-size: 1.2em; margin-bottom: 4px; color: #2d3748; }
         .calendar-day-cell.other-month .day-number { color: #a0aec0; }
-        .calendar-day-cell.is-sunday .day-number { color: #ef4444; text-shadow: none; -webkit-text-stroke: 2px #fff; paint-order: stroke fill; }
+        .calendar-day-cell.is-sunday .day-number { color: #ef4444; }
         .calendar-day-cell.is-today .day-number { color: #3b82f6; font-weight: 700; }
         .day-note-container { height: 14px; width: 100%; display: flex; align-items: center; justify-content: center; }
         .day-note { font-size: 0.65rem; color: #6b7280; line-height: 1; font-weight: 500; letter-spacing: 0.5px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -428,7 +428,6 @@ body.dark .stat-card-info p {
         body.dark .calendar-day-cell:hover { background-color: #374151; }
         body.dark .calendar-day-cell.selected-day { background-color: #2563eb; }
         body.dark .calendar-day-cell.is-today { border-color: #3b82f6; box-shadow: 0 0 0 1px #3b82f6; }
-        body.dark .calendar-day-cell.is-sunday .day-number { -webkit-text-stroke-color: #1f2937; }
         body.dark .calendar-day-cell.has-activity { box-shadow: 0 4px 6px rgba(255, 255, 255, 0.1); }
         body.dark .day-number { color: #e2e8f0; }
         body.dark .day-note { color: #9ca3af; }
