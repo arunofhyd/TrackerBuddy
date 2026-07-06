@@ -17,7 +17,7 @@ let state = {
     showTrackerData: false,
     showConverters: true,
     showVisibleDays: true,
-    halfDayCapping: false,
+    halfDayCapping: true,
     expectedDaily: 5.2
 };
 
