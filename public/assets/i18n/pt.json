@@ -377,7 +377,8 @@
     "restoreDirectly": "Restaure diretamente no TOGtracker",
     "expectedPerDay": "ESPERADO / DIA",
     "pasteTip": "Cole nas células com",
-    "toggleLeaveOverlay": "Alternar sobreposição de saída"
+    "toggleLeaveOverlay": "Alternar sobreposição de saída",
+    "toggleHalfDayCapping": "Limite TG de meio dia"
   },
   "togHelp": {
     "howToUse": "Como usar o TOG Tracker",

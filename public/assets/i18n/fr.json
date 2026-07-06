@@ -376,7 +376,8 @@
     "restoreDirectly": "Restaurer directement dans TOGtracker",
     "expectedPerDay": "PRÉVU / JOUR",
     "pasteTip": "Coller dans les cellules avec",
-    "toggleLeaveOverlay": "Basculer la superposition des congés"
+    "toggleLeaveOverlay": "Basculer la superposition des congés",
+    "toggleHalfDayCapping": "Coiffage TG d'une demi-journée"
   },
   "togHelp": {
     "howToUse": "Comment utiliser TOG Tracker",

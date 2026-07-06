@@ -377,7 +377,8 @@
     "restoreDirectly": "Pulihkan terus ke TOGtracker",
     "expectedPerDay": "DIJANGKA / HARI",
     "pasteTip": "Tampal ke dalam sel dengan",
-    "toggleLeaveOverlay": "Togol Tindanan Cuti"
+    "toggleLeaveOverlay": "Togol Tindanan Cuti",
+    "toggleHalfDayCapping": "Capping TG Separuh Hari"
   },
   "togHelp": {
     "howToUse": "Cara menggunakan TOG Tracker",

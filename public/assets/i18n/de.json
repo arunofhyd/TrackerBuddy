@@ -376,7 +376,8 @@
     "restoreDirectly": "Direkt in TOGtracker wiederherstellen",
     "expectedPerDay": "ERWARTET / TAG",
     "pasteTip": "In Zellen einfügen mit",
-    "toggleLeaveOverlay": "Schalten Sie die Option „Überlagerung verlassen“ ein"
+    "toggleLeaveOverlay": "Schalten Sie die Option „Überlagerung verlassen“ ein",
+    "toggleHalfDayCapping": "Halbtägiges TG-Capping"
   },
   "togHelp": {
     "howToUse": "So verwenden Sie den TOG-Tracker",

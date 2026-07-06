@@ -376,7 +376,8 @@
     "restoreDirectly": "सीधे TOGtracker में पुनर्स्थापित करें",
     "expectedPerDay": "अपेक्षित/दिन",
     "pasteTip": "के साथ कोशिकाओं में चिपकाएँ",
-    "toggleLeaveOverlay": "लीव ओवरले को टॉगल करें"
+    "toggleLeaveOverlay": "लीव ओवरले को टॉगल करें",
+    "toggleHalfDayCapping": "आधे दिन की टीजी कैपिंग"
   },
   "togHelp": {
     "howToUse": "टीओजी ट्रैकर का उपयोग कैसे करें",

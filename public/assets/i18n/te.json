@@ -376,7 +376,8 @@
     "restoreDirectly": "నేరుగా TOGtrackerలోకి పునరుద్ధరించండి",
     "expectedPerDay": "ఊహించినది / రోజు",
     "pasteTip": "తో సెల్‌లలో అతికించండి",
-    "toggleLeaveOverlay": "ఓవర్‌లే వదిలివేయడాన్ని టోగుల్ చేయండి"
+    "toggleLeaveOverlay": "ఓవర్‌లే వదిలివేయడాన్ని టోగుల్ చేయండి",
+    "toggleHalfDayCapping": "హాఫ్ డే TG క్యాపింగ్"
   },
   "togHelp": {
     "howToUse": "TOG ట్రాకర్‌ని ఎలా ఉపయోగించాలి",

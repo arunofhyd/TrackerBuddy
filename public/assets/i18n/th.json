@@ -377,7 +377,8 @@
     "restoreDirectly": "กู้คืนโดยตรงไปยัง TOGtracker",
     "expectedPerDay": "ที่คาดหวัง / วัน",
     "pasteTip": "วางลงในเซลล์ด้วย",
-    "toggleLeaveOverlay": "สลับปล่อยการวางซ้อน"
+    "toggleLeaveOverlay": "สลับปล่อยการวางซ้อน",
+    "toggleHalfDayCapping": "การกำหนด TG ครึ่งวัน"
   },
   "togHelp": {
     "howToUse": "วิธีการใช้งาน TOG Tracker",

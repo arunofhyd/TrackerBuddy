@@ -377,7 +377,8 @@
     "restoreDirectly": "Ripristina direttamente in TOGtracker",
     "expectedPerDay": "PREVISTO/GIORNO",
     "pasteTip": "Incolla nelle celle con",
-    "toggleLeaveOverlay": "Attiva/disattiva la sovrapposizione Lascia"
+    "toggleLeaveOverlay": "Attiva/disattiva la sovrapposizione Lascia",
+    "toggleHalfDayCapping": "Limite TG di mezza giornata"
   },
   "togHelp": {
     "howToUse": "Come utilizzare TOG Tracker",
