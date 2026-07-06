@@ -17,6 +17,7 @@ let state = {
     showTrackerData: false,
     showConverters: true,
     showVisibleDays: true,
+    halfDayCapping: false,
     expectedDaily: 5.2
 };
 
@@ -43,6 +44,7 @@ export function initTog(userId, db, auth, i18n) {
             if(state.storedData._dayVisibility) state.dayVisibility = state.storedData._dayVisibility;
             if(state.storedData._showConverters !== undefined) state.showConverters = state.storedData._showConverters;
             if(state.storedData._showVisibleDays !== undefined) state.showVisibleDays = state.storedData._showVisibleDays;
+            if(state.storedData._halfDayCapping !== undefined) state.halfDayCapping = state.storedData._halfDayCapping;
             if(state.storedData._expectedDaily !== undefined) state.expectedDaily = state.storedData._expectedDaily;
         } catch(e) { console.error(e); }
     }
@@ -93,6 +95,8 @@ function cacheDOM() {
     DOM.visibleDaysWrapper = document.getElementById('tog-visible-days-wrapper');
     DOM.toggleConvertersBtn = document.getElementById('tog-toggle-converters-btn');
     DOM.toggleVisibleDaysBtn = document.getElementById('tog-toggle-visible-days-btn');
+    DOM.toggleHalfDayCappingBtn = document.getElementById('tog-toggle-half-day-capping-btn');
+    DOM.halfDayCappingIcon = document.getElementById('tog-half-day-capping-icon');
 
     DOM.converterBtn = document.getElementById('tog-data-converter-btn');
     DOM.converterModal = document.getElementById('tog-data-converter-modal');
@@ -299,6 +303,7 @@ function bindEvents() {
 
     DOM.toggleConvertersBtn?.addEventListener('click', toggleConverters);
     DOM.toggleVisibleDaysBtn?.addEventListener('click', toggleVisibleDays);
+    DOM.toggleHalfDayCappingBtn?.addEventListener('click', toggleHalfDayCapping);
 
     DOM.converterBtn?.addEventListener('click', openTogDataConverterModal);
     DOM.converterConvertBtn?.addEventListener('click', convertTogData);
@@ -351,6 +356,15 @@ function applyToggleState() {
         if (state.showVisibleDays) DOM.visibleDaysWrapper.classList.add('visible');
         else DOM.visibleDaysWrapper.classList.remove('visible');
     }
+    if (DOM.halfDayCappingIcon) {
+        if (state.halfDayCapping) {
+            DOM.halfDayCappingIcon.classList.remove('fa-toggle-off', 'text-gray-400');
+            DOM.halfDayCappingIcon.classList.add('fa-toggle-on', 'text-blue-500');
+        } else {
+            DOM.halfDayCappingIcon.classList.remove('fa-toggle-on', 'text-blue-500');
+            DOM.halfDayCappingIcon.classList.add('fa-toggle-off', 'text-gray-400');
+        }
+    }
 }
 
 function toggleConverters() {
@@ -364,6 +378,13 @@ function toggleVisibleDays() {
     state.showVisibleDays = !state.showVisibleDays;
     applyToggleState();
     saveData('_showVisibleDays', state.showVisibleDays);
+    closeDropdown();
+}
+
+function toggleHalfDayCapping() {
+    state.halfDayCapping = !state.halfDayCapping;
+    applyToggleState();
+    saveData('_halfDayCapping', state.halfDayCapping);
     closeDropdown();
 }
 
@@ -470,6 +491,7 @@ function subscribeToData(userId) {
             }
             if(state.storedData._showConverters !== undefined) state.showConverters = state.storedData._showConverters;
             if(state.storedData._showVisibleDays !== undefined) state.showVisibleDays = state.storedData._showVisibleDays;
+            if(state.storedData._halfDayCapping !== undefined) state.halfDayCapping = state.storedData._halfDayCapping;
             if(state.storedData._expectedDaily !== undefined) {
                 state.expectedDaily = state.storedData._expectedDaily;
                 if (DOM.expectedDaily) DOM.expectedDaily.value = state.expectedDaily;
@@ -920,11 +942,44 @@ export function renderCalendar(preserveFocus = false) {
 
 // --- Helpers ---
 
-function handleInputChange(key, value) { saveData(key, value); }
+function handleInputChange(key, value) {
+    if (state.halfDayCapping && !key.includes('_') && value !== "") {
+        let numericValue = parseFloat(value);
+        if (!isNaN(numericValue)) {
+            const currentYear = key.substring(0, 4);
+            const trackerDayData = state.trackerYearlyData[currentYear]?.activities?.[key];
+            if (trackerDayData?.leave?.dayType === 'half') {
+                if (numericValue < 2.60) {
+                    numericValue *= 2;
+                } else if (numericValue >= 2.60) {
+                    numericValue = 5.20;
+                }
+                value = numericValue.toString();
+            }
+        }
+    }
+    saveData(key, value);
+}
 
 function insertValue(key, type) {
     if(state.lastCalculatedDecimal === 0) { showToast(state.i18n?.t('tog.calcFirst') || "Calculate first!", 'error'); return; }
-    saveData(key, state.lastCalculatedDecimal);
+
+    let valueToSave = state.lastCalculatedDecimal;
+    if (type !== 'bonus') {
+        if (state.halfDayCapping && !key.includes('_')) {
+            const currentYear = key.substring(0, 4);
+            const trackerDayData = state.trackerYearlyData[currentYear]?.activities?.[key];
+            if (trackerDayData?.leave?.dayType === 'half') {
+                if (valueToSave < 2.60) {
+                    valueToSave *= 2;
+                } else if (valueToSave >= 2.60) {
+                    valueToSave = 5.20;
+                }
+            }
+        }
+    }
+
+    saveData(key, valueToSave);
     showToast(state.i18n?.t('tog.inserted') || "Inserted!", 'success');
 }
 
