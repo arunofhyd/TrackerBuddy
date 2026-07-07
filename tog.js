@@ -342,6 +342,7 @@ export function refreshTogUI() {
 export function updateLeaveData(yearlyData, leaveTypes) {
     state.trackerYearlyData = yearlyData || {};
     state.trackerLeaveTypes = leaveTypes || [];
+    applyHalfDayCappingToAll();
     if (state.showTrackerData) {
         renderCalendar(true);
     }
@@ -381,10 +382,38 @@ function toggleVisibleDays() {
     closeDropdown();
 }
 
+function applyHalfDayCappingToAll() {
+    if (!state.halfDayCapping) return;
+
+    for (const key in state.storedData) {
+        if (!key.includes('_') && state.storedData[key] !== "") {
+            const currentYear = key.substring(0, 4);
+            const trackerDayData = state.trackerYearlyData[currentYear]?.activities?.[key];
+            if (trackerDayData?.leave?.dayType === 'half') {
+                let numericValue = parseFloat(state.storedData[key]);
+                if (!isNaN(numericValue)) {
+                    let originalValue = numericValue;
+                    if (numericValue < 2.60) {
+                        numericValue *= 2;
+                    } else if (numericValue >= 2.60) {
+                        numericValue = 5.20;
+                    }
+
+                    if (numericValue !== originalValue) {
+                        state.storedData[key] = numericValue.toString();
+                        saveData(key, numericValue.toString());
+                    }
+                }
+            }
+        }
+    }
+}
+
 function toggleHalfDayCapping() {
     state.halfDayCapping = !state.halfDayCapping;
     applyToggleState();
     saveData('_halfDayCapping', state.halfDayCapping);
+    applyHalfDayCappingToAll();
     closeDropdown();
 }
 
