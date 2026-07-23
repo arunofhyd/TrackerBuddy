@@ -1,7 +1,7 @@
 {
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/update-sitemap.mjs && vite build",
     "preview": "vite preview",
     "build:single": "vite build --config vite.config.singlefile.js && node scripts/inline-remaining.mjs"
   },
