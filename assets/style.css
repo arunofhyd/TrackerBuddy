@@ -221,9 +221,14 @@
         }
 
         .modal-backdrop {
-            backdrop-filter: blur(5px);
-            -webkit-backdrop-filter: blur(5px);
-            background-color: rgba(0, 0, 0, 0.5);
+            background-color: rgba(0, 0, 0, 0.75);
+        }
+        @supports (backdrop-filter: blur(5px)) or (-webkit-backdrop-filter: blur(5px)) {
+            .modal-backdrop {
+                backdrop-filter: blur(5px);
+                -webkit-backdrop-filter: blur(5px);
+                background-color: rgba(0, 0, 0, 0.5);
+            }
         }
         .activity-text-editable, .time-editable { min-height: 24px; outline: none; padding-bottom: 2px; cursor: text; border-bottom: 1px dashed #d1d5db; }
         .activity-text-editable:focus, .time-editable:focus { border-bottom: 1px solid #3b82f6; background-color: #f0f8ff; }
@@ -257,8 +262,9 @@
         .balance-box { background-color: #3b82f6 !important; }
         .balance-box p { color: white !important; }
         .balance-box .stats-label { color: #dbeafe !important; }
-        .leave-type-selector-panel { display: none; position: absolute; z-index: 60; background-color: white; border: 1px solid #e2e8f0; border-radius: 0.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); padding: 0.5rem; margin-top: 0.25rem; width: 100%; max-height: 150px; overflow-y: auto; }
+        .leave-type-selector-panel { display: none; position: absolute; z-index: 60; background-color: white; border: 1px solid #e2e8f0; border-radius: 0.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.15); padding: 0.5rem; margin-top: 0.25rem; width: 100%; max-height: 150px; overflow-y: auto; left: 0; right: 0; }
         .leave-type-selector-panel.open { display: block; }
+        .leave-type-selector-panel.open-up { top: auto; bottom: 100%; margin-top: 0; margin-bottom: 0.25rem; }
         /* --- Leave Overview Modal --- */
         .leave-overview-item { transition: all 0.2s ease-in-out; }
         .leave-overview-item:hover {
@@ -422,6 +428,8 @@ body.dark .stat-card-info p {
         body.dark .btn-secondary:hover { background-color: #4b5563; }
         body.dark #today-btn-day { background-color: #374151; border-color: #4b5563; color: #e2e8f0; }
         body.dark #today-btn-day:hover { background-color: #4b5563; }
+        #month-view-controls { border-radius: 9999px; clip-path: inset(0 round 9999px); isolation: isolate; }
+        #leave-pills-container { border-radius: 9999px; }
         body.dark #month-view-controls { background-color: #111827; border-color: #4b5563; }
         body.dark .calendar-day-cell.current-month { background-color: #1f2937; border-color: #374151; }
         body.dark .calendar-day-cell.other-month { background-color: #111827; border-color: #1f2937; }
@@ -892,28 +900,7 @@ body.dark .role-badge.pending {
 
 /* Mobile Optimizations */
 @media (max-width: 768px) {
-    /* Disable backdrop-filter on mobile to prevent rendering artifacts */
-    .modal-backdrop, .spotlight-overlay {
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
-        background-color: rgba(0, 0, 0, 0.85) !important;
-    }
-
-    /* Simplify Login Container */
-    .login-container {
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
-        background: #ffffff !important;
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
-        border: 1px solid #e5e7eb !important;
-    }
-
-    body.dark .login-container {
-        background: #1f2937 !important;
-        border-color: #374151 !important;
-    }
-
-    /* Reduce transition complexity */
+    /* Reduce transition complexity for snappy response */
     .smooth-modal, .view-container, .login-container {
         transition-duration: 0.15s !important;
     }

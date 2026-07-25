@@ -2649,7 +2649,7 @@ function renderLeavePills() {
 
     const pills = visibleLeaveTypes.map(lt => {
         const isSelected = state.selectedLeaveTypeId === lt.id;
-        const classes = `flex-shrink-0 truncate max-w-40 px-3 py-1.5 rounded-full text-sm font-semibold text-white shadow transition-transform transform hover:scale-105 ${isSelected ? 'ring-4 ring-offset-2 ring-blue-400 scale-105' : ''}`;
+        const classes = `flex-shrink-0 truncate max-w-40 px-3 py-1.5 rounded-full text-sm font-semibold text-white shadow transition-transform transform hover:scale-105 ${isSelected ? 'ring-2 ring-offset-1 ring-blue-400 scale-105' : ''}`;
 
         return html`
         <button class="${classes}"
@@ -2944,12 +2944,12 @@ function createLeaveTypeSelector(container, currentTypeId, onTypeChangeCallback)
         </button>
         <div class="leave-type-selector-panel">
             <div class="flex flex-col space-y-1">
-                <button type="button" data-id="remove" class="leave-type-option w-full text-left px-3 py-1.5 rounded-full text-sm hover:bg-gray-100 dark:hover:bg-gray-600 flex items-center transition-all duration-200 active:scale-95">
+                <button type="button" data-id="remove" class="leave-type-option w-full text-left px-3 py-1.5 rounded-md text-sm hover:bg-gray-100 dark:hover:bg-gray-600 flex items-center transition-all duration-200 active:scale-95">
                     <i class="fas fa-times-circle w-3 h-3 me-2 text-red-500"></i>
                     <span>${i18n.t('tracker.none')}</span>
                 </button>
                 ${visibleLeaveTypes.map(lt => `
-                    <button type="button" data-id="${lt.id}" class="leave-type-option w-full text-left px-3 py-1.5 rounded-full text-sm hover:bg-gray-100 dark:hover:bg-gray-600 flex items-center min-w-0 transition-all duration-200 active:scale-95">
+                    <button type="button" data-id="${lt.id}" class="leave-type-option w-full text-left px-3 py-1.5 rounded-md text-sm hover:bg-gray-100 dark:hover:bg-gray-600 flex items-center min-w-0 transition-all duration-200 active:scale-95">
                         <span class="w-3 h-3 rounded-full me-2 flex-shrink-0" style="background-color: ${lt.color};"></span>
                         <span class="truncate min-w-0" title="${sanitizeHTML(lt.name)}">${sanitizeHTML(lt.name)}</span>
                     </button>
@@ -2962,14 +2962,50 @@ function createLeaveTypeSelector(container, currentTypeId, onTypeChangeCallback)
     const panel = container.querySelector('.leave-type-selector-panel');
     trigger.dataset.typeId = currentTypeId || 'remove';
 
-    const closePanel = () => panel.classList.remove('open');
+    const closePanel = () => {
+        panel.classList.remove('open');
+        panel.classList.remove('open-up');
+        const parentItem = container.closest('.leave-day-item') || container.parentElement;
+        if (parentItem) parentItem.style.zIndex = '';
+    };
 
     trigger?.addEventListener('click', (e) => {
         e.stopPropagation();
+        const parentItem = container.closest('.leave-day-item') || container.parentElement;
+
         document.querySelectorAll('.leave-type-selector-panel.open').forEach(p => {
-            if (p !== panel) p.classList.remove('open');
+            if (p !== panel) {
+                p.classList.remove('open');
+                p.classList.remove('open-up');
+                const item = p.closest('.leave-day-item');
+                if (item) item.style.zIndex = '';
+            }
         });
-        panel.classList.toggle('open');
+
+        const isOpen = panel.classList.toggle('open');
+        if (isOpen) {
+            if (parentItem) parentItem.style.zIndex = '50';
+
+            const rect = trigger.getBoundingClientRect();
+            const scrollContainer = container.closest('#leave-days-list') || container.closest('.modal-container');
+            if (scrollContainer) {
+                const containerRect = scrollContainer.getBoundingClientRect();
+                const spaceTop = rect.top - containerRect.top;
+                const spaceBottom = containerRect.bottom - rect.bottom;
+
+                // Only open UPWARDS if space below is limited AND there is sufficient space above
+                if (spaceBottom < 170 && spaceTop >= 160) {
+                    panel.classList.add('open-up');
+                } else {
+                    panel.classList.remove('open-up');
+                }
+            } else {
+                panel.classList.remove('open-up');
+            }
+        } else {
+            panel.classList.remove('open-up');
+            if (parentItem) parentItem.style.zIndex = '';
+        }
     });
 
     panel.querySelectorAll('.leave-type-option').forEach(option => {
