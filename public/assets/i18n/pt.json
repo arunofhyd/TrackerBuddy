@@ -206,7 +206,8 @@
     "manageLeaveTitle": "Gerenciar ausências",
     "manageLeaveDesc": "Clique com o botão direito (ou pressione e segure no celular) em qualquer dia registrado no calendário para excluir, editar ou selecionar mais instantaneamente.",
     "newLeaveTitle": "Novo tipo de ausência",
-    "newLeaveDesc": "Toque no botão '+' na parte superior para criar uma categoria de ausência personalizada."
+    "newLeaveDesc": "Toque no botão '+' na parte superior para criar uma categoria de ausência personalizada.",
+    "plusTooltip": "Toque em '+' para adicionar tipos ou categorias de licença!"
   },
   "team": {
     "name": "Nome da Equipa",

@@ -206,7 +206,8 @@
     "manageLeaveTitle": "管理休假",
     "manageLeaveDesc": "在日历上右键单击（或在手机上长按）任何已记录的日期，以立即删除、编辑或选择更多。",
     "newLeaveTitle": "新休假类型",
-    "newLeaveDesc": "点击顶部的“+”按钮创建一个自定义休假类别。"
+    "newLeaveDesc": "点击顶部的“+”按钮创建一个自定义休假类别。",
+    "plusTooltip": "点击“+”添加休假类型或类别！"
   },
   "team": {
     "name": "团队名称",

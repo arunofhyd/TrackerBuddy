@@ -173,6 +173,8 @@ function initUI() {
         leavePillsContainer: document.getElementById('leave-pills-container'),
         todayBtnDay: document.getElementById('tb-today-btn'),
         addLeaveTypeBtn: document.getElementById('add-leave-type-btn'),
+        plusTooltip: document.getElementById('plus-btn-onboarding-tooltip'),
+        dismissPlusTooltipBtn: document.getElementById('dismiss-plus-tooltip-btn'),
         uploadCsvBtn: document.getElementById('upload-csv-btn'),
         downloadCsvBtn: document.getElementById('download-csv-btn'),
         customizeLeaveModal: document.getElementById('customize-leave-modal'),
@@ -4725,7 +4727,15 @@ function setupEventListeners() {
     DOM.downloadCsvBtn?.addEventListener('click', downloadCSV);
     uploadCsvInput?.addEventListener('change', handleFileUpload);
 
-    DOM.addLeaveTypeBtn?.addEventListener('click', () => openLeaveTypeModal());
+    DOM.addLeaveTypeBtn?.addEventListener('click', () => {
+        dismissPlusBtnOnboarding();
+        openLeaveTypeModal();
+    });
+    DOM.plusTooltip?.addEventListener('click', dismissPlusBtnOnboarding);
+    DOM.dismissPlusTooltipBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        dismissPlusBtnOnboarding();
+    });
     DOM.limitLeaveToYearBtn?.addEventListener('click', () => {
         const isLimited = DOM.limitLeaveToYearBtn.dataset.limited === 'true';
         DOM.limitLeaveToYearBtn.dataset.limited = !isLimited;
@@ -6065,12 +6075,45 @@ function setTrackerView(viewMode) {
     }
 }
 
+function dismissPlusBtnOnboarding() {
+    if (DOM.addLeaveTypeBtn) {
+        DOM.addLeaveTypeBtn.classList.remove('onboarding-pulse');
+    }
+    if (DOM.plusTooltip) {
+        DOM.plusTooltip.classList.add('hidden');
+    }
+    localStorage.setItem(LOCAL_STORAGE_KEYS.HAS_SEEN_PLUS_TOOLTIP, 'true');
+}
+
+function triggerLeaveTrackerOnboarding() {
+    const hasSeenHelp = localStorage.getItem(LOCAL_STORAGE_KEYS.HAS_SEEN_LEAVE_HELP);
+    if (!hasSeenHelp) {
+        if (DOM.helpModal) {
+            DOM.helpModal.classList.add('visible');
+        }
+        localStorage.setItem(LOCAL_STORAGE_KEYS.HAS_SEEN_LEAVE_HELP, 'true');
+    }
+
+    const hasSeenPlus = localStorage.getItem(LOCAL_STORAGE_KEYS.HAS_SEEN_PLUS_TOOLTIP);
+    if (!hasSeenPlus) {
+        if (DOM.addLeaveTypeBtn) {
+            DOM.addLeaveTypeBtn.classList.add('onboarding-pulse');
+        }
+        if (DOM.plusTooltip) {
+            DOM.plusTooltip.classList.remove('hidden');
+        }
+    }
+}
+
 function switchToTrackerMode(viewToHide = DOM.togView) {
     localStorage.setItem(LOCAL_STORAGE_KEYS.LAST_VIEW_MODE, 'tracker');
     if (state.userId && state.isOnlineMode) {
         saveDataToFirestore(null, { lastViewMode: 'tracker' }).catch(console.error);
     }
-    switchView(DOM.appView, viewToHide, updateView);
+    switchView(DOM.appView, viewToHide, () => {
+        updateView();
+        triggerLeaveTrackerOnboarding();
+    });
     if (DOM.navTogBtn) {
         DOM.navTogBtn.innerHTML = `<i class="fas fa-clock text-base"></i><span class="hidden sm:inline">${TOG_APP_NAME}</span>`;
         DOM.navTogBtn.title = `Switch to ${TOG_APP_NAME}`;

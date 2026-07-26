@@ -206,7 +206,8 @@
     "manageLeaveTitle": "Mengelola Cuti",
     "manageLeaveDesc": "Klik kanan (atau tekan lama di ponsel) pada hari yang dicatat di kalender untuk langsung Menghapus, Mengedit, atau Memilih Lebih Banyak.",
     "newLeaveTitle": "Jenis Cuti Baru",
-    "newLeaveDesc": "Ketuk tombol '+' di bagian atas untuk membuat kategori cuti kustom."
+    "newLeaveDesc": "Ketuk tombol '+' di bagian atas untuk membuat kategori cuti kustom.",
+    "plusTooltip": "Ketuk '+' untuk menambahkan jenis atau kategori cuti!"
   },
   "team": {
     "name": "Nama Tim",

@@ -206,7 +206,8 @@
     "manageLeaveTitle": "Urlaub verwalten",
     "manageLeaveDesc": "Klicken Sie mit der rechten Maustaste (oder drücken Sie lange auf Mobilgeräten) auf einen beliebigen protokollierten Tag im Kalender, um ihn sofort zu löschen, zu bearbeiten oder mehr auszuwählen.",
     "newLeaveTitle": "Neuer Urlaubstyp",
-    "newLeaveDesc": "Tippen Sie oben auf die '+'-Schaltfläche, um eine benutzerdefinierte Urlaubskategorie zu erstellen."
+    "newLeaveDesc": "Tippen Sie oben auf die '+'-Schaltfläche, um eine benutzerdefinierte Urlaubskategorie zu erstellen.",
+    "plusTooltip": "Tippen Sie auf „+“, um Urlaubstypen oder Kategorien hinzuzufügen!"
   },
   "team": {
     "name": "Teamname",

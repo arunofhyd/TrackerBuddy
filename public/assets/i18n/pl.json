@@ -206,7 +206,8 @@
     "manageLeaveTitle": "Zarządzanie urlopami",
     "manageLeaveDesc": "Kliknij prawym przyciskiem myszy (lub naciśnij i przytrzymaj na urządzeniu mobilnym) dowolny zapisany dzień w kalendarzu, aby błyskawicznie usunąć, edytować lub wybrać więcej.",
     "newLeaveTitle": "Nowy rodzaj urlopu",
-    "newLeaveDesc": "Stuknij przycisk '+' na górze, aby utworzyć niestandardową kategorię urlopu."
+    "newLeaveDesc": "Stuknij przycisk '+' na górze, aby utworzyć niestandardową kategorię urlopu.",
+    "plusTooltip": "Kliknij „+”, aby dodać typy lub kategorie urlopów!"
   },
   "team": {
     "name": "Nazwa zespołu",

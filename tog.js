@@ -59,6 +59,18 @@ export function initTog(userId, db, auth, i18n) {
         renderHeader(null); // Ensure guest avatar
         renderCalendar();
     }
+
+    checkAndShowTogOnboarding();
+}
+
+function checkAndShowTogOnboarding() {
+    const hasSeenTogHelp = localStorage.getItem(LOCAL_STORAGE_KEYS.HAS_SEEN_TOG_HELP);
+    if (!hasSeenTogHelp) {
+        if (DOM.helpModal) {
+            DOM.helpModal.classList.add('visible');
+        }
+        localStorage.setItem(LOCAL_STORAGE_KEYS.HAS_SEEN_TOG_HELP, 'true');
+    }
 }
 
 function cacheDOM() {

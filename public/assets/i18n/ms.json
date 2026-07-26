@@ -206,7 +206,8 @@
     "manageLeaveTitle": "Mengurus Cuti",
     "manageLeaveDesc": "Klik kanan (atau tekan lama pada mudah alih) mana-mana hari yang dicatat pada kalendar untuk Memadam, Mengedit, atau Memilih Lebih Banyak dengan serta-merta.",
     "newLeaveTitle": "Jenis Cuti Baru",
-    "newLeaveDesc": "Ketik butang '+' di bahagian atas untuk membuat kategori cuti tersuai."
+    "newLeaveDesc": "Ketik butang '+' di bahagian atas untuk membuat kategori cuti tersuai.",
+    "plusTooltip": "Ketik '+' untuk menambah jenis atau kategori cuti!"
   },
   "team": {
     "name": "Nama Pasukan",

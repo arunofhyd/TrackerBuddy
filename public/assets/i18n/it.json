@@ -206,7 +206,8 @@
     "manageLeaveTitle": "Gestisci assenze",
     "manageLeaveDesc": "Fai clic con il tasto destro (o premi a lungo su mobile) su qualsiasi giorno registrato sul calendario per eliminare, modificare o selezionare più giorni istantaneamente.",
     "newLeaveTitle": "Nuovo tipo di assenza",
-    "newLeaveDesc": "Tocca il pulsante '+' in alto per creare una categoria di assenza personalizzata."
+    "newLeaveDesc": "Tocca il pulsante '+' in alto per creare una categoria di assenza personalizzata.",
+    "plusTooltip": "Tocca \"+\" per aggiungere tipi o categorie di congedo!"
   },
   "team": {
     "name": "Nome Team",

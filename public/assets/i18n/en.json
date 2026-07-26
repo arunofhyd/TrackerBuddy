@@ -206,7 +206,8 @@
     "manageLeaveTitle": "Managing Leaves",
     "manageLeaveDesc": "Right-click (or long-press on mobile) any logged day on the calendar to instantly Delete, Edit, or Select More.",
     "newLeaveTitle": "New Leave Type",
-    "newLeaveDesc": "Tap the '+' button at the top to create a custom leave category."
+    "newLeaveDesc": "Tap the '+' button at the top to create a custom leave category.",
+    "plusTooltip": "Tap '+' to add leave types or categories!"
   },
   "team": {
     "name": "Team Name",

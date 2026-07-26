@@ -66,7 +66,10 @@ export const LOCAL_STORAGE_KEYS = {
     LAST_SYNC_TIME: 'lastSyncTime',
     LAST_VIEW_MODE: 'lastViewMode',
     LAST_TRACKER_VIEW: 'lastTrackerView',
-    TOG_DATA: 'tog_tracker_v1'
+    TOG_DATA: 'tog_tracker_v1',
+    HAS_SEEN_LEAVE_HELP: 'tb_has_seen_leave_help',
+    HAS_SEEN_PLUS_TOOLTIP: 'tb_has_seen_plus_tooltip',
+    HAS_SEEN_TOG_HELP: 'tb_has_seen_tog_help'
 };
 
 export const NOTIFICATION_SHAPE = 'rounded-full';

@@ -206,7 +206,8 @@
     "manageLeaveTitle": "Gérer les congés",
     "manageLeaveDesc": "Faites un clic droit (ou un appui long sur mobile) sur n'importe quel jour enregistré sur le calendrier pour Supprimer, Modifier ou Sélectionner Plus instantanément.",
     "newLeaveTitle": "Nouveau type de congé",
-    "newLeaveDesc": "Appuyez sur le bouton '+' en haut pour créer une catégorie de congé personnalisée."
+    "newLeaveDesc": "Appuyez sur le bouton '+' en haut pour créer une catégorie de congé personnalisée.",
+    "plusTooltip": "Appuyez sur « + » pour ajouter des types ou des catégories de congés !"
   },
   "team": {
     "name": "Nom de l'équipe",
