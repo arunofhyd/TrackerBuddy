@@ -693,53 +693,65 @@ body.dark #spotlight-scope-btn {
     position: absolute;
     bottom: 0;
     left: 50%;
-    margin-left: -1.5rem; /* Half of width (48px / 2) */
+    margin-left: -1.25rem; /* Half of width (40px / 2) */
     z-index: 10; /* Behind main button (relative z-20) */
     opacity: 0;
     transform: translateY(0) scale(0.5);
     pointer-events: none;
     transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 
-    /* Explicit Styling to fix missing Tailwind classes */
-    background-color: #4b5563; /* Gray-600 */
-    color: white;
-    border: none;
+    /* Inverted Colors & Refined Styling */
+    background-color: #ffffff;
+    color: #1f2937; /* Dark Gray icon */
+    border: 1px solid #e5e7eb;
     border-radius: 9999px; /* Full circle */
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
 
-    /* Size adjustments - Prominent */
-    width: 3rem; /* 48px */
-    height: 3rem; /* 48px */
-    font-size: 1.125rem; /* Match text-lg */
+    /* Size adjustments - Slightly smaller */
+    width: 2.5rem; /* 40px */
+    height: 2.5rem; /* 40px */
+    font-size: 0.95rem;
 }
 
-/* Desktop sizing to match search button */
+/* Desktop sizing */
 @media (min-width: 640px) {
     #exit-search-btn {
-        width: 3.5rem; /* 56px */
-        height: 3.5rem;
-        margin-left: -1.75rem; /* Half of width (56px / 2) */
-        font-size: 1.25rem; /* Match text-xl */
+        width: 2.75rem; /* 44px */
+        height: 2.75rem; /* 44px */
+        margin-left: -1.375rem; /* Half of width (44px / 2) */
+        font-size: 1rem;
     }
 }
 
+body.dark #exit-search-btn {
+    background-color: #1f2937;
+    color: #f9fafb;
+    border-color: #374151;
+}
+
 #exit-search-btn:hover {
-    background-color: #374151; /* Gray-700 */
+    background-color: #f3f4f6;
+    color: #111827;
+}
+
+body.dark #exit-search-btn:hover {
+    background-color: #374151;
+    color: #ffffff;
 }
 
 #exit-search-btn.visible {
     opacity: 1;
-    transform: translateY(-70px) scale(1);
+    transform: translateY(-74px) scale(1);
     pointer-events: auto;
     animation: tbPulseGlow 1.8s infinite !important;
 }
 
 #exit-search-btn.visible:hover {
-    transform: translateY(-70px) scale(1.1); /* Slight grow on hover */
+    transform: translateY(-74px) scale(1.1); /* Slight grow on hover */
     animation: none !important; /* Stop blinking on hover */
 }
 
