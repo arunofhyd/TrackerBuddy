@@ -2,8 +2,6 @@ name: Auto Update Sitemap
 
 on:
   push:
-    branches:
-      - main
     paths-ignore:
       - 'public/sitemap.xml'
 
@@ -30,8 +28,8 @@ jobs:
           git config --local user.name "GitHub Action"
           git add public/sitemap.xml
           if git diff --staged --quiet; then
-            echo "No sitemap changes to commit."
+            echo "Sitemap is already up to date."
           else
-            git commit -m "chore(sitemap): auto-update lastmod date in public/sitemap.xml"
+            git commit -m "chore(sitemap): auto-update lastmod date [skip ci]"
             git push
           fi
