@@ -4,7 +4,9 @@
     "build": "node scripts/update-sitemap.mjs && vite build",
     "preview": "vite preview",
     "build:single": "vite build --config vite.config.singlefile.js && node scripts/inline-remaining.mjs",
-    "build:sso": "node scripts/build-sso-standalone.mjs"
+    "build:sso": "node scripts/build-sso-standalone.mjs",
+    "update-sitemap": "node scripts/update-sitemap.mjs",
+    "prepare": "node scripts/setup-git-hooks.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.2.8",
