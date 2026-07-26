@@ -77,9 +77,7 @@ writeFileSync(htmlPath, html);
 // Output to standalone targets
 const standaloneTargets = [
   resolve(root, 'TrackerBuddy-standalone.html'),
-  resolve(root, 'LoginModel_TrackerBuddy-standalone.html'),
-  resolve(root, 'TrackerBuddy-SSO-standalone.html'),
-  resolve('/Users/arunthomas/Downloads/LoginModel_TrackerBuddy-standalone.html')
+  resolve(root, 'TrackerBuddy-SSO-standalone.html')
 ];
 
 for (const targetPath of standaloneTargets) {

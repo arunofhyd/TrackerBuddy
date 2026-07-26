@@ -5,6 +5,7 @@
     "preview": "vite preview",
     "build:single": "vite build --config vite.config.singlefile.js && node scripts/inline-remaining.mjs",
     "build:sso": "node scripts/build-sso-standalone.mjs",
+    "translate": "node scripts/translate.js",
     "update-sitemap": "node scripts/update-sitemap.mjs"
   },
   "dependencies": {
