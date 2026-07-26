@@ -449,11 +449,11 @@
                 </div>
                 <div class="relative w-full">
                     <div id="month-view-controls" class="w-full h-14 bg-white border-2 border-gray-300 rounded-full relative overflow-hidden">
-                        <div id="leave-pills-container" class="absolute inset-0 flex items-center gap-2 overflow-x-auto whitespace-nowrap px-4 pe-28">
+                        <div id="leave-pills-container" class="absolute inset-0 flex items-center gap-2 overflow-x-auto whitespace-nowrap px-4 pe-24 rounded-full">
                         </div>
-                        <div class="absolute end-0 top-0 bottom-0 w-28 flex items-center justify-end gap-1 pe-2 bg-gradient-to-l rtl:bg-gradient-to-r from-white via-white to-transparent dark:from-gray-900 dark:via-gray-900 pointer-events-none">
-                            <button id="add-leave-type-btn" class="icon-btn rounded-full active:scale-95 transition-all duration-200 pointer-events-auto" title="Add/Edit Leave Types" aria-label="Add or edit leave types" data-i18n-title="tracker.addLeaveType" data-i18n-aria-label="tracker.addLeaveType">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <div class="absolute end-0 top-0 bottom-0 w-24 flex items-center justify-end pe-3 rounded-r-full rtl:rounded-l-full bg-gradient-to-l rtl:bg-gradient-to-r from-white via-white to-transparent dark:from-gray-900 dark:via-gray-900 pointer-events-none">
+                            <button id="add-leave-type-btn" class="icon-btn w-9 h-9 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300 focus:outline-none active:scale-95 transition-all duration-200 pointer-events-auto flex items-center justify-center me-0.5" title="Add/Edit Leave Types" aria-label="Add or edit leave types" data-i18n-title="tracker.addLeaveType" data-i18n-aria-label="tracker.addLeaveType">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                             </button>
                         </div>
                     </div>
@@ -783,9 +783,9 @@
                 <button id="remove-all-leaves-btn" class="flex-shrink-0 px-3 py-1.5 rounded-full text-sm font-semibold text-white shadow bg-red-500 hover:bg-red-600 transition-colors flex items-center gap-1.5 active:scale-95 duration-200"><i class="fas fa-trash-alt"></i><span data-i18n="common.remove">Remove</span></button>
             </div>
         </div>
-        <div id="leave-days-list" class="max-h-64 overflow-y-auto space-y-4 pr-2">
+        <div id="leave-days-list" class="flex-grow max-h-[50vh] overflow-y-auto space-y-4 pr-2 pb-36 relative z-10">
         </div>
-        <div class="flex flex-col-reverse sm:flex-row sm:justify-end mt-6 gap-3">
+        <div class="flex flex-col-reverse sm:flex-row sm:justify-end mt-6 gap-3 relative z-0">
             <button id="cancel-log-leave-btn" class="px-5 py-2 btn-secondary rounded-full active:scale-95 transition-all duration-200" data-i18n="common.cancel">Cancel</button>
             <button id="save-log-leave-btn" class="px-5 py-2 btn-primary rounded-full active:scale-95 transition-all duration-200" data-i18n="common.save">Save</button>
         </div>
