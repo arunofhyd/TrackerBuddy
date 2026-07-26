@@ -3,7 +3,8 @@
     "dev": "vite",
     "build": "node scripts/update-sitemap.mjs && vite build",
     "preview": "vite preview",
-    "build:single": "vite build --config vite.config.singlefile.js && node scripts/inline-remaining.mjs"
+    "build:single": "vite build --config vite.config.singlefile.js && node scripts/inline-remaining.mjs",
+    "build:sso": "node scripts/build-sso-standalone.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.2.8",

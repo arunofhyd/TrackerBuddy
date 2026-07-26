@@ -572,7 +572,15 @@ function renderHeader(user) {
     const email = effectiveUser ? (effectiveUser.email || "Guest") : "Guest";
     const displayUser = effectiveUser || null;
 
-    if(DOM.userEmail) DOM.userEmail.innerText = email;
+    if (DOM.userEmail) {
+        const formattedEmail = (typeof formatDisplayEmail === 'function') 
+            ? formatDisplayEmail(email) 
+            : (typeof window !== 'undefined' && window.formatDisplayEmail 
+                ? window.formatDisplayEmail(email) 
+                : email);
+        DOM.userEmail.innerText = formattedEmail;
+        DOM.userEmail.title = email;
+    }
 
     // Update Menu Avatar content (Blue circle with initial or Guest icon)
     if(DOM.menuAvatar) {

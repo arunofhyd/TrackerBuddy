@@ -139,6 +139,7 @@ function initUI() {
         emailSignupBtn: document.getElementById('email-signup-btn'),
         forgotPasswordBtn: document.getElementById('forgot-password-btn'),
         googleSigninBtn: document.getElementById('google-signin-btn'),
+        ssoSigninBtn: document.getElementById('sso-signin-btn'),
         currentPeriodDisplay: document.getElementById('current-period-display'),
         monthViewBtn: document.getElementById('month-view-btn'),
         dayViewBtn: document.getElementById('day-view-btn'),
@@ -266,6 +267,36 @@ function initUI() {
     window.showAppMessage = showMessage;
     window.appSignOut = appSignOut;
 }
+
+function formatDisplayEmail(email, maxLen = 20) {
+    if (!email || typeof email !== 'string') return 'Guest';
+    if (email === 'Guest') return 'Guest';
+    if (email.length <= maxLen) return email;
+
+    const parts = email.split('@');
+    if (parts.length !== 2) {
+        return email.length > maxLen ? email.substring(0, maxLen - 3) + '...' : email;
+    }
+
+    let [user, domain] = parts;
+    if (domain.length > 14) {
+        domain = domain.substring(0, 11) + '...';
+    }
+
+    const availableUserLen = maxLen - domain.length - 1;
+
+    if (user.length > 4 && availableUserLen < user.length) {
+        const prefix = user.substring(0, 2);
+        const suffix = user.substring(user.length - 2);
+        const mask = '******';
+        return `${prefix}${mask}${suffix}@${domain}`;
+    } else if (user.length > availableUserLen) {
+        return `${user.substring(0, Math.max(2, availableUserLen - 3))}...@${domain}`;
+    }
+
+    return `${user}@${domain}`;
+}
+window.formatDisplayEmail = formatDisplayEmail;
 
 function setInputErrorState(inputElement, hasError) {
     if (hasError) {
@@ -4383,10 +4414,18 @@ function setupEventListeners() {
 
     const emailInput = document.getElementById('email-input');
     const passwordInput = document.getElementById('password-input');
-    DOM.emailSignupBtn?.addEventListener('click', () => signUpWithEmail(emailInput.value, passwordInput.value));
-    DOM.emailSigninBtn?.addEventListener('click', () => signInWithEmail(emailInput.value, passwordInput.value));
-    DOM.forgotPasswordBtn?.addEventListener('click', () => resetPassword(emailInput.value));
+    if (emailInput && passwordInput) {
+        DOM.emailSignupBtn?.addEventListener('click', () => signUpWithEmail(emailInput.value, passwordInput.value));
+        DOM.emailSigninBtn?.addEventListener('click', () => signInWithEmail(emailInput.value, passwordInput.value));
+        DOM.forgotPasswordBtn?.addEventListener('click', () => resetPassword(emailInput.value));
+    }
     DOM.googleSigninBtn?.addEventListener('click', signInWithGoogle);
+    DOM.ssoSigninBtn?.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (typeof showAppMessage === 'function') {
+            showAppMessage('Coming Soon!', 'info');
+        }
+    });
     document.getElementById('anon-continue-btn')?.addEventListener('click', loadOfflineData);
 
     // Nav Toggle
@@ -6391,7 +6430,8 @@ function setupTbUserMenu(user) {
     if (user) {
         const letter = (user.email || 'U').charAt(0).toUpperCase();
         DOM.tbMenuAvatar.innerText = letter;
-        DOM.tbMenuEmail.innerText = user.email || 'User';
+        DOM.tbMenuEmail.innerText = formatDisplayEmail(user.email);
+        DOM.tbMenuEmail.title = user.email || 'User';
 
         // Inject Real-time Controls if User is Logged In (For APP_NAME)
         injectRealTimeControls('trackerbuddy');
