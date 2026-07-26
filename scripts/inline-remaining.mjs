@@ -1,13 +1,30 @@
-// scripts/inline-remaining.js
+// scripts/inline-remaining.mjs
 // Post-build step: inline every asset that vite-plugin-singlefile leaves external
 // (static <img> tags, the lazy splash video, favicons, and the PWA manifest)
-// so dist-single/index.html is 100% self-contained.
+// and apply the SSO Login Model to the standalone output HTML.
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { resolve } from 'path';
 
 const root = resolve(import.meta.dirname, '..');
 const htmlPath = resolve(root, 'dist-single/index.html');
 let html = readFileSync(htmlPath, 'utf8');
+
+// Replace standard email/password & google login block with SSO Login Model
+const ssoLoginViewHtml = `                <div class="space-y-3 sm:space-y-4">
+                    <button id="sso-signin-btn" onclick="window.showAppMessage('Coming Soon!', 'info'); return false;" class="w-full google-btn py-2 sm:py-3 px-3 sm:px-4 rounded-full flex items-center justify-center text-base sm:text-lg font-semibold transition-all duration-200 active:scale-95">
+                        <img src="/assets/sso.webp" class="w-5 h-5 sm:w-6 sm:h-6 me-2 sm:me-3" alt="SSO icon">
+                        <span>Sign in with SSO</span>
+                    </button>
+                    <button id="anon-continue-btn" class="w-full guest-btn py-2 px-3 sm:px-4 rounded-full text-base sm:text-lg font-semibold transition-all duration-200 active:scale-95">
+                        <div class="flex flex-col items-center">
+                            <span data-i18n="auth.continueAsGuest">Continue as Guest</span>
+                            <span class="text-xs font-normal opacity-70 mt-1" data-i18n="auth.guestNote">(Saves data only on this device)</span>
+                        </div>
+                    </button>
+                </div>`;
+
+const loginBlockRegex = /<div class="space-y-3 sm:space-y-4 text-left mb-2">[\s\S]*?(?=\s*<p id="user-id-display")/;
+html = html.replace(loginBlockRegex, ssoLoginViewHtml);
 
 const MIME = {
   webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg',
@@ -57,10 +74,22 @@ html = html.replace(/href="[^"]*manifest[^"]*\.json"/, () => {
 
 writeFileSync(htmlPath, html);
 
-// Also drop a cleanly-named copy in the project root so it's easy to find/share.
-const shareablePath = resolve(root, 'TrackerBuddy-standalone.html');
-writeFileSync(shareablePath, html);
+// Output to standalone targets
+const standaloneTargets = [
+  resolve(root, 'TrackerBuddy-standalone.html'),
+  resolve(root, 'LoginModel_TrackerBuddy-standalone.html'),
+  resolve(root, 'TrackerBuddy-SSO-standalone.html'),
+  resolve('/Users/arunthomas/Downloads/LoginModel_TrackerBuddy-standalone.html')
+];
+
+for (const targetPath of standaloneTargets) {
+  try {
+    writeFileSync(targetPath, html);
+  } catch (e) {
+    console.warn(`  ⚠ Could not write to ${targetPath}:`, e.message);
+  }
+}
 
 const sizeMB = (Buffer.byteLength(html) / (1024 * 1024)).toFixed(2);
 console.log(`✓ Inlined ${inlined} asset reference(s) + manifest. Final size = ${sizeMB} MB`);
-console.log(`✓ Shareable file ready: TrackerBuddy-standalone.html`);
+console.log(`✓ Shareable standalone files created in TrackerBuddy folder with SSO login model!`);
