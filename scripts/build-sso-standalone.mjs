@@ -19,8 +19,8 @@ const ssoLoginViewHtml = `                <div class="space-y-3 sm:space-y-4">
                     </button>
                 </div>`;
 
-// Regex matching email/password & google signin block in index.html
-const loginBlockRegex = /<div class="space-y-3 sm:space-y-4 text-left mb-2">[\s\S]*?<\/button>\s*<\/div>/;
+// Regex matching email/password & google signin block in index.html up to user-id-display
+const loginBlockRegex = /<div class="space-y-3 sm:space-y-4 text-left mb-2">[\s\S]*?(?=\s*<p id="user-id-display")/;
 
 try {
     console.log('📦 Preparing SSO Standalone Build...');
@@ -78,6 +78,7 @@ try {
 
     // Write to standalone SSO targets
     const targets = [
+        resolve(root, 'TrackerBuddy-standalone.html'),
         resolve(root, 'LoginModel_TrackerBuddy-standalone.html'),
         resolve(root, 'TrackerBuddy-SSO-standalone.html'),
         resolve('/Users/arunthomas/Downloads/LoginModel_TrackerBuddy-standalone.html')
