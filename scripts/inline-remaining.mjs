@@ -9,23 +9,6 @@ const root = resolve(import.meta.dirname, '..');
 const htmlPath = resolve(root, 'dist-single/index.html');
 let html = readFileSync(htmlPath, 'utf8');
 
-// Replace standard email/password & google login block with SSO Login Model
-const ssoLoginViewHtml = `                <div class="space-y-3 sm:space-y-4">
-                    <button id="sso-signin-btn" onclick="window.showAppMessage('Coming Soon!', 'info'); return false;" class="w-full google-btn py-2 sm:py-3 px-3 sm:px-4 rounded-full flex items-center justify-center text-base sm:text-lg font-semibold transition-all duration-200 active:scale-95">
-                        <img src="/assets/sso.webp" class="w-5 h-5 sm:w-6 sm:h-6 me-2 sm:me-3" alt="SSO icon">
-                        <span>Sign in with SSO</span>
-                    </button>
-                    <button id="anon-continue-btn" class="w-full guest-btn py-2 px-3 sm:px-4 rounded-full text-base sm:text-lg font-semibold transition-all duration-200 active:scale-95">
-                        <div class="flex flex-col items-center">
-                            <span data-i18n="auth.continueAsGuest">Continue as Guest</span>
-                            <span class="text-xs font-normal opacity-70 mt-1" data-i18n="auth.guestNote">(Saves data only on this device)</span>
-                        </div>
-                    </button>
-                </div>`;
-
-const loginBlockRegex = /<div class="space-y-3 sm:space-y-4 text-left mb-2">[\s\S]*?(?=\s*<p id="user-id-display")/;
-html = html.replace(loginBlockRegex, ssoLoginViewHtml);
-
 const MIME = {
   webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg',
   svg: 'image/svg+xml', gif: 'image/gif', ico: 'image/x-icon',
@@ -76,8 +59,7 @@ writeFileSync(htmlPath, html);
 
 // Output to standalone targets
 const standaloneTargets = [
-  resolve(root, 'TrackerBuddy-standalone.html'),
-  resolve(root, 'TrackerBuddy-SSO-standalone.html')
+  resolve(root, 'TrackerBuddy-standalone.html')
 ];
 
 for (const targetPath of standaloneTargets) {

@@ -78,7 +78,6 @@ try {
 
     // Write to standalone SSO targets
     const targets = [
-        resolve(root, 'TrackerBuddy-standalone.html'),
         resolve(root, 'TrackerBuddy-SSO-standalone.html')
     ];
 
