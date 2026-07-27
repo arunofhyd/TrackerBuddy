@@ -175,6 +175,26 @@ async function deleteMemberSummary(userId, teamId) {
     }
 }
 
+
+function safeToISOString(dateVal) {
+    if (!dateVal) return null;
+    try {
+        if (typeof dateVal.toDate === 'function') {
+            return dateVal.toDate().toISOString();
+        }
+        if (dateVal instanceof Date) {
+            return dateVal.toISOString();
+        }
+        if (typeof dateVal === 'string' || typeof dateVal === 'number') {
+            return new Date(dateVal).toISOString();
+        }
+    } catch (e) {
+        Logger.warn("Failed to parse date string:", dateVal);
+        return null;
+    }
+    return null;
+}
+
 function assertAuthenticated(request) {
     if (!request.auth) {
         throw new HttpsError("unauthenticated", "You must be logged in.");
@@ -666,7 +686,11 @@ exports.getAllUsers = onCall({ region: REGION, maxInstances: 10 }, async (reques
         const userRefs = users.map(u => db.collection(COLLECTIONS.USERS).doc(u.uid));
         let firestoreDocs = [];
         if (userRefs.length > 0) {
-            firestoreDocs = await db.getAll(...userRefs);
+            for (let i = 0; i < userRefs.length; i += 100) {
+                const chunk = userRefs.slice(i, i + 100);
+                const docs = await db.getAll(...chunk);
+                firestoreDocs.push(...docs);
+            }
         }
 
         const firestoreData = {};
@@ -693,9 +717,9 @@ exports.getAllUsers = onCall({ region: REGION, maxInstances: 10 }, async (reques
                 role: data.role || USER_ROLES.STANDARD,
                 isPro: data.isPro || false,
                 teamId: data.teamId,
-                proSince: data.proSince ? data.proSince.toDate().toISOString() : null,
-                proExpiry: data.proExpiry ? data.proExpiry.toDate().toISOString() : null,
-                lastSeen: data.lastSeen ? data.lastSeen.toDate().toISOString() : null,
+                proSince: safeToISOString(data.proSince),
+                proExpiry: safeToISOString(data.proExpiry),
+                lastSeen: safeToISOString(data.lastSeen),
                 status: 'active'
             };
         });
@@ -709,7 +733,7 @@ exports.getAllUsers = onCall({ region: REGION, maxInstances: 10 }, async (reques
                     email: w.email,
                     displayName: 'Pending Signup',
                     role: w.role,
-                    proSince: w.addedAt ? w.addedAt.toDate().toISOString() : null,
+                    proSince: safeToISOString(w.addedAt),
                     status: 'pending'
                 });
             }
