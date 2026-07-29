@@ -5769,6 +5769,12 @@ function renderAdminUserList(users, searchQuery = '') {
                             data-uid="${user.uid}" data-role="co-admin" data-current="${user.role === 'co-admin'}" ${isPending ? 'disabled style="opacity: 0.5; cursor: not-allowed;"' : ''}>
                         ${user.role === 'co-admin' ? i18n.t('pro.revokeCoAdmin') : i18n.t('pro.makeCoAdmin')}
                     </button>
+                    ${state.superAdmins.includes(authService.getCurrentUser()?.email) ? `
+                    <button class="delete-user-data-btn flex-1 sm:flex-none px-3 py-1 text-xs font-medium rounded-full border border-red-200 bg-red-50 text-red-600 hover:bg-red-100 transition-colors active:scale-95 duration-200 justify-center flex items-center gap-1"
+                            data-uid="${user.uid}" data-email="${user.email}" data-pending="${isPending}">
+                        <i class="fas fa-trash-alt text-xs"></i> Delete User & Data
+                    </button>
+                    ` : ''}
                 </div>
             </div>
             ` : ''}
@@ -5777,7 +5783,7 @@ function renderAdminUserList(users, searchQuery = '') {
         DOM.adminUserList.appendChild(item);
     });
 
-    // Add event listeners
+    // Add event listeners for role toggle
     DOM.adminUserList.querySelectorAll('.toggle-role-btn').forEach(btn => {
         btn?.addEventListener('click', async (e) => {
             const uid = btn.dataset.uid;
@@ -6146,6 +6152,48 @@ async function revokeProWhitelist(email) {
     } catch (error) {
         Logger.error("Failed to revoke pro whitelist:", error);
         showMessage(i18n.t("pro.msgFailedRevoke"), 'error');
+    }
+}
+
+// Helper for Super Admins to permanently delete a user & all their Firestore data
+async function deleteUserData(userId, email, isPending) {
+    const targetLabel = email || userId;
+    if (!confirm(`Are you sure you want to permanently delete user "${targetLabel}" and all their stored data? This action cannot be undone.`)) {
+        return;
+    }
+
+    try {
+        await loadFirebaseModules();
+
+        if (isPending || (userId && userId.startsWith('pending_'))) {
+            if (email && email.includes('@')) {
+                await deleteDoc(doc(db, COLLECTIONS.PRO_WHITELIST, email.toLowerCase()));
+            }
+        } else {
+            // 1. Delete user document
+            await deleteDoc(doc(db, COLLECTIONS.USERS, userId));
+
+            // 2. Delete history subcollection
+            try {
+                const historySnap = await getDocs(collection(db, COLLECTIONS.USERS, userId, 'history'));
+                const batch = writeBatch(db);
+                historySnap.forEach(hDoc => batch.delete(hDoc.ref));
+                await batch.commit();
+            } catch (e) {}
+
+            // 3. Delete pro whitelist entry if present
+            if (email && email.includes('@')) {
+                try {
+                    await deleteDoc(doc(db, COLLECTIONS.PRO_WHITELIST, email.toLowerCase()));
+                } catch (e) {}
+            }
+        }
+
+        showMessage(`Permanently deleted user and data for ${targetLabel}`, 'success');
+        await refreshAdminUserList(true);
+    } catch (error) {
+        Logger.error("Failed to delete user data:", error);
+        showMessage("Failed to delete user data: " + error.message, 'error');
     }
 }
 
