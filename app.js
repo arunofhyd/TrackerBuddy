@@ -5387,12 +5387,11 @@ function exitSearchMode() {
 }
 
 function renderAdminButton() {
-    // Only render if user matches state.superAdmins or is a co-admin
+    // Only render if user matches state.superAdmins
     const currentUser = authService.getCurrentUser();
     const isSuperAdmin = currentUser && state.superAdmins.includes(currentUser.email);
-    const isCoAdmin = state.userRole === 'co-admin';
 
-    if (!isSuperAdmin && !isCoAdmin) {
+    if (!isSuperAdmin) {
         const existingBtn = document.getElementById('admin-dashboard-btn');
         if (existingBtn) existingBtn.remove();
         return;
@@ -5560,6 +5559,12 @@ async function refreshAdminUserList(reset = true) {
 }
 
 async function openAdminDashboard() {
+    const currentUser = authService.getCurrentUser();
+    const isSuperAdmin = currentUser && state.superAdmins.includes(currentUser.email);
+    if (!isSuperAdmin) {
+        showMessage("Access restricted to Super Admins.", "error");
+        return;
+    }
     DOM.adminDashboardModal.classList.add('visible');
     setState({ adminSearchQuery: '' });
     await refreshAdminUserList(true);

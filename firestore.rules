@@ -2,11 +2,11 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Helper function to check if user is a Super Admin or Co-Admin
+    // Helper function to check if user is a Super Admin
     function isSuperAdmin() {
       return request.auth != null && (
         request.auth.token.email in get(/databases/$(database)/documents/config/app_config).data.superAdmins ||
-        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['superadmin', 'super_admin', 'co-admin', 'co_admin']
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['superadmin', 'super_admin']
       );
     }
 
