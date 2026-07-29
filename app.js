@@ -5770,9 +5770,9 @@ function renderAdminUserList(users, searchQuery = '') {
                         ${user.role === 'co-admin' ? i18n.t('pro.revokeCoAdmin') : i18n.t('pro.makeCoAdmin')}
                     </button>
                     ${state.superAdmins.includes(authService.getCurrentUser()?.email) ? `
-                    <button class="delete-user-data-btn flex-1 sm:flex-none px-3 py-1 text-xs font-medium rounded-full border border-red-200 bg-red-50 text-red-600 hover:bg-red-100 transition-colors active:scale-95 duration-200 justify-center flex items-center gap-1"
+                    <button class="delete-user-data-btn flex-1 sm:flex-none px-3 py-1 text-xs font-medium rounded-full border border-red-200 bg-red-50 text-red-600 hover:bg-red-200 transition-colors active:scale-95 duration-200 justify-center flex items-center gap-1"
                             data-uid="${user.uid}" data-email="${user.email}" data-pending="${isPending}">
-                        <i class="fas fa-trash-alt text-xs"></i> Delete User & Data
+                        <i class="fas fa-trash-alt text-xs"></i> Delete
                     </button>
                     ` : ''}
                 </div>
@@ -5844,6 +5844,18 @@ function renderAdminUserList(users, searchQuery = '') {
                 // Ensure loading state is cleared if not re-rendered
                 // If re-rendered, this element is gone anyway.
             }
+        });
+    });
+
+    // Add event listeners for Delete User
+    DOM.adminUserList.querySelectorAll('.delete-user-data-btn').forEach(btn => {
+        btn?.addEventListener('click', async (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const uid = btn.dataset.uid;
+            const email = btn.dataset.email;
+            const isPending = btn.dataset.pending === 'true';
+            await deleteUserData(uid, email, isPending, btn);
         });
     });
 
