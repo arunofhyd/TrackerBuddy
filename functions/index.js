@@ -40,6 +40,23 @@ async function getSuperAdmins() {
   }
 }
 
+// Helper to safely convert any date format (Timestamp, Date, String, Number) to ISO String
+function safeToISOString(val) {
+    if (!val) return null;
+    try {
+        if (typeof val.toDate === 'function') {
+            return val.toDate().toISOString();
+        }
+        if (val instanceof Date) {
+            return val.toISOString();
+        }
+        const d = new Date(val);
+        return isNaN(d.getTime()) ? null : d.toISOString();
+    } catch (e) {
+        return null;
+    }
+}
+
 // Helper function to delete all documents in a collection or subcollection
 async function deleteCollection(collectionPath, batchSize = 500) {
     const collectionRef = db.collection(collectionPath);
@@ -742,8 +759,8 @@ exports.getAllUsers = onCall({ region: REGION, maxInstances: 10 }, async (reques
         return { users: combined, nextPageToken: listUsersResult.pageToken };
 
     } catch (error) {
-        Logger.error("Error fetching users:", error);
-        throw new HttpsError("internal", "Failed to fetch users.");
+        Logger.error("Error fetching users in getAllUsers:", error);
+        throw new HttpsError("internal", error.message || "Failed to fetch users.");
     }
 });
 
