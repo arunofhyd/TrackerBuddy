@@ -36,7 +36,8 @@ service cloud.firestore {
       allow read: if request.auth.uid in resource.data.members || isSuperAdmin();
 
       match /member_summaries/{summaryId} {
-        allow read: if get(/databases/$(database)/documents/teams/$(teamId)).data.adminId == request.auth.uid || isSuperAdmin();
+        allow read: if request.auth.uid in get(/databases/$(database)/documents/teams/$(teamId)).data.members || isSuperAdmin();
+        allow write: if (request.auth.uid == summaryId && request.auth.uid in get(/databases/$(database)/documents/teams/$(teamId)).data.members) || isSuperAdmin();
       }
     }
 

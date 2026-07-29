@@ -38,7 +38,7 @@ import {
     loadFirebaseModules,
     getFunctionsInstance,
     getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection, query, where, getDocs, updateDoc, getDoc, writeBatch, addDoc, deleteField, initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
-    enableNetwork, disableNetwork, waitForPendingWrites, serverTimestamp
+    enableNetwork, disableNetwork, waitForPendingWrites, serverTimestamp, runTransaction
 } from './services/firebase.js';
 import * as authService from './services/authService.js';
 import { initTog, performReset as performTogReset, refreshTogUI, updateLeaveData } from './tog.js';
@@ -1046,8 +1046,8 @@ async function subscribeToTeamData(callback) {
                 teamMembers: membersArray
             });
 
-            // If user is admin, load all member data for the dashboard
-            if (state.teamRole === TEAM_ROLES.ADMIN) {
+            // Load team members summary data for dashboard
+            if (state.teamRole) {
                 loadTeamMembersData();
             }
             updateView();
@@ -1099,21 +1099,130 @@ async function loadTeamMembersData() {
     setState({ unsubscribeFromTeamMembers: [unsubscribe] });
 }
 
+async function calculateAndSaveMemberSummaryClientSide(userId, teamId, userData, memberInfo) {
+    if (!userData || !teamId || !memberInfo) {
+        Logger.info(`Missing data for summary calculation for user ${userId}`);
+        return;
+    }
+
+    let yearlyData = userData.yearlyData ? JSON.parse(JSON.stringify(userData.yearlyData)) : {};
+
+    if (userData.activities && Object.keys(userData.activities).length > 0) {
+        const currentYear = new Date().getFullYear().toString();
+        if (!yearlyData.hasOwnProperty(currentYear)) {
+            yearlyData[currentYear] = {
+                activities: userData.activities ? JSON.parse(JSON.stringify(userData.activities)) : {},
+                leaveOverrides: {}
+            };
+        }
+    }
+
+    const summaryRef = doc(db, COLLECTIONS.TEAMS, teamId, COLLECTIONS.MEMBER_SUMMARIES, userId);
+    const leaveTypes = userData.leaveTypes || [];
+
+    const yearlyLeaveBalances = {};
+    const yearlyLeaves = {};
+    const systemYear = new Date().getFullYear().toString();
+
+    const relevantYears = new Set(Object.keys(yearlyData));
+    if (leaveTypes.length > 0 && !relevantYears.has(systemYear)) {
+        relevantYears.add(systemYear);
+    }
+
+    for (const year of relevantYears) {
+        const yearData = yearlyData[year] || {};
+        const activities = yearData.activities || {};
+        const overrides = yearData.leaveOverrides || {};
+
+        const leaveCounts = {};
+        leaveTypes.forEach(lt => {
+            leaveCounts[lt.id] = 0;
+        });
+
+        const leavesForYear = {};
+
+        Object.entries(activities).forEach(([dateKey, dayData]) => {
+            if (dayData && dayData.leave && typeof dayData.leave === 'object' && dayData.leave.typeId) {
+                const leaveInfo = dayData.leave;
+                const leaveValue = leaveInfo.dayType === LEAVE_DAY_TYPES.HALF ? 0.5 : 1;
+
+                leavesForYear[dateKey] = {
+                    typeId: leaveInfo.typeId,
+                    dayType: leaveInfo.dayType
+                };
+
+                if (leaveCounts.hasOwnProperty(leaveInfo.typeId)) {
+                    leaveCounts[leaveInfo.typeId] += leaveValue;
+                }
+            }
+        });
+
+        if (Object.keys(leavesForYear).length > 0) {
+            yearlyLeaves[year] = leavesForYear;
+        }
+
+        const leaveBalancesForYear = {};
+        leaveTypes.forEach(lt => {
+            if (overrides[lt.id]?.hidden) return;
+            if (lt.limitYear && String(lt.limitYear) !== year) return;
+
+            const totalDays = overrides[lt.id]?.totalDays ?? lt.totalDays;
+            const used = leaveCounts[lt.id] || 0;
+
+            if (totalDays > 0 || overrides[lt.id]) {
+                leaveBalancesForYear[lt.id] = {
+                    name: lt.name,
+                    color: lt.color,
+                    total: totalDays,
+                    used: parseFloat(used.toFixed(2)),
+                    balance: parseFloat((totalDays - used).toFixed(2)),
+                };
+            }
+        });
+
+        if (Object.keys(leaveBalancesForYear).length > 0) {
+            yearlyLeaveBalances[year] = leaveBalancesForYear;
+        }
+    }
+
+    const summaryData = {
+        userId: userId,
+        displayName: memberInfo.displayName,
+        role: memberInfo.role,
+        yearlyLeaveBalances: yearlyLeaveBalances,
+        yearlyLeaves: yearlyLeaves,
+        lastUpdated: serverTimestamp()
+    };
+
+    try {
+        await setDoc(summaryRef, summaryData);
+    } catch (error) {
+        Logger.error("Error setting member summary client side:", error);
+        throw error;
+    }
+}
+
 async function triggerTeamSync() {
     if (!state.isOnlineMode || !state.userId || !state.currentTeam) return;
 
     try {
-        Logger.info("Triggering team summary sync...");
-        const { functions, httpsCallable } = await getFunctionsInstance();
-        const syncCallable = httpsCallable(functions, 'syncTeamMemberSummary');
-        // We don't await this to keep the UI responsive, but we catch errors.
-        syncCallable().then(() => {
-            Logger.info("Team summary synced successfully.");
-        }).catch(error => {
-             Logger.error("Failed to sync team summary:", error);
-        });
+        Logger.info("Triggering client-side team summary sync...");
+        const userDocRef = doc(db, COLLECTIONS.USERS, state.userId);
+        const userDocSnap = await getDoc(userDocRef);
+        if (!userDocSnap.exists()) return;
+        const userData = userDocSnap.data();
+
+        const teamDocRef = doc(db, COLLECTIONS.TEAMS, state.currentTeam);
+        const teamDocSnap = await getDoc(teamDocRef);
+        if (!teamDocSnap.exists()) return;
+        const teamData = teamDocSnap.data();
+        const memberInfo = teamData.members?.[state.userId];
+        if (!memberInfo) return;
+
+        await calculateAndSaveMemberSummaryClientSide(state.userId, state.currentTeam, userData, memberInfo);
+        Logger.info("Team summary synced successfully client-side.");
     } catch (error) {
-        Logger.error("Error triggering team sync:", error);
+        Logger.error("Error triggering team sync client-side:", error);
     }
 }
 
@@ -1903,9 +2012,18 @@ async function editTeamName() {
 
     setButtonLoadingState(button, true);
     try {
-        const { functions, httpsCallable } = await getFunctionsInstance();
-        const editTeamNameCallable = httpsCallable(functions, 'editTeamName');
-        await editTeamNameCallable({ newTeamName: newTeamName, teamId: state.currentTeam });
+        const teamRef = doc(db, COLLECTIONS.TEAMS, state.currentTeam);
+        const teamSnap = await getDoc(teamRef);
+        if (!teamSnap.exists()) {
+            throw new Error("Team not found.");
+        }
+        if (teamSnap.data().adminId !== state.userId) {
+            throw new Error("Only the team admin can change the team name.");
+        }
+
+        await updateDoc(teamRef, {
+            name: newTeamName
+        });
         showMessage(i18n.t("team.msgNameUpdated"), 'success');
         closeEditTeamNameModal();
     } catch (error) {
@@ -3454,14 +3572,12 @@ function renderTeamSection() {
                 </div>
 
                 <div class="flex flex-col md:flex-row gap-3 sm:gap-4">
-                    ${isAdmin ? html`
-                        <button id="team-dashboard-btn" class="w-full md:flex-1 px-3 py-2 sm:px-4 sm:py-3 bg-[#0071e3] text-white rounded-full hover:bg-[#0077ed] transition-colors flex items-center justify-center text-sm sm:text-base active:scale-95 duration-200">
-                            <svg class="w-4 h-4 sm:w-5 sm:h-5 me-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
-                            </svg>
-                            ${i18n.t('team.dashboard')}
-                        </button>
-                    ` : ''}
+                    <button id="team-dashboard-btn" class="w-full md:flex-1 px-3 py-2 sm:px-4 sm:py-3 bg-[#0071e3] text-white rounded-full hover:bg-[#0077ed] transition-colors flex items-center justify-center text-sm sm:text-base active:scale-95 duration-200">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5 me-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                        ${i18n.t('team.dashboard')}
+                    </button>
                     <button id="edit-display-name-btn" class="w-full md:flex-1 px-3 py-2 sm:px-4 sm:py-3 bg-gray-500 text-white rounded-full hover:bg-gray-600 transition-colors flex items-center justify-center text-sm sm:text-base active:scale-95 duration-200">
                         <svg class="w-4 h-4 sm:w-5 sm:h-5 me-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.5L16.732 3.732z"></path>
@@ -3588,12 +3704,65 @@ async function createTeam() {
 
     setButtonLoadingState(button, true);
 
-    try {
-        const { functions, httpsCallable } = await getFunctionsInstance();
-        const createTeamCallable = httpsCallable(functions, 'createTeam');
-        const result = await createTeamCallable({ teamName, displayName });
+    const generateRoomCode = () => {
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+        let result = '';
+        for (let i = 0; i < 8; i++) {
+            result += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return result;
+    };
 
-        showMessage(result.data.message, 'success');
+    try {
+        const roomCode = generateRoomCode();
+        const teamRef = doc(db, COLLECTIONS.TEAMS, roomCode);
+        const userRef = doc(db, COLLECTIONS.USERS, state.userId);
+
+        await runTransaction(db, async (transaction) => {
+            const userSnap = await transaction.get(userRef);
+            if (userSnap.exists() && userSnap.data().teamId) {
+                throw new Error("You are already in a team.");
+            }
+
+            const teamSnap = await transaction.get(teamRef);
+            if (teamSnap.exists()) {
+                throw new Error("Failed to generate a unique team code. Please try again.");
+            }
+
+            const memberInfo = {
+                userId: state.userId,
+                displayName: displayName,
+                role: TEAM_ROLES.ADMIN,
+                joinedAt: new Date(),
+            };
+
+            transaction.set(teamRef, {
+                name: teamName,
+                roomCode: roomCode,
+                adminId: state.userId,
+                createdAt: serverTimestamp(),
+                members: {
+                    [state.userId]: memberInfo
+                }
+            });
+
+            transaction.update(userRef, {
+                teamId: roomCode,
+                teamRole: TEAM_ROLES.ADMIN
+            });
+        });
+
+        // Trigger local summary sync
+        const userDocSnap = await getDoc(userRef);
+        const userData = userDocSnap.data();
+        const memberInfo = {
+            userId: state.userId,
+            displayName: displayName,
+            role: TEAM_ROLES.ADMIN
+        };
+        await calculateAndSaveMemberSummaryClientSide(state.userId, roomCode, userData, memberInfo);
+
+        showMessage(i18n.t("team.msgCreatedSuccess") || "Successfully created the team!", 'success');
         closeCreateTeamModal();
 
     } catch (error) {
@@ -3617,14 +3786,57 @@ async function joinTeam() {
     setButtonLoadingState(button, true);
 
     try {
-        const { functions, httpsCallable } = await getFunctionsInstance();
-        const joinTeamCallable = httpsCallable(functions, 'joinTeam');
-        const result = await joinTeamCallable({ roomCode, displayName });
+        const teamRef = doc(db, COLLECTIONS.TEAMS, roomCode);
+        const userRef = doc(db, COLLECTIONS.USERS, state.userId);
 
-        showMessage(result.data.message, 'success');
+        await runTransaction(db, async (transaction) => {
+            const userSnap = await transaction.get(userRef);
+            if (userSnap.exists() && userSnap.data().teamId) {
+                throw new Error("You are already in a team.");
+            }
+
+            const teamSnap = await transaction.get(teamRef);
+            if (!teamSnap.exists()) {
+                throw new Error("Team not found.");
+            }
+
+            const teamData = teamSnap.data();
+            const currentMembers = teamData.members || {};
+            if (currentMembers[state.userId]) {
+                throw new Error("You are already a member of this team.");
+            }
+
+            const memberInfo = {
+                userId: state.userId,
+                displayName: displayName,
+                role: TEAM_ROLES.MEMBER,
+                joinedAt: new Date(),
+            };
+
+            transaction.update(teamRef, {
+                [`members.${state.userId}`]: memberInfo
+            });
+
+            transaction.update(userRef, {
+                teamId: roomCode,
+                teamRole: TEAM_ROLES.MEMBER
+            });
+        });
+
+        // Trigger local summary sync
+        const userDocSnap = await getDoc(userRef);
+        const userData = userDocSnap.data();
+        const memberInfo = {
+            userId: state.userId,
+            displayName: displayName,
+            role: TEAM_ROLES.MEMBER
+        };
+        await calculateAndSaveMemberSummaryClientSide(state.userId, roomCode, userData, memberInfo);
+
+        showMessage(i18n.t("team.msgJoinSuccess") || "Successfully joined the team!", 'success');
         closeJoinTeamModal();
     } catch (error) {
-        Logger.error('Error calling joinTeam function:', error);
+        Logger.error('Error joining team:', error);
         showMessage(i18n.t("team.msgJoinFailed").replace('{error}', error.message), 'error');
     } finally {
         setButtonLoadingState(button, false);
@@ -3642,9 +3854,22 @@ async function editDisplayName() {
 
     setButtonLoadingState(button, true);
     try {
-        const { functions, httpsCallable } = await getFunctionsInstance();
-        const editDisplayNameCallable = httpsCallable(functions, 'editDisplayName');
-        await editDisplayNameCallable({ newDisplayName: newDisplayName, teamId: state.currentTeam });
+        const teamRef = doc(db, COLLECTIONS.TEAMS, state.currentTeam);
+        await updateDoc(teamRef, {
+            [`members.${state.userId}.displayName`]: newDisplayName
+        });
+
+        // Also update local summary
+        const userRef = doc(db, COLLECTIONS.USERS, state.userId);
+        const userDocSnap = await getDoc(userRef);
+        const userData = userDocSnap.data();
+        const memberInfo = {
+            userId: state.userId,
+            displayName: newDisplayName,
+            role: state.teamRole
+        };
+        await calculateAndSaveMemberSummaryClientSide(state.userId, state.currentTeam, userData, memberInfo);
+
         showMessage(i18n.t("team.msgDisplayNameUpdated"), 'success');
         closeEditDisplayNameModal();
     } catch (error) {
@@ -3656,11 +3881,30 @@ async function editDisplayName() {
 }
 
 async function leaveTeam(button) {
+    if (!state.currentTeam || !state.userId) return;
+
     try {
-        const { functions, httpsCallable } = await getFunctionsInstance();
-        const leaveTeamCallable = httpsCallable(functions, 'leaveTeam');
-        await leaveTeamCallable({ teamId: state.currentTeam });
-        showMessage(i18n.t("team.msgLeftSuccess"), 'success');
+        const teamRef = doc(db, COLLECTIONS.TEAMS, state.currentTeam);
+        const userRef = doc(db, COLLECTIONS.USERS, state.userId);
+        const summaryRef = doc(db, COLLECTIONS.TEAMS, state.currentTeam, COLLECTIONS.MEMBER_SUMMARIES, state.userId);
+
+        const teamSnap = await getDoc(teamRef);
+        if (teamSnap.exists() && teamSnap.data().adminId === state.userId) {
+            throw new Error("Admin cannot leave the team, must delete it instead.");
+        }
+
+        const batch = writeBatch(db);
+        batch.update(teamRef, {
+            [`members.${state.userId}`]: deleteField()
+        });
+        batch.update(userRef, {
+            teamId: deleteField(),
+            teamRole: deleteField()
+        });
+        batch.delete(summaryRef);
+
+        await batch.commit();
+        showMessage(i18n.t("team.msgLeftSuccess") || "You have left the team.", 'success');
     } catch (error) {
         Logger.error('Error leaving team:', error);
         showMessage(i18n.t("team.msgLeftFailed").replace('{error}', error.message), 'error');
@@ -3670,11 +3914,39 @@ async function leaveTeam(button) {
 }
 
 async function deleteTeam(button) {
+    if (!state.currentTeam) return;
+
     try {
-        const { functions, httpsCallable } = await getFunctionsInstance();
-        const deleteTeamCallable = httpsCallable(functions, 'deleteTeam');
-        await deleteTeamCallable({ teamId: state.currentTeam });
-        showMessage(i18n.t("team.msgDeletedSuccess"), 'success');
+        const teamRef = doc(db, COLLECTIONS.TEAMS, state.currentTeam);
+        const teamSnap = await getDoc(teamRef);
+        if (!teamSnap.exists()) {
+            throw new Error("Team not found.");
+        }
+
+        const teamData = teamSnap.data();
+        if (teamData.adminId !== state.userId) {
+            throw new Error("Only the team admin can delete the team.");
+        }
+
+        const members = teamData.members || {};
+        const batch = writeBatch(db);
+
+        // Clear teamId / teamRole for all members
+        Object.keys(members).forEach(memberId => {
+            const userRef = doc(db, COLLECTIONS.USERS, memberId);
+            batch.update(userRef, {
+                teamId: deleteField(),
+                teamRole: deleteField()
+            });
+
+            const summaryRef = doc(db, COLLECTIONS.TEAMS, state.currentTeam, COLLECTIONS.MEMBER_SUMMARIES, memberId);
+            batch.delete(summaryRef);
+        });
+
+        batch.delete(teamRef);
+
+        await batch.commit();
+        showMessage(i18n.t("team.msgDeletedSuccess") || "Team deleted successfully.", 'success');
     } catch (error) {
         Logger.error('Error deleting team:', error);
         showMessage(i18n.t("team.msgDeleteFailed").replace('{error}', error.message), 'error');
@@ -3703,16 +3975,42 @@ function closeKickMemberModal() {
 
 async function kickMember() {
     const memberId = DOM.confirmKickModal.dataset.memberId;
-    if (!memberId) return;
+    if (!memberId || !state.currentTeam) return;
 
     const button = DOM.confirmKickModal.querySelector('#confirm-kick-btn');
     setButtonLoadingState(button, true);
 
     try {
-        const { functions, httpsCallable } = await getFunctionsInstance();
-        const kickTeamMemberCallable = httpsCallable(functions, 'kickTeamMember');
-        await kickTeamMemberCallable({ teamId: state.currentTeam, memberId: memberId });
-        showMessage(i18n.t("team.msgKickSuccess"), 'success');
+        const teamRef = doc(db, COLLECTIONS.TEAMS, state.currentTeam);
+        const memberRef = doc(db, COLLECTIONS.USERS, memberId);
+        const summaryRef = doc(db, COLLECTIONS.TEAMS, state.currentTeam, COLLECTIONS.MEMBER_SUMMARIES, memberId);
+
+        const teamSnap = await getDoc(teamRef);
+        if (!teamSnap.exists()) {
+            throw new Error("Team not found.");
+        }
+
+        const teamData = teamSnap.data();
+        if (teamData.adminId !== state.userId) {
+            throw new Error("Only the team admin can kick members.");
+        }
+        if (memberId === state.userId) {
+            throw new Error("The team admin cannot kick themselves.");
+        }
+
+        const batch = writeBatch(db);
+        batch.update(teamRef, {
+            [`members.${memberId}`]: deleteField()
+        });
+        batch.update(memberRef, {
+            teamId: deleteField(),
+            teamRole: deleteField()
+        });
+        batch.delete(summaryRef);
+
+        await batch.commit();
+
+        showMessage(i18n.t("team.msgKickSuccess") || "Team member successfully kicked.", 'success');
         closeKickMemberModal();
     } catch (error) {
         Logger.error('Error kicking member:', error);
