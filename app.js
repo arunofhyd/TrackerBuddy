@@ -446,11 +446,14 @@ async function handleUserLogin(user) {
 
     switchView(DOM.loadingView, DOM.loginView);
 
-    // Update lastSeen
+    // Update lastSeen, createdAt, and auto-sync email and name to Firestore
     try {
-        await updateDoc(doc(db, COLLECTIONS.USERS, user.uid), {
-            lastSeen: serverTimestamp()
-        });
+        await setDoc(doc(db, COLLECTIONS.USERS, user.uid), {
+            email: user.email,
+            displayName: user.displayName || (user.email ? user.email.split('@')[0] : 'User'),
+            lastSeen: serverTimestamp(),
+            createdAt: serverTimestamp()
+        }, { merge: true });
     } catch (e) {
         // Silent fail or log if needed
     }
@@ -5428,18 +5431,16 @@ async function setProStatus(targetUserId, expiryDate) {
     }
 
     try {
-        const { functions, httpsCallable } = await getFunctionsInstance();
-        const updateUserRole = httpsCallable(functions, 'updateUserRole');
-        await updateUserRole({
-            targetUserId: targetUserId,
-            newRole: 'pro',
-            proExpiry: expiryDate
-        });
+        await loadFirebaseModules();
+        const userDocRef = doc(db, COLLECTIONS.USERS, targetUserId);
+        await setDoc(userDocRef, {
+            role: USER_ROLES.PRO,
+            isPro: true,
+            proSince: serverTimestamp(),
+            proExpiry: expiryDate ? new Date(expiryDate).toISOString() : null
+        }, { merge: true });
 
-        // Refresh list
-        const getAllUsers = httpsCallable(functions, 'getAllUsers');
-        const result = await getAllUsers();
-        renderAdminUserList(result.data.users);
+        await refreshAdminUserList(true);
 
         showMessage(i18n.t('pro.msgPromoted'), 'success');
         if (modal) modal.classList.remove('visible');
@@ -5456,16 +5457,20 @@ async function setProStatus(targetUserId, expiryDate) {
     }
 }
 
-// Helper to call backend for granting pro to email
+// Helper to grant pro to email directly in Firestore
 async function grantProByEmail(email) {
     if (!email) return;
     try {
-        const { functions, httpsCallable } = await getFunctionsInstance();
-        const grantPro = httpsCallable(functions, 'grantProByEmail');
-        const result = await grantPro({ email });
-        showMessage(result.data.message, 'success');
-        // Refresh list
-        await refreshAdminUserList();
+        await loadFirebaseModules();
+        const cleanEmail = email.trim().toLowerCase();
+        await setDoc(doc(db, COLLECTIONS.PRO_WHITELIST, cleanEmail), {
+            email: cleanEmail,
+            role: USER_ROLES.PRO,
+            addedAt: serverTimestamp()
+        }, { merge: true });
+
+        showMessage("Added user to Pro whitelist.", 'success');
+        await refreshAdminUserList(true);
     } catch (error) {
         Logger.error("Failed to grant pro by email:", error);
         showMessage(i18n.t("pro.msgFailedGrant"), 'error');
@@ -5482,26 +5487,66 @@ async function refreshAdminUserList(reset = true) {
     if (loadMoreBtn) setButtonLoadingState(loadMoreBtn, true);
 
     try {
-        const { functions, httpsCallable } = await getFunctionsInstance();
-        const getAllUsers = httpsCallable(functions, 'getAllUsers');
-        const result = await getAllUsers({ nextPageToken: state.adminNextPageToken, limit: 100 });
+        await loadFirebaseModules();
 
-        const newUsers = result.data.users;
-        const nextToken = result.data.nextPageToken;
+        // 1. Fetch active users directly from Firestore
+        const usersSnap = await getDocs(collection(db, COLLECTIONS.USERS));
+        const users = [];
+        const safeDate = (val) => {
+            if (!val) return null;
+            if (typeof val.toDate === 'function') return val.toDate().toISOString();
+            if (val instanceof Date) return val.toISOString();
+            const d = new Date(val);
+            return isNaN(d.getTime()) ? null : d.toISOString();
+        };
 
-        // Deduplicate just in case
-        const currentUsers = state.adminUsers || [];
-        const existingIds = new Set(currentUsers.map(u => u.uid));
-        const uniqueNewUsers = newUsers.filter(u => !existingIds.has(u.uid));
+        usersSnap.forEach(docSnap => {
+            const data = docSnap.data();
+            const rawEmail = data.email || data.userEmail || (docSnap.id.includes('@') ? docSnap.id : null);
+            const userEmail = rawEmail || `(Email syncs on next login - ${docSnap.id})`;
+            const userDisplayName = data.displayName || data.name || (rawEmail ? rawEmail.split('@')[0] : docSnap.id);
 
-        const updatedUsers = [...currentUsers, ...uniqueNewUsers];
-
-        setState({
-            adminUsers: updatedUsers,
-            adminNextPageToken: nextToken
+            users.push({
+                uid: docSnap.id,
+                email: userEmail,
+                displayName: userDisplayName,
+                photoURL: data.photoURL || null,
+                creationTime: safeDate(data.createdAt || data.creationTime || data.proSince || data.lastSeen),
+                lastSignInTime: safeDate(data.lastSeen || data.lastSignInTime || data.updatedAt),
+                role: data.role || USER_ROLES.STANDARD,
+                isPro: data.isPro || false,
+                teamId: data.teamId || null,
+                proSince: safeDate(data.proSince),
+                proExpiry: safeDate(data.proExpiry),
+                lastSeen: safeDate(data.lastSeen),
+                status: 'active'
+            });
         });
 
-        renderAdminUserList(updatedUsers, state.adminSearchQuery || '');
+        // 2. Fetch pending whitelisted users directly from Firestore
+        const whitelistSnap = await getDocs(collection(db, COLLECTIONS.PRO_WHITELIST));
+        const existingEmails = new Set(users.map(u => u.email));
+        whitelistSnap.forEach(docSnap => {
+            const w = docSnap.data();
+            const email = w.email || docSnap.id;
+            if (!existingEmails.has(email)) {
+                users.push({
+                    uid: `pending_${email}`,
+                    email: email,
+                    displayName: 'Pending Signup',
+                    role: w.role || USER_ROLES.PRO,
+                    proSince: safeDate(w.addedAt),
+                    status: 'pending'
+                });
+            }
+        });
+
+        setState({
+            adminUsers: users,
+            adminNextPageToken: null
+        });
+
+        renderAdminUserList(users, state.adminSearchQuery || '');
     } catch (error) {
         Logger.error("Failed to load users:", error);
         if (reset) {
@@ -5752,14 +5797,23 @@ function renderAdminUserList(users, searchQuery = '') {
 
                     // If already has this role, we revoke it -> set to 'standard'
                     // If doesn't have it, we set to targetRole
-                    const newRole = isCurrent ? 'standard' : targetRole;
+                    const newRole = isCurrent ? USER_ROLES.STANDARD : targetRole;
 
-                    const { functions, httpsCallable } = await getFunctionsInstance();
-                    const updateUserRole = httpsCallable(functions, 'updateUserRole');
-                    await updateUserRole({ targetUserId: uid, newRole: newRole });
+                    await loadFirebaseModules();
+                    const userDocRef = doc(db, COLLECTIONS.USERS, uid);
+                    const updateData = {
+                        role: newRole,
+                        isPro: (newRole === USER_ROLES.PRO || newRole === USER_ROLES.CO_ADMIN)
+                    };
+                    if (newRole === USER_ROLES.PRO) {
+                        updateData.proSince = serverTimestamp();
+                    } else if (newRole === USER_ROLES.STANDARD) {
+                        updateData.proSince = deleteField();
+                        updateData.proExpiry = deleteField();
+                    }
+                    await setDoc(userDocRef, updateData, { merge: true });
 
-                    // Refresh list - but try to keep position/data if possible, or just reset?
-                    // Resetting is safer for consistency
+                    // Refresh list
                     await refreshAdminUserList(true);
 
                     const roleKeyMap = {
@@ -6077,12 +6131,11 @@ window.renderAdminUserList = renderAdminUserList; window.openAdminDashboard = op
 async function revokeProWhitelist(email) {
     if (!email) return;
     try {
-        const { functions, httpsCallable } = await getFunctionsInstance();
-        const revokePro = httpsCallable(functions, 'revokeProWhitelist');
-        const result = await revokePro({ email });
-        showMessage(result.data.message, 'success');
-        // Refresh list
-        await refreshAdminUserList();
+        await loadFirebaseModules();
+        const cleanEmail = email.trim().toLowerCase();
+        await deleteDoc(doc(db, COLLECTIONS.PRO_WHITELIST, cleanEmail));
+        showMessage("User removed from Pro whitelist.", 'success');
+        await refreshAdminUserList(true);
     } catch (error) {
         Logger.error("Failed to revoke pro whitelist:", error);
         showMessage(i18n.t("pro.msgFailedRevoke"), 'error');
