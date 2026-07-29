@@ -5770,9 +5770,9 @@ function renderAdminUserList(users, searchQuery = '') {
                         ${user.role === 'co-admin' ? i18n.t('pro.revokeCoAdmin') : i18n.t('pro.makeCoAdmin')}
                     </button>
                     ${state.superAdmins.includes(authService.getCurrentUser()?.email) ? `
-                    <button class="delete-user-data-btn flex-1 sm:flex-none px-3 py-1 text-xs font-medium rounded-full border border-red-200 bg-red-50 text-red-600 hover:bg-red-200 transition-colors active:scale-95 duration-200 justify-center flex items-center gap-1"
+                    <button class="delete-user-data-btn flex-1 sm:flex-none px-3 py-1 text-xs font-medium rounded-full border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-red-50 hover:text-red-600 hover:border-red-300 dark:hover:bg-red-950/30 transition-colors active:scale-95 duration-200 justify-center flex items-center gap-1.5"
                             data-uid="${user.uid}" data-email="${user.email}" data-pending="${isPending}">
-                        <i class="fas fa-trash-alt text-xs"></i> Delete
+                        <i class="fas fa-trash-alt text-xs text-red-500"></i> Delete
                     </button>
                     ` : ''}
                 </div>
