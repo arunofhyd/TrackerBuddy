@@ -13,7 +13,7 @@ service cloud.firestore {
     // Rule for user documents.
     match /users/{userId} {
       allow read: if request.auth.uid == userId || isSuperAdmin();
-      allow write: if request.auth.uid == userId || isSuperAdmin();
+      allow write: if request.auth.uid == userId || isSuperAdmin() || (resource != null && 'teamId' in resource.data && resource.data.teamId != null && get(/databases/$(database)/documents/teams/$(resource.data.teamId)).data.adminId == request.auth.uid);
       
       match /history/{year} {
         allow read: if request.auth.uid == userId || isSuperAdmin();
@@ -33,11 +33,14 @@ service cloud.firestore {
 
     // Rule for team documents
     match /teams/{teamId} {
-      allow read: if request.auth.uid in resource.data.members || isSuperAdmin();
+      allow read: if request.auth != null;
+      allow create: if request.auth.uid != null;
+      allow update: if (request.auth.uid != null && (resource.data.adminId == request.auth.uid || (request.resource.data.members[request.auth.uid] != null && !(request.auth.uid in resource.data.members)) || (request.auth.uid in resource.data.members && !(request.auth.uid in request.resource.data.members)))) || isSuperAdmin();
+      allow delete: if (request.auth.uid != null && resource.data.adminId == request.auth.uid) || isSuperAdmin();
 
       match /member_summaries/{summaryId} {
         allow read: if request.auth.uid in get(/databases/$(database)/documents/teams/$(teamId)).data.members || isSuperAdmin();
-        allow write: if (request.auth.uid == summaryId && request.auth.uid in get(/databases/$(database)/documents/teams/$(teamId)).data.members) || isSuperAdmin();
+        allow write: if (request.auth.uid == summaryId && request.auth.uid in get(/databases/$(database)/documents/teams/$(teamId)).data.members) || get(/databases/$(database)/documents/teams/$(teamId)).data.adminId == request.auth.uid || isSuperAdmin();
       }
     }
 
