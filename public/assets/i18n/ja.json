@@ -256,7 +256,9 @@
     "roleAdmin": "チーム管理者",
     "roleMember": "メンバー",
     "confirmLeave": "もう一度クリックしてチームを抜けます。",
-    "confirmDelete": "もう一度クリックしてチームを削除します。"
+    "confirmDelete": "もう一度クリックしてチームを削除します。",
+    "msgCreatedSuccess": "チームが正常に作成されました。",
+    "msgJoinSuccess": "チームに正常に参加しました。"
   },
   "pro": {
     "setDuration": "Pro期間設定",

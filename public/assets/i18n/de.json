@@ -256,7 +256,9 @@
     "roleAdmin": "Team-Admin",
     "roleMember": "Mitglied",
     "confirmLeave": "Klicke erneut, um das Team zu VERLASSEN.",
-    "confirmDelete": "Klicke erneut, um das Team zu LÖSCHEN."
+    "confirmDelete": "Klicke erneut, um das Team zu LÖSCHEN.",
+    "msgCreatedSuccess": "Team erfolgreich erstellt.",
+    "msgJoinSuccess": "Erfolgreich dem Team beigetreten."
   },
   "pro": {
     "setDuration": "Pro-Dauer festlegen",

@@ -256,7 +256,9 @@
     "roleAdmin": "Admin",
     "roleMember": "Ahli",
     "confirmLeave": "Klik lagi untuk 'Keluar'",
-    "confirmDelete": "Klik lagi untuk 'Padam Pasukan'"
+    "confirmDelete": "Klik lagi untuk 'Padam Pasukan'",
+    "msgCreatedSuccess": "Pasukan berjaya dibuat.",
+    "msgJoinSuccess": "Berjaya menyertai pasukan."
   },
   "pro": {
     "setDuration": "Tempoh Pro",

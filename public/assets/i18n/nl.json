@@ -256,7 +256,9 @@
     "roleAdmin": "Teambeheerder",
     "roleMember": "Lid",
     "confirmLeave": "Klik nogmaals om het team te VERLATEN.",
-    "confirmDelete": "Klik nogmaals om het team te VERWIJDEREN."
+    "confirmDelete": "Klik nogmaals om het team te VERWIJDEREN.",
+    "msgCreatedSuccess": "Team succesvol aangemaakt.",
+    "msgJoinSuccess": "Succesvol lid geworden van het team."
   },
   "pro": {
     "setDuration": "Pro-duur instellen",

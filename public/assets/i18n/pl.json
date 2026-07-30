@@ -256,7 +256,9 @@
     "roleAdmin": "Admin zespołu",
     "roleMember": "Członek",
     "confirmLeave": "Kliknij ponownie, aby OPUŚCIĆ zespół.",
-    "confirmDelete": "Kliknij ponownie, aby USUNĄĆ zespół."
+    "confirmDelete": "Kliknij ponownie, aby USUNĄĆ zespół.",
+    "msgCreatedSuccess": "Zespół został utworzony pomyślnie.",
+    "msgJoinSuccess": "Dołączono do zespołu pomyślnie."
   },
   "pro": {
     "setDuration": "Ustaw czas trwania Pro",

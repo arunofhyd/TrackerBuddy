@@ -256,7 +256,9 @@
     "roleAdmin": "ผู้ดูแล",
     "roleMember": "สมาชิก",
     "confirmLeave": "กดอีกทีเพื่อ 'ออก'",
-    "confirmDelete": "กดอีกทีเพื่อ 'ลบทีม'"
+    "confirmDelete": "กดอีกทีเพื่อ 'ลบทีม'",
+    "msgCreatedSuccess": "สร้างทีมสำเร็จแล้ว",
+    "msgJoinSuccess": "เข้าร่วมทีมได้สำเร็จ"
   },
   "pro": {
     "setDuration": "ระยะเวลา Pro",

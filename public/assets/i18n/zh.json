@@ -256,7 +256,9 @@
     "roleAdmin": "管理员",
     "roleMember": "成员",
     "confirmLeave": "再次点击确认退出。",
-    "confirmDelete": "再次点击确认解散。"
+    "confirmDelete": "再次点击确认解散。",
+    "msgCreatedSuccess": "团队创建成功。",
+    "msgJoinSuccess": "成功加入团队。"
   },
   "pro": {
     "setDuration": "Pro 有效期",

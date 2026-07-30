@@ -256,7 +256,9 @@
     "roleAdmin": "Админ",
     "roleMember": "Участник",
     "confirmLeave": "Нажмите еще раз, чтобы ВЫЙТИ.",
-    "confirmDelete": "Нажмите еще раз, чтобы УДАЛИТЬ."
+    "confirmDelete": "Нажмите еще раз, чтобы УДАЛИТЬ.",
+    "msgCreatedSuccess": "Команда успешно создана.",
+    "msgJoinSuccess": "Успешно присоединился к команде."
   },
   "pro": {
     "setDuration": "Срок Pro",

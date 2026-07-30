@@ -256,7 +256,9 @@
     "roleAdmin": "Admin",
     "roleMember": "Membro",
     "confirmLeave": "Clicca ancora per LASCIARE.",
-    "confirmDelete": "Clicca ancora per ELIMINARE il team."
+    "confirmDelete": "Clicca ancora per ELIMINARE il team.",
+    "msgCreatedSuccess": "Squadra creata con successo.",
+    "msgJoinSuccess": "Mi sono unito al team con successo."
   },
   "pro": {
     "setDuration": "Durata Pro",

@@ -256,7 +256,9 @@
     "roleAdmin": "Admin",
     "roleMember": "Miembro",
     "confirmLeave": "Toca otra vez para SALIR.",
-    "confirmDelete": "Toca otra vez para BORRAR el equipo."
+    "confirmDelete": "Toca otra vez para BORRAR el equipo.",
+    "msgCreatedSuccess": "Equipo creado exitosamente.",
+    "msgJoinSuccess": "Se unió al equipo con éxito."
   },
   "pro": {
     "setDuration": "Duración Pro",

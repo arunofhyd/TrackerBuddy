@@ -256,7 +256,9 @@
     "roleAdmin": "Quản trị viên",
     "roleMember": "Thành viên",
     "confirmLeave": "Bấm lần nữa để RỜI ĐI.",
-    "confirmDelete": "Bấm lần nữa để XÓA nhóm."
+    "confirmDelete": "Bấm lần nữa để XÓA nhóm.",
+    "msgCreatedSuccess": "Nhóm đã được tạo thành công.",
+    "msgJoinSuccess": "Đã tham gia nhóm thành công."
   },
   "pro": {
     "setDuration": "Hạn Pro",

@@ -256,7 +256,9 @@
     "roleAdmin": "Admin d'équipe",
     "roleMember": "Membre",
     "confirmLeave": "Cliquez à nouveau pour QUITTER l'équipe.",
-    "confirmDelete": "Cliquez à nouveau pour SUPPRIMER l'équipe."
+    "confirmDelete": "Cliquez à nouveau pour SUPPRIMER l'équipe.",
+    "msgCreatedSuccess": "Équipe créée avec succès.",
+    "msgJoinSuccess": "Rejoint l'équipe avec succès."
   },
   "pro": {
     "setDuration": "Définir la durée Pro",

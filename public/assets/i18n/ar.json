@@ -256,7 +256,9 @@
     "roleAdmin": "مسؤول الفريق",
     "roleMember": "عضو",
     "confirmLeave": "انقر مرة أخرى لمغادرة الفريق.",
-    "confirmDelete": "انقر مرة أخرى لحذف الفريق."
+    "confirmDelete": "انقر مرة أخرى لحذف الفريق.",
+    "msgCreatedSuccess": "تم إنشاء الفريق بنجاح.",
+    "msgJoinSuccess": "تم الانضمام للفريق بنجاح"
   },
   "pro": {
     "setDuration": "تعيين مدة Pro",

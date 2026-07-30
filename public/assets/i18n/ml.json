@@ -256,7 +256,9 @@
     "roleAdmin": "അഡ്മിൻ",
     "roleMember": "അംഗം",
     "confirmLeave": "വിടാൻ വീണ്ടും ക്ലിക്ക് ചെയ്യുക",
-    "confirmDelete": "ഡിലീറ്റ് ചെയ്യാൻ വീണ്ടും ക്ലിക്ക് ചെയ്യുക"
+    "confirmDelete": "ഡിലീറ്റ് ചെയ്യാൻ വീണ്ടും ക്ലിക്ക് ചെയ്യുക",
+    "msgCreatedSuccess": "ടീം വിജയകരമായി സൃഷ്ടിച്ചു.",
+    "msgJoinSuccess": "വിജയകരമായി ടീമിൽ ചേർന്നു."
   },
   "pro": {
     "setDuration": "Pro കാലാവധി",

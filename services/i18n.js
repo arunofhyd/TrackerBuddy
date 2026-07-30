@@ -15,6 +15,7 @@ export class TranslationService {
     constructor(updateViewCallback) {
         this.currentLang = 'en';
         this.translations = {};
+        this.fallbackTranslations = {};
         this.updateViewCallback = updateViewCallback;
         this.supportedLangs = [
             { code: 'id', name: 'Bahasa Indonesia' },
@@ -58,6 +59,16 @@ export class TranslationService {
         }
 
         try {
+            // Load English fallback first
+            const bundledKey = '../public/assets/i18n/en.json';
+            const bundled = BUNDLED_TRANSLATIONS[bundledKey];
+            if (bundled) {
+                this.fallbackTranslations = bundled.default || bundled;
+            } else {
+                const response = await fetch('/assets/i18n/en.json');
+                this.fallbackTranslations = await response.json();
+            }
+
             await this.loadTranslations(this.currentLang);
         } catch (e) {
             console.error("Init translation failed", e);
@@ -108,7 +119,11 @@ export class TranslationService {
      */
     getValue(key) {
         if (!key) return undefined;
-        return key.split('.').reduce((obj, k) => (obj && obj[k] !== undefined) ? obj[k] : undefined, this.translations);
+        let val = key.split('.').reduce((obj, k) => (obj && obj[k] !== undefined) ? obj[k] : undefined, this.translations);
+        if (val === undefined) {
+            val = key.split('.').reduce((obj, k) => (obj && obj[k] !== undefined) ? obj[k] : undefined, this.fallbackTranslations);
+        }
+        return val;
     }
 
     /**

@@ -256,7 +256,9 @@
     "roleAdmin": "Admin Tim",
     "roleMember": "Anggota",
     "confirmLeave": "Klik lagi untuk MENINGGALKAN tim.",
-    "confirmDelete": "Klik lagi untuk MENGHAPUS tim."
+    "confirmDelete": "Klik lagi untuk MENGHAPUS tim.",
+    "msgCreatedSuccess": "Tim berhasil dibuat.",
+    "msgJoinSuccess": "Bergabung dengan tim dengan sukses."
   },
   "pro": {
     "setDuration": "Atur Durasi Pro",
