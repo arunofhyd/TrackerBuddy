@@ -969,24 +969,28 @@ function renderStorageUsage(byteSize) {
 async function subscribeToData(userId, callback) {
     const userDocRef = doc(db, COLLECTIONS.USERS, userId);
 
-    // Feature: Disable real-time updates for now
-    // const unsubscribe = onSnapshot(userDocRef, (docSnapshot) => { ... });
-    // setState({ unsubscribeFromFirestore: unsubscribe });
+    if (state.unsubscribeFromFirestore) {
+        state.unsubscribeFromFirestore();
+    }
 
-    try {
-        const docSnapshot = await getDoc(userDocRef);
-        let data = docSnapshot.exists() ? docSnapshot.data() : {};
+    const unsubscribe = onSnapshot(userDocRef, (docSnapshot) => {
+        if (!docSnapshot.exists()) {
+            if (callback) {
+                callback();
+                callback = null;
+            }
+            return;
+        }
 
+        const data = docSnapshot.data();
         renderStorageUsage(calculateDataSize(data));
         
         const year = state.currentMonth.getFullYear();
         const yearlyData = data.yearlyData || {};
         const currentYearData = yearlyData[year] || { activities: {}, leaveOverrides: {} };
 
-        // Check for legacy isPro or new role field
         let userRole = data.role || USER_ROLES.STANDARD;
 
-        // Enforce Expiry
         if (userRole === USER_ROLES.PRO && data.proExpiry) {
             const expiry = data.proExpiry.toDate ? data.proExpiry.toDate() : new Date(data.proExpiry.seconds * 1000);
             if (expiry < new Date()) {
@@ -998,29 +1002,49 @@ async function subscribeToData(userId, callback) {
             userRole = USER_ROLES.PRO;
         }
 
+        const prevTeam = state.currentTeam;
+        const newTeam = data.teamId || null;
+        const newRole = data.teamRole || null;
+
         setState({
             yearlyData: yearlyData,
             currentYearData: currentYearData,
             leaveTypes: data.leaveTypes || [],
-            currentTeam: data.teamId || null,
-            teamRole: data.teamRole || null,
+            currentTeam: newTeam,
+            teamRole: newRole,
             userRole: userRole,
             lastViewMode: data.lastViewMode || null,
             lastTrackerView: data.lastTrackerView || null
         });
 
-        // Render admin button if applicable
         renderAdminButton();
+
+        if (newTeam !== prevTeam) {
+            if (newTeam) {
+                subscribeToTeamData();
+            } else {
+                cleanupTeamSubscriptions();
+                setState({ teamName: null, teamMembers: [], teamMembersData: {} });
+            }
+        } else if (newTeam) {
+            subscribeToTeamData();
+        }
 
         updateView();
 
         if (callback) {
             callback();
+            callback = null;
         }
-    } catch (error) {
-        Logger.error("Failed to load user data:", error);
-        if (callback) callback();
-    }
+    }, (error) => {
+        Logger.error("Real-time user data subscription error:", error);
+        if (callback) {
+            callback();
+            callback = null;
+        }
+    });
+
+    setState({ unsubscribeFromFirestore: unsubscribe });
 }
 
 async function subscribeToTeamData(callback) {
@@ -1029,15 +1053,13 @@ async function subscribeToTeamData(callback) {
         return;
     }
 
-    // Subscribe to team document
+    if (state.unsubscribeFromTeam) {
+        state.unsubscribeFromTeam();
+    }
+
     const teamDocRef = doc(db, COLLECTIONS.TEAMS, state.currentTeam);
 
-    // Feature: Disable real-time updates for now
-    // const unsubscribeTeam = onSnapshot(teamDocRef, (doc) => { ... });
-    // setState({ unsubscribeFromTeam: unsubscribeTeam });
-
-    try {
-        const docSnapshot = await getDoc(teamDocRef);
+    const unsubscribeTeam = onSnapshot(teamDocRef, (docSnapshot) => {
         if (docSnapshot.exists()) {
             const teamData = docSnapshot.data();
             const membersArray = Object.values(teamData.members || {});
@@ -1046,22 +1068,32 @@ async function subscribeToTeamData(callback) {
                 teamMembers: membersArray
             });
 
-            // Load team members summary data for dashboard
             if (state.teamRole) {
                 loadTeamMembersData();
             }
             updateView();
+            
+            if (DOM.teamDashboardModal.classList.contains('visible')) {
+                renderTeamDashboard();
+            }
         } else {
-            // This can happen if the team is deleted.
             cleanupTeamSubscriptions();
             setState({ currentTeam: null, teamRole: null, teamName: null, teamMembers: [], teamMembersData: {} });
             updateView();
         }
-    } catch (error) {
-        Logger.error("Failed to load team data:", error);
-    }
+        if (callback) {
+            callback();
+            callback = null;
+        }
+    }, (error) => {
+        Logger.error("Failed to load team data in real-time:", error);
+        if (callback) {
+            callback();
+            callback = null;
+        }
+    });
 
-    if (callback) callback();
+    setState({ unsubscribeFromTeam: unsubscribeTeam });
 }
 
 async function loadTeamMembersData() {
