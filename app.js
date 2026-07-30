@@ -268,7 +268,7 @@ function initUI() {
     window.appSignOut = appSignOut;
 }
 
-function formatDisplayEmail(email, maxLen = 20) {
+function formatDisplayEmail(email, maxLen = 28) {
     if (!email || typeof email !== 'string') return 'Guest';
     if (email === 'Guest') return 'Guest';
     if (email.length <= maxLen) return email;
@@ -285,13 +285,8 @@ function formatDisplayEmail(email, maxLen = 20) {
 
     const availableUserLen = maxLen - domain.length - 1;
 
-    if (user.length > 4 && availableUserLen < user.length) {
-        const prefix = user.substring(0, 2);
-        const suffix = user.substring(user.length - 2);
-        const mask = '******';
-        return `${prefix}${mask}${suffix}@${domain}`;
-    } else if (user.length > availableUserLen) {
-        return `${user.substring(0, Math.max(2, availableUserLen - 3))}...@${domain}`;
+    if (availableUserLen > 3 && user.length > availableUserLen) {
+        return `${user.substring(0, availableUserLen - 3)}...@${domain}`;
     }
 
     return `${user}@${domain}`;
@@ -6877,11 +6872,15 @@ function setupTbUserMenu(user) {
     if (!DOM.tbUserAvatarBtn || !DOM.tbUserDropdown) return;
 
     // Set Avatar
+    // Set Avatar and Email / Display Name
     if (user) {
-        const letter = (user.email || 'U').charAt(0).toUpperCase();
+        const nameOrEmail = user.displayName || user.email || 'User';
+        const letter = nameOrEmail.charAt(0).toUpperCase();
         DOM.tbMenuAvatar.innerText = letter;
-        DOM.tbMenuEmail.innerText = formatDisplayEmail(user.email);
-        DOM.tbMenuEmail.title = user.email || 'User';
+
+        const displayLabel = user.displayName ? user.displayName : formatDisplayEmail(user.email, 28);
+        DOM.tbMenuEmail.innerText = displayLabel;
+        DOM.tbMenuEmail.title = user.email || user.displayName || 'User';
 
         // Inject Real-time Controls if User is Logged In (For APP_NAME)
         injectRealTimeControls('trackerbuddy');

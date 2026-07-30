@@ -570,22 +570,24 @@ function renderHeader(user) {
     // If user argument is missing, try to use state.auth.currentUser directly
     const effectiveUser = user || (state.auth && state.auth.currentUser);
     const email = effectiveUser ? (effectiveUser.email || "Guest") : "Guest";
+    const displayName = effectiveUser ? effectiveUser.displayName : null;
     const displayUser = effectiveUser || null;
 
     if (DOM.userEmail) {
-        const formattedEmail = (typeof formatDisplayEmail === 'function') 
-            ? formatDisplayEmail(email) 
+        const labelText = displayName ? displayName : ((typeof formatDisplayEmail === 'function') 
+            ? formatDisplayEmail(email, 28) 
             : (typeof window !== 'undefined' && window.formatDisplayEmail 
-                ? window.formatDisplayEmail(email) 
-                : email);
-        DOM.userEmail.innerText = formattedEmail;
+                ? window.formatDisplayEmail(email, 28) 
+                : email));
+        DOM.userEmail.innerText = labelText;
         DOM.userEmail.title = email;
     }
 
     // Update Menu Avatar content (Blue circle with initial or Guest icon)
-    if(DOM.menuAvatar) {
-        if (displayUser && displayUser.email) {
-            DOM.menuAvatar.innerText = displayUser.email.charAt(0).toUpperCase();
+    if (DOM.menuAvatar) {
+        if (displayUser && (displayName || displayUser.email)) {
+            const initialStr = displayName || displayUser.email;
+            DOM.menuAvatar.innerText = initialStr.charAt(0).toUpperCase();
         } else {
             DOM.menuAvatar.innerHTML = '<i class="fas fa-user"></i>';
         }
