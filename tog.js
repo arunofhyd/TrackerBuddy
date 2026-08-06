@@ -849,8 +849,7 @@ export function renderCalendar(preserveFocus = false) {
             const isHalfDayLeave = trackerDayData?.leave?.dayType === 'half';
 
             // Apply half-day capping dynamically for display and totals without mutating raw storedData
-            const capLimit = state.expectedDaily || 5.20;
-            const effectiveNumVal = (state.halfDayCapping && isHalfDayLeave && numVal > 0) ? Math.min(capLimit, numVal * 2) : numVal;
+            const effectiveNumVal = (state.halfDayCapping && isHalfDayLeave && numVal > 0) ? Math.min(5.20, numVal * 2) : numVal;
 
             const dailySum = effectiveNumVal + numBonus;
 
