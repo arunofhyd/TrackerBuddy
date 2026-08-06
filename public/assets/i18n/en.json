@@ -69,7 +69,9 @@
     "realTimeDisabled": "Real-time updates disabled.",
     "syncSuccess": "Synced successfully.",
     "syncFailed": "Sync failed.",
-    "infoSecureSync": "<strong>Cloud sync.</strong> Highly secure and only you can access your data."
+    "infoSecureSync": "<strong>Cloud sync.</strong> Highly secure and only you can access your data.",
+    "welcomeTitle": "Welcome to TrackerBuddy",
+    "getStarted": "Get Started"
   },
   "auth": {
     "email": "Email",
@@ -258,7 +260,9 @@
     "roleAdmin": "Team Admin",
     "roleMember": "Member",
     "confirmLeave": "Click again to leave the team.",
-    "confirmDelete": "Click again to DELETE the team."
+    "confirmDelete": "Click again to DELETE the team.",
+    "renderError": "Error rendering",
+    "error": "Error"
   },
   "pro": {
     "setDuration": "Set Pro Duration",

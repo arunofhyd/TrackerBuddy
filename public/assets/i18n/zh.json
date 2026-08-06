@@ -69,7 +69,9 @@
     "realTimeDisabled": "已禁用实时更新。",
     "syncSuccess": "同步成功。",
     "syncFailed": "同步失败。",
-    "infoSecureSync": "<strong>云同步。</strong>高度安全，只有您可以访问您的数据。"
+    "infoSecureSync": "<strong>云同步。</strong>高度安全，只有您可以访问您的数据。",
+    "welcomeTitle": "欢迎来到TrackerBuddy",
+    "getStarted": "开始使用"
   },
   "auth": {
     "email": "邮箱",
@@ -258,7 +260,9 @@
     "confirmLeave": "再次点击确认退出。",
     "confirmDelete": "再次点击确认解散。",
     "msgCreatedSuccess": "团队创建成功。",
-    "msgJoinSuccess": "成功加入团队。"
+    "msgJoinSuccess": "成功加入团队。",
+    "renderError": "渲染错误",
+    "error": "错误"
   },
   "pro": {
     "setDuration": "Pro 有效期",

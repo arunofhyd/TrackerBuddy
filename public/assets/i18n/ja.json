@@ -69,7 +69,9 @@
     "realTimeDisabled": "リアルタイム更新が無効になりました。",
     "syncSuccess": "同期に成功しました。",
     "syncFailed": "同期に失敗しました。",
-    "infoSecureSync": "<strong>クラウド同期</strong> 安全性が高く、自分だけがデータにアクセスできます。"
+    "infoSecureSync": "<strong>クラウド同期</strong> 安全性が高く、自分だけがデータにアクセスできます。",
+    "welcomeTitle": "トラッカーバディへようこそ",
+    "getStarted": "始めましょう"
   },
   "auth": {
     "email": "メールアドレス",
@@ -258,7 +260,9 @@
     "confirmLeave": "もう一度クリックしてチームを抜けます。",
     "confirmDelete": "もう一度クリックしてチームを削除します。",
     "msgCreatedSuccess": "チームが正常に作成されました。",
-    "msgJoinSuccess": "チームに正常に参加しました。"
+    "msgJoinSuccess": "チームに正常に参加しました。",
+    "renderError": "レンダリングエラー",
+    "error": "エラー"
   },
   "pro": {
     "setDuration": "Pro期間設定",

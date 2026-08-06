@@ -69,7 +69,9 @@
     "realTimeDisabled": "실시간 업데이트가 비활성화되었습니다.",
     "syncSuccess": "동기화 성공.",
     "syncFailed": "동기화 실패.",
-    "infoSecureSync": "<strong>클라우드 동기화.</strong> 매우 안전하며 나만 데이터에 액세스할 수 있습니다."
+    "infoSecureSync": "<strong>클라우드 동기화.</strong> 매우 안전하며 나만 데이터에 액세스할 수 있습니다.",
+    "welcomeTitle": "TrackerBuddy에 오신 것을 환영합니다.",
+    "getStarted": "시작하기"
   },
   "auth": {
     "email": "이메일",
@@ -258,7 +260,9 @@
     "confirmLeave": "팀을 떠나려면 다시 클릭하세요.",
     "confirmDelete": "팀을 삭제하려면 다시 클릭하세요.",
     "msgCreatedSuccess": "팀이 성공적으로 생성되었습니다.",
-    "msgJoinSuccess": "성공적으로 팀에 합류했습니다."
+    "msgJoinSuccess": "성공적으로 팀에 합류했습니다.",
+    "renderError": "렌더링 오류",
+    "error": "오류"
   },
   "pro": {
     "setDuration": "Pro 기간 설정",

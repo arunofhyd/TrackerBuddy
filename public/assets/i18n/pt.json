@@ -69,7 +69,9 @@
     "realTimeDisabled": "Atualizações em tempo real desativadas.",
     "syncSuccess": "Sincronizado com sucesso.",
     "syncFailed": "Falha na sincronização.",
-    "infoSecureSync": "<strong>Sincronização na nuvem.</strong> Altamente seguro e somente você pode acessar seus dados."
+    "infoSecureSync": "<strong>Sincronização na nuvem.</strong> Altamente seguro e somente você pode acessar seus dados.",
+    "welcomeTitle": "Bem-vindo ao TrackerBuddy",
+    "getStarted": "Comece"
   },
   "auth": {
     "email": "Email",
@@ -258,7 +260,9 @@
     "confirmLeave": "Toque novamente para SAIR.",
     "confirmDelete": "Toque novamente para APAGAR a equipa.",
     "msgCreatedSuccess": "Equipe criada com sucesso.",
-    "msgJoinSuccess": "Entrou na equipe com sucesso."
+    "msgJoinSuccess": "Entrou na equipe com sucesso.",
+    "renderError": "Erro ao renderizar",
+    "error": "Erro"
   },
   "pro": {
     "setDuration": "Duração Pro",

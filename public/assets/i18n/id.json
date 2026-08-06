@@ -69,7 +69,9 @@
     "realTimeDisabled": "Pembaruan real-time dinonaktifkan.",
     "syncSuccess": "Berhasil disinkronkan.",
     "syncFailed": "Sinkronisasi gagal.",
-    "infoSecureSync": "<strong>Sinkronisasi cloud.</strong> Sangat aman dan hanya Anda yang dapat mengakses data Anda."
+    "infoSecureSync": "<strong>Sinkronisasi cloud.</strong> Sangat aman dan hanya Anda yang dapat mengakses data Anda.",
+    "welcomeTitle": "Selamat datang di TrackerBuddy",
+    "getStarted": "Memulai"
   },
   "auth": {
     "email": "Email",
@@ -258,7 +260,9 @@
     "confirmLeave": "Klik lagi untuk MENINGGALKAN tim.",
     "confirmDelete": "Klik lagi untuk MENGHAPUS tim.",
     "msgCreatedSuccess": "Tim berhasil dibuat.",
-    "msgJoinSuccess": "Bergabung dengan tim dengan sukses."
+    "msgJoinSuccess": "Bergabung dengan tim dengan sukses.",
+    "renderError": "Kesalahan saat merender",
+    "error": "Kesalahan"
   },
   "pro": {
     "setDuration": "Atur Durasi Pro",

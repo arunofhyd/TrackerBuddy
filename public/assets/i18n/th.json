@@ -69,7 +69,9 @@
     "realTimeDisabled": "ปิดใช้งานการอัปเดตแบบเรียลไทม์แล้ว",
     "syncSuccess": "ซิงค์สำเร็จแล้ว",
     "syncFailed": "การซิงค์ล้มเหลว",
-    "infoSecureSync": "<strong>คลาวด์ซิงค์</strong> มีความปลอดภัยสูงและมีเพียงคุณเท่านั้นที่สามารถเข้าถึงข้อมูลของคุณได้"
+    "infoSecureSync": "<strong>คลาวด์ซิงค์</strong> มีความปลอดภัยสูงและมีเพียงคุณเท่านั้นที่สามารถเข้าถึงข้อมูลของคุณได้",
+    "welcomeTitle": "ยินดีต้อนรับสู่ TrackerBuddy",
+    "getStarted": "เริ่มต้นเลย"
   },
   "auth": {
     "email": "อีเมล",
@@ -258,7 +260,9 @@
     "confirmLeave": "กดอีกทีเพื่อ 'ออก'",
     "confirmDelete": "กดอีกทีเพื่อ 'ลบทีม'",
     "msgCreatedSuccess": "สร้างทีมสำเร็จแล้ว",
-    "msgJoinSuccess": "เข้าร่วมทีมได้สำเร็จ"
+    "msgJoinSuccess": "เข้าร่วมทีมได้สำเร็จ",
+    "renderError": "เกิดข้อผิดพลาดในการแสดงผล",
+    "error": "ข้อผิดพลาด"
   },
   "pro": {
     "setDuration": "ระยะเวลา Pro",

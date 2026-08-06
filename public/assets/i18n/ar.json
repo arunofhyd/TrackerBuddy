@@ -69,7 +69,9 @@
     "realTimeDisabled": "تم تعطيل التحديثات الفورية.",
     "syncSuccess": "تمت المزامنة بنجاح.",
     "syncFailed": "فشلت المزامنة.",
-    "infoSecureSync": "<strong>المزامنة السحابية.</strong> آمنة للغاية ولا يمكن لأحد سواك الوصول إلى بياناتك."
+    "infoSecureSync": "<strong>المزامنة السحابية.</strong> آمنة للغاية ولا يمكن لأحد سواك الوصول إلى بياناتك.",
+    "welcomeTitle": "مرحبا بكم في TrackerBuddy",
+    "getStarted": "ابدأ"
   },
   "auth": {
     "email": "البريد الإلكتروني",
@@ -258,7 +260,9 @@
     "confirmLeave": "انقر مرة أخرى لمغادرة الفريق.",
     "confirmDelete": "انقر مرة أخرى لحذف الفريق.",
     "msgCreatedSuccess": "تم إنشاء الفريق بنجاح.",
-    "msgJoinSuccess": "تم الانضمام للفريق بنجاح"
+    "msgJoinSuccess": "تم الانضمام للفريق بنجاح",
+    "renderError": "حدث خطأ في العرض",
+    "error": "خطأ"
   },
   "pro": {
     "setDuration": "تعيين مدة Pro",

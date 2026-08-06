@@ -69,7 +69,9 @@
     "realTimeDisabled": "Kemas kini masa nyata dilumpuhkan.",
     "syncSuccess": "Berjaya disegerakkan.",
     "syncFailed": "Penyegerakan gagal.",
-    "infoSecureSync": "<strong>Penyegerakan awan.</strong> Sangat selamat dan hanya anda boleh mengakses data anda."
+    "infoSecureSync": "<strong>Penyegerakan awan.</strong> Sangat selamat dan hanya anda boleh mengakses data anda.",
+    "welcomeTitle": "Selamat datang ke TrackerBuddy",
+    "getStarted": "Mulakan"
   },
   "auth": {
     "email": "E-mel",
@@ -258,7 +260,9 @@
     "confirmLeave": "Klik lagi untuk 'Keluar'",
     "confirmDelete": "Klik lagi untuk 'Padam Pasukan'",
     "msgCreatedSuccess": "Pasukan berjaya dibuat.",
-    "msgJoinSuccess": "Berjaya menyertai pasukan."
+    "msgJoinSuccess": "Berjaya menyertai pasukan.",
+    "renderError": "Ralat rendering",
+    "error": "ralat"
   },
   "pro": {
     "setDuration": "Tempoh Pro",

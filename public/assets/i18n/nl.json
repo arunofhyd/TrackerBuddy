@@ -69,7 +69,9 @@
     "realTimeDisabled": "Real-time updates uitgeschakeld.",
     "syncSuccess": "Succesvol gesynchroniseerd.",
     "syncFailed": "Synchronisatie mislukt.",
-    "infoSecureSync": "<strong>Cloudsynchronisatie.</strong> Zeer veilig en alleen jij hebt toegang tot je gegevens."
+    "infoSecureSync": "<strong>Cloudsynchronisatie.</strong> Zeer veilig en alleen jij hebt toegang tot je gegevens.",
+    "welcomeTitle": "Welkom bij TrackerBuddy",
+    "getStarted": "Aan de slag"
   },
   "auth": {
     "email": "E-mail",
@@ -258,7 +260,9 @@
     "confirmLeave": "Klik nogmaals om het team te VERLATEN.",
     "confirmDelete": "Klik nogmaals om het team te VERWIJDEREN.",
     "msgCreatedSuccess": "Team succesvol aangemaakt.",
-    "msgJoinSuccess": "Succesvol lid geworden van het team."
+    "msgJoinSuccess": "Succesvol lid geworden van het team.",
+    "renderError": "Foutweergave",
+    "error": "Fout"
   },
   "pro": {
     "setDuration": "Pro-duur instellen",
