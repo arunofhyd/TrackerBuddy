@@ -904,11 +904,13 @@ export function renderCalendar(preserveFocus = false) {
                      card.style.cssText = overlayStyle;
                 }
 
+                const translatedTotalLabel = (state.i18n?.t('tog.total') || 'Total').toLowerCase();
+
                 // Restored structure exactly from prompt source
                 card.innerHTML = `
                     <div class="day-header flex items-center justify-between px-1.5 pt-1">
                         <span class="${dayText}">${currentLoopDate.getDate()}</span>
-                        ${effectiveNumVal !== numVal ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-200/80 dark:border-amber-700/50 shadow-xs" title="Raw input: ${numVal.toFixed(2)}h → Capped total used: ${effectiveNumVal.toFixed(2)}h">⚡ ${effectiveNumVal.toFixed(2)}h total</span>` : ''}
+                        ${effectiveNumVal !== numVal ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-200/80 dark:border-amber-700/50 shadow-xs" title="Raw input: ${numVal.toFixed(2)}h → Capped total used: ${effectiveNumVal.toFixed(2)}h">⚡ ${effectiveNumVal.toFixed(2)}h ${translatedTotalLabel}</span>` : ''}
                         <button onclick="window.tog_insertValue('${dateKey}', 'main')" class="icon-btn text-slate-300 hover:text-blue-600 hover:bg-slate-100 dark:hover:bg-slate-800" title="Insert Memory">
                             <!-- lucide arrow-down-to-line replacement -->
                             <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down-to-line w-3 h-3"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
