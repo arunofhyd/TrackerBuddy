@@ -1,6 +1,6 @@
 // Service Worker for TrackerBuddy
 // Cache version - increment to invalidate cache
-const CACHE_NAME = 'trackerbuddy-v4-dynamic-firebase';
+const CACHE_NAME = 'trackerbuddy-v5-dynamic-firebase';
 
 // Static core assets to cache immediately.
 // NOTE: Only list files that actually exist in the built output. The app's JS/CSS
