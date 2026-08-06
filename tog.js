@@ -253,8 +253,9 @@ async function restoreConvertedTogData() {
     localStorage.setItem(LOCAL_STORAGE_KEYS.TOG_DATA, JSON.stringify(state.storedData));
 
     if(state.userId) {
+        const nestedData = convertFlatToNested(state.storedData);
         const userRef = doc(state.db, COLLECTIONS.USERS, state.userId);
-        await updateDoc(userRef, { togData: state.storedData });
+        await updateDoc(userRef, { togData: nestedData });
     }
 
     renderCalendar();
@@ -394,38 +395,48 @@ function toggleVisibleDays() {
     closeDropdown();
 }
 
-function applyHalfDayCappingToAll() {
-    if (!state.halfDayCapping) return;
+export function convertFlatToNested(flatData) {
+    const nested = {};
+    if (!flatData || typeof flatData !== 'object') return nested;
 
-    for (const key in state.storedData) {
-        if (!key.includes('_') && state.storedData[key] !== "") {
-            const currentYear = key.substring(0, 4);
-            const trackerDayData = state.trackerYearlyData[currentYear]?.activities?.[key];
-            if (trackerDayData?.leave?.dayType === 'half') {
-                let numericValue = parseFloat(state.storedData[key]);
-                if (!isNaN(numericValue)) {
-                    let originalValue = numericValue;
-                    if (numericValue < 2.60) {
-                        numericValue *= 2;
-                    } else if (numericValue >= 2.60) {
-                        numericValue = 5.20;
-                    }
+    for (const key in flatData) {
+        if (key.startsWith('_')) {
+            nested[key] = flatData[key];
+        } else {
+            let datePart = key.startsWith('bonus_') ? key.replace('bonus_', '') : key;
+            const parts = datePart.split('-');
+            if (parts.length === 3) {
+                const [year, month] = parts;
+                if (!nested[year]) nested[year] = {};
+                if (!nested[year][month]) nested[year][month] = {};
+                if (!nested[year][month][datePart]) nested[year][month][datePart] = {};
 
-                    if (numericValue !== originalValue) {
-                        state.storedData[key] = numericValue.toString();
-                        saveData(key, numericValue.toString());
+                const val = flatData[key];
+                if (val !== undefined && val !== "") {
+                    if (key.startsWith('bonus_')) {
+                        nested[year][month][datePart].bonus = val;
+                    } else {
+                        nested[year][month][datePart].main = val;
                     }
                 }
+            } else {
+                nested[key] = flatData[key];
             }
         }
     }
+    return nested;
+}
+
+function applyHalfDayCappingToAll() {
+    // Dynamic capping is applied on-the-fly during render rendering,
+    // so we no longer mutate and repeatedly double raw storedData entries in Firestore.
 }
 
 function toggleHalfDayCapping() {
     state.halfDayCapping = !state.halfDayCapping;
     applyToggleState();
     saveData('_halfDayCapping', state.halfDayCapping);
-    applyHalfDayCappingToAll();
+    renderCalendar();
     closeDropdown();
 }
 
@@ -486,20 +497,19 @@ function subscribeToData(userId) {
             const data = docSnap.data();
             const cloudTogData = data.togData || {};
 
-            // Flatten nested structure (year/month/data) and prioritize over legacy
+            // Flatten nested structure (year/month/data) and combine with root/flat keys
             let flatCloudData = {};
 
-            // 1. Process nested data first (Priority)
+            // 1. Process nested year maps (e.g. cloudTogData["2026"]["06"]["2026-06-29"] = { main: "0.26", bonus: "0.67" })
             for (const key in cloudTogData) {
-                if (typeof cloudTogData[key] === 'object' && !Array.isArray(cloudTogData[key]) && !key.startsWith('_')) {
-                    // Assume it's a year map -> month map -> data
+                if (/^\d{4}$/.test(key) && typeof cloudTogData[key] === 'object' && cloudTogData[key] !== null) {
                     const yearData = cloudTogData[key];
                     for (const monthKey in yearData) {
                         const monthData = yearData[monthKey];
-                        if (typeof monthData === 'object') {
+                        if (typeof monthData === 'object' && monthData !== null) {
                             for (const dateKey in monthData) {
                                 const dayValue = monthData[dateKey];
-                                if (typeof dayValue === 'object') {
+                                if (typeof dayValue === 'object' && dayValue !== null) {
                                     if (dayValue.main !== undefined) flatCloudData[dateKey] = dayValue.main;
                                     if (dayValue.bonus !== undefined) flatCloudData[`bonus_${dateKey}`] = dayValue.bonus;
                                 } else {
@@ -511,15 +521,18 @@ function subscribeToData(userId) {
                 }
             }
 
-            // 2. Process legacy/root keys (only if not already set by nested)
+            // 2. Process root/legacy keys (settings, flat date strings, or root date objects from restore)
+            // Flat date keys at root level take precedence if present (e.g. freshly restored backup data)
             for (const key in cloudTogData) {
-                // Check if it's a root property we want to keep
-                if (key.startsWith('_') || typeof cloudTogData[key] !== 'object' || Array.isArray(cloudTogData[key])) {
-                    // If it's a date key (legacy), only add if we haven't seen it in nested data
-                    // Note: This check is simple; if 'key' exists in flatCloudData, we skip it.
-                    // This assumes legacy keys match the flatCloudData keys (YYYY-MM-DD or bonus_YYYY-MM-DD).
-                    if (flatCloudData[key] === undefined) {
-                        flatCloudData[key] = cloudTogData[key];
+                if (key.startsWith('_')) {
+                    flatCloudData[key] = cloudTogData[key];
+                } else if (!/^\d{4}$/.test(key)) {
+                    const val = cloudTogData[key];
+                    if (typeof val === 'object' && val !== null) {
+                        if (val.main !== undefined) flatCloudData[key] = val.main;
+                        if (val.bonus !== undefined) flatCloudData[`bonus_${key}`] = val.bonus;
+                    } else if (val !== undefined && val !== "") {
+                        flatCloudData[key] = val;
                     }
                 }
             }
@@ -830,7 +843,22 @@ export function renderCalendar(preserveFocus = false) {
             const isCurrentMonth = currentLoopDate.getMonth() === month;
             const numVal = parseFloat(val) || 0;
             const numBonus = parseFloat(bonusVal) || 0;
-            const dailySum = numVal + numBonus;
+
+            const currentYear = currentLoopDate.getFullYear();
+            const trackerDayData = state.trackerYearlyData[currentYear]?.activities?.[dateKey];
+            const isHalfDayLeave = trackerDayData?.leave?.dayType === 'half';
+
+            // Apply half-day capping dynamically for display and totals without mutating raw storedData
+            let effectiveNumVal = numVal;
+            if (state.halfDayCapping && isHalfDayLeave && numVal > 0) {
+                if (numVal < 2.60) {
+                    effectiveNumVal = numVal * 2;
+                } else if (numVal >= 2.60) {
+                    effectiveNumVal = 5.20;
+                }
+            }
+
+            const dailySum = effectiveNumVal + numBonus;
 
             weekTotal += dailySum;
 
@@ -994,42 +1022,12 @@ export function renderCalendar(preserveFocus = false) {
 // --- Helpers ---
 
 function handleInputChange(key, value) {
-    if (state.halfDayCapping && !key.includes('_') && value !== "") {
-        let numericValue = parseFloat(value);
-        if (!isNaN(numericValue)) {
-            const currentYear = key.substring(0, 4);
-            const trackerDayData = state.trackerYearlyData[currentYear]?.activities?.[key];
-            if (trackerDayData?.leave?.dayType === 'half') {
-                if (numericValue < 2.60) {
-                    numericValue *= 2;
-                } else if (numericValue >= 2.60) {
-                    numericValue = 5.20;
-                }
-                value = numericValue.toString();
-            }
-        }
-    }
     saveData(key, value);
 }
 
 function insertValue(key, type) {
     if(state.lastCalculatedDecimal === 0) { showToast(state.i18n?.t('tog.calcFirst') || "Calculate first!", 'error'); return; }
-
     let valueToSave = state.lastCalculatedDecimal;
-    if (type !== 'bonus') {
-        if (state.halfDayCapping && !key.includes('_')) {
-            const currentYear = key.substring(0, 4);
-            const trackerDayData = state.trackerYearlyData[currentYear]?.activities?.[key];
-            if (trackerDayData?.leave?.dayType === 'half') {
-                if (valueToSave < 2.60) {
-                    valueToSave *= 2;
-                } else if (valueToSave >= 2.60) {
-                    valueToSave = 5.20;
-                }
-            }
-        }
-    }
-
     saveData(key, valueToSave);
     showToast(state.i18n?.t('tog.inserted') || "Inserted!", 'success');
 }
@@ -1093,9 +1091,10 @@ function handleRestore(e) {
             localStorage.setItem(LOCAL_STORAGE_KEYS.TOG_DATA, JSON.stringify(state.storedData));
 
             if(state.userId) {
-                // Save whole object for restore
+                // Convert flat restored data into canonical nested Firestore structure
+                const nestedData = convertFlatToNested(state.storedData);
                 const userRef = doc(state.db, COLLECTIONS.USERS, state.userId);
-                await updateDoc(userRef, { togData: state.storedData });
+                await updateDoc(userRef, { togData: nestedData });
             }
 
             renderCalendar();
