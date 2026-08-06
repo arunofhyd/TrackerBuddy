@@ -849,14 +849,7 @@ export function renderCalendar(preserveFocus = false) {
             const isHalfDayLeave = trackerDayData?.leave?.dayType === 'half';
 
             // Apply half-day capping dynamically for display and totals without mutating raw storedData
-            let effectiveNumVal = numVal;
-            if (state.halfDayCapping && isHalfDayLeave && numVal > 0) {
-                if (numVal < 2.60) {
-                    effectiveNumVal = numVal * 2;
-                } else if (numVal >= 2.60) {
-                    effectiveNumVal = 5.20;
-                }
-            }
+            const effectiveNumVal = (state.halfDayCapping && isHalfDayLeave && numVal > 0) ? Math.min(5.20, numVal * 2) : numVal;
 
             const dailySum = effectiveNumVal + numBonus;
 
@@ -913,8 +906,9 @@ export function renderCalendar(preserveFocus = false) {
 
                 // Restored structure exactly from prompt source
                 card.innerHTML = `
-                    <div class="day-header">
+                    <div class="day-header relative">
                         <span class="${dayText}">${currentLoopDate.getDate()}</span>
+                        ${effectiveNumVal !== numVal ? `<span class="absolute left-1/2 -translate-x-1/2 top-0 text-[8px] font-bold text-yellow-600 dark:text-yellow-400 opacity-80 whitespace-nowrap" title="Raw input: ${numVal.toFixed(2)}h → Capped for total: ${effectiveNumVal.toFixed(2)}h">(capped: ${effectiveNumVal.toFixed(2)})</span>` : ''}
                         <button onclick="window.tog_insertValue('${dateKey}', 'main')" class="icon-btn text-slate-300 hover:text-blue-600 hover:bg-slate-100 dark:hover:bg-slate-800" title="Insert Memory">
                             <!-- lucide arrow-down-to-line replacement -->
                             <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down-to-line w-3 h-3"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
