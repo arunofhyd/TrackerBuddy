@@ -155,10 +155,31 @@
                         </ul>
                     </div>
                 </div>
-                                <div class="space-y-3 sm:space-y-4">
-                    <button id="sso-signin-btn" onclick="window.showAppMessage('Coming Soon!', 'info'); return false;" class="w-full google-btn py-2 sm:py-3 px-3 sm:px-4 rounded-full flex items-center justify-center text-base sm:text-lg font-semibold transition-all duration-200 active:scale-95">
-                        <img src="/assets/sso.webp" class="w-5 h-5 sm:w-6 sm:h-6 me-2 sm:me-3" alt="SSO icon">
-                        <span>Sign in with SSO</span>
+                <div class="space-y-3 sm:space-y-4 text-left mb-2">
+                    <input type="email" id="email-input" aria-label="Email" placeholder="Email" data-i18n-placeholder="auth.email" class="w-full px-3 py-2 sm:px-4 sm:py-2.5 text-sm sm:text-base input-field rounded-full shadow-inner focus:ring-2 focus:ring-blue-500 placeholder-opacity-70 transition-all duration-300">
+                    <div class="relative">
+                        <input type="password" id="password-input" aria-label="Password" placeholder="Password" data-i18n-placeholder="auth.password" class="w-full px-3 py-2 sm:px-4 sm:py-2.5 text-sm sm:text-base input-field rounded-full shadow-inner focus:ring-2 focus:ring-blue-500 placeholder-opacity-70 transition-all duration-300">
+                        <button type="button" id="password-toggle-btn" class="absolute inset-y-0 right-0 flex items-center px-3 sm:px-4 subtitle-text hover:text-blue-500 transition-colors duration-200 rounded-full" aria-label="Toggle password visibility" data-i18n-aria-label="auth.togglePassword">
+                            <i id="password-toggle-icon" class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="text-right mb-4">
+                    <button id="forgot-password-btn" class="text-sm forgot-password-btn hover:underline focus:outline-none transition-colors duration-200" data-i18n="auth.forgotPassword">Forgot Password?</button>
+                </div>
+                <div class="grid grid-cols-2 gap-3 sm:gap-4 mb-4">
+                    <button id="email-signin-btn" class="w-full btn-primary py-2 sm:py-3 rounded-full text-sm sm:text-base font-semibold flex items-center justify-center transition-all duration-200 transform hover:scale-105 active:scale-95" data-i18n="auth.signIn">Sign In</button>
+                    <button id="email-signup-btn" class="w-full signup-btn py-2 sm:py-3 rounded-full text-sm sm:text-base font-semibold flex items-center justify-center transition-all duration-200 transform hover:scale-105 active:scale-95" data-i18n="auth.signUp">Sign Up</button>
+                </div>
+                <div class="relative flex py-3 sm:py-4 items-center">
+                    <div class="flex-grow border-t divider-line transition-colors duration-300"></div>
+                    <span class="flex-shrink mx-2 sm:mx-4 divider-text text-xs sm:text-sm font-medium px-2 transition-colors duration-300" data-i18n="common.or">OR</span>
+                    <div class="flex-grow border-t divider-line transition-colors duration-300"></div>
+                </div>
+                <div class="space-y-3 sm:space-y-4">
+                    <button id="google-signin-btn" class="w-full google-btn py-2 sm:py-3 px-3 sm:px-4 rounded-full flex items-center justify-center text-base sm:text-lg font-semibold transition-all duration-200 active:scale-95">
+                        <img src="/assets/google.webp" class="w-5 h-5 sm:w-6 sm:h-6 me-2 sm:me-3" alt="Google icon">
+                        <span data-i18n="auth.continueWithGoogle">Continue with Google</span>
                     </button>
                     <button id="anon-continue-btn" class="w-full guest-btn py-2 px-3 sm:px-4 rounded-full text-base sm:text-lg font-semibold transition-all duration-200 active:scale-95">
                         <div class="flex flex-col items-center">
