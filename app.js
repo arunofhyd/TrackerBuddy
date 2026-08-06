@@ -642,6 +642,14 @@ function updateView() {
     } else {
         DOM.currentPeriodDisplay.textContent = formatDateForDisplay(getYYYYMMDD(state.selectedDate), i18n.currentLang);
         renderDailyActivities();
+
+        // Immediately hide plus button onboarding tooltip if switching away from Calendar main page
+        if (DOM.plusTooltip) DOM.plusTooltip.classList.add('hidden');
+        if (DOM.addLeaveTypeBtn) DOM.addLeaveTypeBtn.classList.remove('onboarding-pulse');
+        if (plusTooltipAutoDismissTimer) {
+            clearTimeout(plusTooltipAutoDismissTimer);
+            plusTooltipAutoDismissTimer = null;
+        }
     }
     renderActionButtons();
 }
@@ -6586,9 +6594,14 @@ function toggleAppMode() {
     }
 }
 
+let plusTooltipAutoDismissTimer = null;
+
 function setTrackerView(viewMode) {
     setState({ currentView: viewMode });
     updateView();
+    if (viewMode === VIEW_MODES.MONTH) {
+        triggerLeaveTrackerOnboarding();
+    }
     localStorage.setItem(LOCAL_STORAGE_KEYS.LAST_TRACKER_VIEW, viewMode);
     if (state.userId && state.isOnlineMode) {
         saveDataToFirestore(null, { lastTrackerView: viewMode }).catch(console.error);
@@ -6596,6 +6609,10 @@ function setTrackerView(viewMode) {
 }
 
 function dismissPlusBtnOnboarding() {
+    if (plusTooltipAutoDismissTimer) {
+        clearTimeout(plusTooltipAutoDismissTimer);
+        plusTooltipAutoDismissTimer = null;
+    }
     if (DOM.addLeaveTypeBtn) {
         DOM.addLeaveTypeBtn.classList.remove('onboarding-pulse');
     }
@@ -6614,14 +6631,50 @@ function triggerLeaveTrackerOnboarding() {
         localStorage.setItem(LOCAL_STORAGE_KEYS.HAS_SEEN_LEAVE_HELP, 'true');
     }
 
+    // Must ONLY appear on Calendar main page (month view), NOT in activities or day view or TOG view
+    const isCalendarMainPage = state.currentView === VIEW_MODES.MONTH && DOM.appView && !DOM.appView.classList.contains('hidden');
+    if (!isCalendarMainPage) {
+        if (DOM.plusTooltip) DOM.plusTooltip.classList.add('hidden');
+        if (DOM.addLeaveTypeBtn) DOM.addLeaveTypeBtn.classList.remove('onboarding-pulse');
+        if (plusTooltipAutoDismissTimer) {
+            clearTimeout(plusTooltipAutoDismissTimer);
+            plusTooltipAutoDismissTimer = null;
+        }
+        return;
+    }
+
     const hasSeenPlus = localStorage.getItem(LOCAL_STORAGE_KEYS.HAS_SEEN_PLUS_TOOLTIP);
+
+    if (plusTooltipAutoDismissTimer) {
+        clearTimeout(plusTooltipAutoDismissTimer);
+        plusTooltipAutoDismissTimer = null;
+    }
+
     if (!hasSeenPlus) {
+        // First creation / first launch: Persistent until dismissed or + clicked
         if (DOM.addLeaveTypeBtn) {
             DOM.addLeaveTypeBtn.classList.add('onboarding-pulse');
         }
         if (DOM.plusTooltip) {
             DOM.plusTooltip.classList.remove('hidden');
         }
+    } else {
+        // Follow-up logins / reloads / another device: Non-persistent (disappears after 5 seconds)
+        if (DOM.addLeaveTypeBtn) {
+            DOM.addLeaveTypeBtn.classList.add('onboarding-pulse');
+        }
+        if (DOM.plusTooltip) {
+            DOM.plusTooltip.classList.remove('hidden');
+        }
+        plusTooltipAutoDismissTimer = setTimeout(() => {
+            if (DOM.addLeaveTypeBtn) {
+                DOM.addLeaveTypeBtn.classList.remove('onboarding-pulse');
+            }
+            if (DOM.plusTooltip) {
+                DOM.plusTooltip.classList.add('hidden');
+            }
+            plusTooltipAutoDismissTimer = null;
+        }, 5000);
     }
 }
 
