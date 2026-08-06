@@ -6595,6 +6595,7 @@ function toggleAppMode() {
 }
 
 let plusTooltipAutoDismissTimer = null;
+let hasShownFollowupTooltipThisSession = false;
 
 function setTrackerView(viewMode) {
     setState({ currentView: viewMode });
@@ -6652,6 +6653,7 @@ function triggerLeaveTrackerOnboarding() {
 
     if (!hasSeenPlus) {
         // First creation / first launch: Persistent until dismissed or + clicked
+        // If they navigate away and come back to Calendar main page before dismissing, it reappears
         if (DOM.addLeaveTypeBtn) {
             DOM.addLeaveTypeBtn.classList.add('onboarding-pulse');
         }
@@ -6659,7 +6661,10 @@ function triggerLeaveTrackerOnboarding() {
             DOM.plusTooltip.classList.remove('hidden');
         }
     } else {
-        // Follow-up logins / reloads / another device: Non-persistent (disappears after 5 seconds)
+        // Follow-up logins / reloads / another device: Non-persistent (disappears after 5 seconds, once per session)
+        if (hasShownFollowupTooltipThisSession) return;
+
+        hasShownFollowupTooltipThisSession = true;
         if (DOM.addLeaveTypeBtn) {
             DOM.addLeaveTypeBtn.classList.add('onboarding-pulse');
         }
