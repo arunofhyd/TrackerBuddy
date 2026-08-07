@@ -4390,7 +4390,7 @@ function renderTeamDashboard() {
         // If user is regular member (not Admin/SuperAdmin), show ONLY name & role with Golden Star Icon for admins. No leave balances or details.
         if (!canViewDetails) {
             return `
-                <div class="team-member-card bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-100 dark:border-gray-700 p-3.5 sm:p-4 flex items-center justify-between gap-3 w-full">
+                <div class="team-member-card bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-100 dark:border-gray-700 p-3.5 sm:p-4 flex flex-row items-center justify-between gap-3 w-full">
                     <div class="flex items-center min-w-0 flex-1">
                         <div class="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-white font-bold text-base sm:text-lg flex-shrink-0">
                             ${initial}

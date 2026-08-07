@@ -282,6 +282,8 @@
         .team-member-card {
             transition: all 0.2s ease-in-out;
             border-inline-start: 4px solid #3b82f6;
+        }
+        details.team-member-card {
             display: grid;
             grid-template-rows: auto 0fr;
             transition: grid-template-rows 0.35s ease-in-out;
