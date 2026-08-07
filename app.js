@@ -697,24 +697,34 @@ function renderActionButtons() {
     }
 }
 
-function renderCalendar() {
+/**
+ * Reusable Lit-based Calendar Grid Component.
+ * Pure functional component taking explicit props.
+ */
+function renderCalendarComponent(props) {
+    const {
+        currentDate = new Date(),
+        activities = {},
+        leaveTypes = [],
+        selectedDate = null,
+        leaveSelection = new Set(),
+        selectedLeaveTypeId = null,
+        currentView = VIEW_MODES.MONTH
+    } = props;
+
     const daysKey = (isMobileDevice() && i18n.getValue('common.shortDays')) ? 'common.shortDays' : 'common.days';
     const days = i18n.getValue(daysKey) || ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
     const header = days.map((day, i) => html`<div class="py-3 text-center text-sm font-semibold ${i === 0 ? 'text-red-500' : 'text-gray-700'}">${day}</div>`);
 
-    const year = state.currentMonth.getFullYear();
-    const month = state.currentMonth.getMonth();
+    const year = currentDate.getFullYear();
+    const month = currentDate.getMonth();
     const firstDayOfMonth = new Date(year, month, 1);
     const lastDayOfMonth = new Date(year, month + 1, 0);
     const today = new Date();
-    
-    const currentActivities = state.currentYearData.activities || {};
-    const visibleLeaveTypes = getVisibleLeaveTypesForYear(year);
 
-    // Get selected color if active
     let selectedColor = null;
-    if (state.selectedLeaveTypeId) {
-        const type = visibleLeaveTypes.find(lt => lt.id === state.selectedLeaveTypeId);
+    if (selectedLeaveTypeId) {
+        const type = leaveTypes.find(lt => lt.id === selectedLeaveTypeId);
         if (type) selectedColor = type.color;
     }
 
@@ -727,7 +737,7 @@ function renderCalendar() {
     for (let day = 1; day <= lastDayOfMonth.getDate(); day++) {
         const date = new Date(year, month, day);
         const dateKey = getYYYYMMDD(date);
-        const dayData = currentActivities[dateKey] || {}; 
+        const dayData = activities[dateKey] || {}; 
         let noteText = dayData.note || '';
         if (noteText.length > 8) {
             noteText = noteText.substring(0, 8) + '...';
@@ -737,7 +747,7 @@ function renderCalendar() {
 
         let leaveIndicator = html``;
         if (leaveData) {
-            const leaveType = visibleLeaveTypes.find(lt => lt.id === leaveData.typeId);
+            const leaveType = leaveTypes.find(lt => lt.id === leaveData.typeId);
             if (leaveType) {
                 leaveIndicator = html`<div class="leave-indicator ${leaveData.dayType}-day" style="background-color: ${leaveType.color};"></div>`;
             }
@@ -747,13 +757,13 @@ function renderCalendar() {
         if (date.getDay() === 0) classes.push('is-sunday');
         if (hasActivity) classes.push('has-activity');
         if (getYYYYMMDD(date) === getYYYYMMDD(today)) classes.push('is-today');
-        if (getYYYYMMDD(date) === getYYYYMMDD(state.selectedDate) && state.currentView === VIEW_MODES.DAY) classes.push('selected-day');
+        if (selectedDate && getYYYYMMDD(date) === getYYYYMMDD(selectedDate) && currentView === VIEW_MODES.DAY) classes.push('selected-day');
 
         let styleAttr = '';
-        if (state.selectedLeaveTypeId && state.leaveSelection.has(dateKey)) {
+        if (selectedLeaveTypeId && leaveSelection.has(dateKey)) {
             classes.push('leave-selecting');
             if (selectedColor) {
-                 styleAttr = `--selected-leave-color: ${selectedColor}; --selected-leave-bg: ${selectedColor}15;`; // 15 = ~8% opacity
+                 styleAttr = `--selected-leave-color: ${selectedColor}; --selected-leave-bg: ${selectedColor}15;`;
             }
         }
 
@@ -774,13 +784,28 @@ function renderCalendar() {
     }
 
     const totalCells = firstDayOfMonth.getDay() + lastDayOfMonth.getDate();
-    const remainingCells = 42 - totalCells;
+    const remainingCells = Math.ceil(totalCells / 7) * 7 - totalCells;
     const emptyCellsAfter = [];
     for (let i = 0; i < remainingCells; i++) {
         emptyCellsAfter.push(html`<div class="calendar-day-cell other-month"><div class="calendar-day-content"></div></div>`);
     }
 
-    render(html`${header}${emptyCellsBefore}${dayCells}${emptyCellsAfter}`, DOM.calendarView);
+    return html`${header}${emptyCellsBefore}${dayCells}${emptyCellsAfter}`;
+}
+
+function renderCalendar() {
+    const year = state.currentMonth.getFullYear();
+    const props = {
+        currentDate: state.currentMonth,
+        activities: state.currentYearData.activities || {},
+        leaveTypes: getVisibleLeaveTypesForYear(year),
+        selectedDate: state.selectedDate,
+        leaveSelection: state.leaveSelection,
+        selectedLeaveTypeId: state.selectedLeaveTypeId,
+        currentView: state.currentView
+    };
+
+    render(renderCalendarComponent(props), DOM.calendarView);
 }
 
 function renderDailyActivities() {
