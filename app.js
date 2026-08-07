@@ -2839,11 +2839,11 @@ function renderLeavePills() {
 
     const pills = visibleLeaveTypes.map(lt => {
         const isSelected = state.selectedLeaveTypeId === lt.id;
-        const classes = `flex-shrink-0 truncate max-w-40 px-3 py-1.5 rounded-full text-sm font-semibold text-white shadow transition-all transform hover:scale-105 ${isSelected ? 'selected-pill-glow scale-105' : ''}`;
+        const classes = `flex-shrink-0 truncate max-w-40 px-3.5 py-1.5 rounded-full text-sm font-semibold text-white shadow transition-all transform hover:scale-105 ${isSelected ? 'selected-pill-solid' : ''}`;
 
         return html`
         <button class="${classes}"
-                style="background-color: ${lt.color}; --pill-glow-color: ${lt.color};"
+                style="background-color: ${lt.color}; --pill-solid-color: ${lt.color};"
                 data-id="${lt.id}">
             ${lt.name}
         </button>`;
