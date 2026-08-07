@@ -219,7 +219,7 @@
     "howOthersSeeYou": "How others will see you",
     "join": "Join Team",
     "roomCode": "Room Code",
-    "enterRoomCode": "Enter 8-digit room code",
+    "enterRoomCode": "Enter room code",
     "dashboard": "Team Dashboard",
     "confirmKick": "Confirm Kick",
     "msgRealTimeError": "Error connecting to real-time team updates.",

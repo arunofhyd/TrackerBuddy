@@ -5821,15 +5821,15 @@ function setupEventListeners() {
         }
     });
 
-    // Format room code input & Validate
+    // Format room code input & Validate (supports 3-20 characters, letters, numbers, hyphens, underscores)
     DOM.roomCodeInput?.addEventListener('input', (e) => {
         const input = e.target;
-        input.value = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '').substring(0, 8);
+        input.value = input.value.toUpperCase().replace(/[^A-Z0-9_-]/g, '').substring(0, 20);
 
         // Validation for Join button
         const joinBtn = document.getElementById('save-join-team-btn');
         if (joinBtn) {
-            if (input.value.length === 8) {
+            if (input.value.length >= 3 && input.value.length <= 20) {
                 joinBtn.disabled = false;
                 joinBtn.classList.remove('opacity-50', 'cursor-not-allowed');
             } else {
@@ -5837,6 +5837,11 @@ function setupEventListeners() {
                 joinBtn.classList.add('opacity-50', 'cursor-not-allowed');
             }
         }
+    });
+
+    DOM.newRoomCodeInput?.addEventListener('input', (e) => {
+        const input = e.target;
+        input.value = input.value.toUpperCase().replace(/[^A-Z0-9_-]/g, '').substring(0, 20);
     });
 
     // Pro Duration Modal Listeners
