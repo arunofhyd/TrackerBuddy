@@ -130,11 +130,10 @@
         #floating-confirm-container { pointer-events: none !important; }
         #floating-confirm-container * { pointer-events: none !important; }
         #floating-confirm-container.visible { opacity: 1; transform: translateY(0); pointer-events: auto !important; }
-        #floating-confirm-container.visible * { pointer-events: auto !important; }
         #bottom-controls-row.hidden { opacity: 0; pointer-events: none; }
-        @media (min-width: 768px) { .calendar-day-cell { min-height: 100px; height: auto; padding-top: 0; padding: 12px; display: flex; flex-direction: column; } .calendar-day-content { position: static; width: 100%; height: 100%; padding: 0; } }
+        /* Continuous 1:1 aspect ratio scaling across all screen sizes */
+        .calendar-day-content { padding: 6px 4px; }
         .calendar-day-cell.current-month { background-color: #ffffff; border: 1px solid #e2e8f0; }
-        .calendar-day-cell.other-month { background-color: #f8fafc; color: #a0aec0; border: 1px solid #edf2f7; }
         .calendar-day-cell.has-activity { box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
         .calendar-day-cell.is-today { border-color: #3b82f6; box-shadow: 0 0 0 1px #3b82f6; }
         .calendar-day-cell.selected-day { background-color: #eff6ff; border: 2px solid #3b82f6; transform: translateY(-2px); box-shadow: 0 6px 10px rgba(0,0,0,0.15); }
