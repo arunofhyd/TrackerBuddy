@@ -784,7 +784,7 @@ function renderCalendarComponent(props) {
     }
 
     const totalCells = firstDayOfMonth.getDay() + lastDayOfMonth.getDate();
-    const remainingCells = Math.ceil(totalCells / 7) * 7 - totalCells;
+    const remainingCells = 42 - totalCells;
     const emptyCellsAfter = [];
     for (let i = 0; i < remainingCells; i++) {
         emptyCellsAfter.push(html`<div class="calendar-day-cell other-month"><div class="calendar-day-content"></div></div>`);
