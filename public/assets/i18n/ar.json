@@ -185,7 +185,8 @@
     "days": "أيام",
     "applyToAllYears": "تطبيق على كل السنوات",
     "selectMore": "اختر المزيد",
-    "deleteLeaveEntry": "حذف الإجازة"
+    "deleteLeaveEntry": "حذف الإجازة",
+    "cancelSelection": "يلغي"
   },
   "search": {
     "placeholder": "بحث في الأنشطة، الملاحظات...",

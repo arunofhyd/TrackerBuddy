@@ -185,7 +185,8 @@
     "days": "రోజులు",
     "applyToAllYears": "అన్ని సంవత్సరాలకు వర్తించు",
     "selectMore": "మరింత ఎంచుకోండి",
-    "deleteLeaveEntry": "సెలవును తొలగించండి"
+    "deleteLeaveEntry": "సెలవును తొలగించండి",
+    "cancelSelection": "రద్దు చేయి"
   },
   "search": {
     "placeholder": "కార్యకలాపాలు, గమనికలను శోధించండి...",

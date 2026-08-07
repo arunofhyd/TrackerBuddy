@@ -185,7 +185,8 @@
     "days": "日",
     "applyToAllYears": "すべての年に適用する",
     "selectMore": "さらに選択",
-    "deleteLeaveEntry": "休暇の削除"
+    "deleteLeaveEntry": "休暇の削除",
+    "cancelSelection": "キャンセル"
   },
   "search": {
     "placeholder": "活動、メモを検索...",

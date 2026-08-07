@@ -185,7 +185,8 @@
     "days": "jours",
     "applyToAllYears": "Appliquer à toutes les années",
     "selectMore": "Sélectionner plus",
-    "deleteLeaveEntry": "Supprimer un congé"
+    "deleteLeaveEntry": "Supprimer un congé",
+    "cancelSelection": "Annuler"
   },
   "search": {
     "placeholder": "Rechercher des activités, des notes...",

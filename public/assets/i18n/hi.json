@@ -185,7 +185,8 @@
     "days": "दिन",
     "applyToAllYears": "सभी वर्षों पर लागू करें",
     "selectMore": "और चुनें",
-    "deleteLeaveEntry": "छोड़ें हटाएँ"
+    "deleteLeaveEntry": "छोड़ें हटाएँ",
+    "cancelSelection": "रद्द करना"
   },
   "search": {
     "placeholder": "गतिविधियाँ, नोट्स खोजें...",

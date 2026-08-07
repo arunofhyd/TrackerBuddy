@@ -185,7 +185,8 @@
     "days": "dni",
     "applyToAllYears": "Zastosuj do wszystkich lat",
     "selectMore": "Wybierz więcej",
-    "deleteLeaveEntry": "Usuń Opuść"
+    "deleteLeaveEntry": "Usuń Opuść",
+    "cancelSelection": "Anulować"
   },
   "search": {
     "placeholder": "Szukaj aktywności, notatek...",

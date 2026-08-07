@@ -185,7 +185,8 @@
     "days": "ngày",
     "applyToAllYears": "Áp dụng cho tất cả các năm",
     "selectMore": "Chọn thêm",
-    "deleteLeaveEntry": "Xóa nghỉ phép"
+    "deleteLeaveEntry": "Xóa nghỉ phép",
+    "cancelSelection": "Hủy bỏ"
   },
   "search": {
     "placeholder": "Tìm kiếm...",

@@ -185,7 +185,8 @@
     "days": "hari",
     "applyToAllYears": "Gunakan untuk semua tahun",
     "selectMore": "Pilih Lebih Banyak",
-    "deleteLeaveEntry": "Padam Cuti"
+    "deleteLeaveEntry": "Padam Cuti",
+    "cancelSelection": "Batal"
   },
   "search": {
     "placeholder": "Cari...",

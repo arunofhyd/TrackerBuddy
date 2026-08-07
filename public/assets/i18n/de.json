@@ -185,7 +185,8 @@
     "days": "Tage",
     "applyToAllYears": "Auf alle Jahre anwenden",
     "selectMore": "Mehr auswählen",
-    "deleteLeaveEntry": "Urlaub löschen"
+    "deleteLeaveEntry": "Urlaub löschen",
+    "cancelSelection": "Stornieren"
   },
   "search": {
     "placeholder": "Suche nach Aktivitäten, Notizen...",
