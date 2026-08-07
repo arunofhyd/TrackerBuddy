@@ -431,7 +431,10 @@ function switchView(viewToShow, viewToHide, callback) {
 
 async function handleUserLogin(user) {
     localStorage.setItem(LOCAL_STORAGE_KEYS.SESSION_MODE, 'online');
-    sessionStorage.setItem('tb_just_logged_in', 'true');
+    if (sessionStorage.getItem('tb_explicit_login_event') === 'true') {
+        sessionStorage.removeItem('tb_explicit_login_event');
+        sessionStorage.setItem('tb_just_logged_in', 'true');
+    }
     if (state.unsubscribeFromFirestore) {
         state.unsubscribeFromFirestore();
     }
@@ -2024,6 +2027,7 @@ async function signUpWithEmail(email, password) {
 
     setButtonLoadingState(button, true);
     try {
+        sessionStorage.setItem('tb_explicit_login_event', 'true');
         const newUser = await authService.signUpWithEmail(email, password);
         handleUserLogin(newUser);
     } catch (error) {
@@ -2087,6 +2091,7 @@ async function signInWithEmail(email, password) {
 
     setButtonLoadingState(button, true);
     try {
+        sessionStorage.setItem('tb_explicit_login_event', 'true');
         const signedInUser = await authService.signInWithEmail(email, password);
         handleUserLogin(signedInUser);
     } catch (error) {
@@ -2123,6 +2128,7 @@ async function signInWithGoogle() {
     const button = DOM.googleSigninBtn;
     setButtonLoadingState(button, true);
     try {
+        sessionStorage.setItem('tb_explicit_login_event', 'true');
         const user = await authService.signInWithSSO();
         handleUserLogin(user);
     } catch (error) {
@@ -2133,6 +2139,8 @@ async function signInWithGoogle() {
 }
 
 async function appSignOut() {
+    sessionStorage.removeItem('tb_just_logged_in');
+    sessionStorage.removeItem('tb_explicit_login_event');
     if (state.isOnlineMode) {
         try {
             setState({ isLoggingOut: true });
@@ -4763,7 +4771,10 @@ function setupEventListeners() {
             showAppMessage('Coming Soon!', 'info');
         }
     });
-    document.getElementById('anon-continue-btn')?.addEventListener('click', loadOfflineData);
+    document.getElementById('anon-continue-btn')?.addEventListener('click', () => {
+        sessionStorage.setItem('tb_explicit_login_event', 'true');
+        loadOfflineData();
+    });
 
     // Nav Toggle
     DOM.navTogBtn?.addEventListener('click', toggleAppMode);
