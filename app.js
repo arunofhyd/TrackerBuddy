@@ -4245,7 +4245,7 @@ function renderTeamDashboard() {
         }
     });
     if (!state.teamMembers || state.teamMembers.length === 0) {
-        DOM.teamDashboardContent.innerHTML = `<p class="text-center text-gray-500">${i18n.t('team.loadingData')}</p>`;
+        render(html`<p class="text-center text-gray-500">${i18n.t('team.loadingData')}</p>`, DOM.teamDashboardContent);
         return;
     }
 
@@ -4267,7 +4267,6 @@ function renderTeamDashboard() {
 
     const dashboardYear = state.currentMonth.getFullYear().toString();
 
-
     // --- BUILD CALENDAR ---
     if (!state.teamDashboardViewMode) {
         state.teamDashboardViewMode = 'week';
@@ -4284,7 +4283,7 @@ function renderTeamDashboard() {
 
     const daysKey = (isMobileDevice() && i18n.getValue('common.shortDays')) ? 'common.shortDays' : 'common.days';
     const days = i18n.getValue(daysKey) || ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-    const calendarHeaderHTML = days.map((day, i) => `<div class="py-3 text-center text-sm font-semibold ${i === 0 ? 'text-red-500' : 'text-gray-700'}">${day}</div>`).join('');
+    const calendarHeaderTemplates = days.map((day, i) => html`<div class="py-3 text-center text-sm font-semibold ${i === 0 ? 'text-red-500' : 'text-gray-700'}">${day}</div>`);
 
     const today = new Date();
     const leavesByDate = {}; // dateKey -> array of { member, leaveType, dayType, color }
@@ -4332,49 +4331,55 @@ function renderTeamDashboard() {
         });
     });
 
-    let emptyCellsBeforeHTML = '';
-    let emptyCellsAfterHTML = '';
+    const emptyCellsBeforeTemplates = [];
+    const emptyCellsAfterTemplates = [];
 
     if (!isWeekView) {
         const firstDay = new Date(state.teamDashboardStartDate.getFullYear(), state.teamDashboardStartDate.getMonth(), 1).getDay();
-        emptyCellsBeforeHTML = Array.from({ length: firstDay }, () => `<div class="calendar-day-cell other-month"><div class="calendar-day-content"></div></div>`).join('');
+        for (let i = 0; i < firstDay; i++) {
+            emptyCellsBeforeTemplates.push(html`<div class="calendar-day-cell other-month"><div class="calendar-day-content"></div></div>`);
+        }
 
         const totalCells = firstDay + numDays;
         const remainingCells = Math.ceil(totalCells / 7) * 7 - totalCells;
-        emptyCellsAfterHTML = Array.from({ length: remainingCells }, () => `<div class="calendar-day-cell other-month"><div class="calendar-day-content"></div></div>`).join('');
+        for (let i = 0; i < remainingCells; i++) {
+            emptyCellsAfterTemplates.push(html`<div class="calendar-day-cell other-month"><div class="calendar-day-content"></div></div>`);
+        }
     }
 
-    const dayCellsHTML = displayDays.map(date => {
+    const dayCellTemplates = displayDays.map(date => {
         const dateKey = getYYYYMMDD(date);
         const isToday = getYYYYMMDD(date) === getYYYYMMDD(today);
         const isSunday = date.getDay() === 0;
 
         const dayLeaves = leavesByDate[dateKey] || [];
 
-        let indicatorsHTML = '';
+        let indicatorsTemplate = html``;
         if (dayLeaves.length > 0) {
-            indicatorsHTML = `<div class="flex flex-wrap justify-center gap-1 mt-1">` +
-                dayLeaves.map(l => `<div class="w-2 h-2 rounded-full" style="background-color: ${l.color};" title="${sanitizeHTML(l.member.displayName)}"></div>`).join('') +
-                `</div>`;
+            indicatorsTemplate = html`
+                <div class="flex flex-wrap justify-center gap-1 mt-1">
+                    ${dayLeaves.map(l => html`<div class="w-2 h-2 rounded-full" style="background-color: ${l.color};" title="${l.member?.displayName || 'Member'}"></div>`)}
+                </div>
+            `;
         }
 
         const classes = ['calendar-day-cell', 'current-month', 'cursor-pointer'];
         if (isSunday) classes.push('is-sunday');
         if (isToday) classes.push('is-today');
 
-        return `
+        return html`
             <div class="${classes.join(' ')}" data-dashboard-date="${dateKey}">
                 <div class="calendar-day-content pointer-events-none">
                     <div class="day-number" style="${isSunday ? 'color: #ef4444' : ''}">${date.getDate()}</div>
-                    ${indicatorsHTML}
+                    ${indicatorsTemplate}
                 </div>
             </div>
         `;
-    }).join('');
+    });
 
     const headerDateText = state.teamDashboardStartDate.toLocaleDateString(i18n.currentLang, { month: 'long', year: 'numeric' });
 
-    const calendarHTML = canViewDetails ? `
+    const calendarTemplate = canViewDetails ? html`
         <div class="mb-6">
             <div class="flex flex-col md:flex-row justify-between items-center mb-4 gap-4">
                 <div class="flex items-center w-full md:w-auto justify-between md:justify-start gap-2 sm:gap-4">
@@ -4394,38 +4399,38 @@ function renderTeamDashboard() {
                 </div>
             </div>
             <div class="calendar-grid grid grid-cols-7 gap-1 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-2">
-                ${calendarHeaderHTML}
-                ${emptyCellsBeforeHTML}
-                ${dayCellsHTML}
-                ${emptyCellsAfterHTML}
+                ${calendarHeaderTemplates}
+                ${emptyCellsBeforeTemplates}
+                ${dayCellTemplates}
+                ${emptyCellsAfterTemplates}
             </div>
             <div id="team-dashboard-date-details" class="mt-4 hidden bg-gray-50 dark:bg-gray-800 rounded-lg p-4 border border-gray-100 dark:border-gray-700">
                 <!-- Details injected here -->
             </div>
         </div>
-    ` : '';
+    ` : html``;
 
-
-    const membersHTML = sortedMembers.map(member => {
+    const memberTemplates = sortedMembers.map(member => {
         const balances = member.summary?.yearlyLeaveBalances ? (member.summary.yearlyLeaveBalances[dashboardYear] || {}) : {};
         const isAdmin = member.role === TEAM_ROLES.ADMIN;
         const displayName = member.displayName || member.name || 'Member';
         const initial = (displayName.charAt(0) || 'M').toUpperCase();
+        const isSelf = member.userId === state.userId;
+        const canRemove = (state.teamRole === TEAM_ROLES.ADMIN || isSuperAdmin) && !isSelf;
 
-        // If user is regular member (not Admin/SuperAdmin), show ONLY name & role with Golden Star Icon for admins. No leave balances or details.
         if (!canViewDetails) {
-            return `
+            return html`
                 <div class="team-member-card bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-100 dark:border-gray-700 p-3.5 sm:p-4 flex flex-row items-center justify-between gap-3 w-full">
                     <div class="flex items-center min-w-0 flex-1">
                         <div class="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-white font-bold text-base sm:text-lg flex-shrink-0">
                             ${initial}
                         </div>
                         <div class="ms-3 min-w-0 flex-1">
-                            <h4 class="font-bold text-base sm:text-lg text-gray-800 dark:text-gray-100 truncate">${sanitizeHTML(displayName)}</h4>
+                            <h4 class="font-bold text-base sm:text-lg text-gray-800 dark:text-gray-100 truncate">${displayName}</h4>
                             <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 truncate">${isAdmin ? i18n.t('team.roleAdmin') : i18n.t('team.roleMember')}</p>
                         </div>
                     </div>
-                    ${isAdmin ? `
+                    ${isAdmin ? html`
                     <div class="flex-shrink-0 ms-auto">
                         <div class="w-8 h-8 sm:w-9 sm:h-9 bg-yellow-100 dark:bg-yellow-900/50 border border-yellow-300 dark:border-yellow-600 rounded-full flex items-center justify-center shadow-sm" title="${i18n.t('team.roleAdmin')}">
                             <svg class="w-4 h-4 sm:w-5 sm:h-5 text-yellow-600 dark:text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
@@ -4433,102 +4438,107 @@ function renderTeamDashboard() {
                             </svg>
                         </div>
                     </div>
-                    ` : ''}
+                    ` : html``}
                 </div>
             `;
         }
 
-        const leaveTypesHTML = Object.values(balances).length > 0
-            ? '<div class="leave-stat-grid">' + Object.values(balances).map(balance => {
-                const usedPercentage = balance.total > 0 ? (balance.used / balance.total) * 100 : 0;
-                const radius = 26;
-                const circumference = 2 * Math.PI * radius;
-                const offset = circumference - (usedPercentage / 100) * circumference;
+        const balanceList = Object.values(balances);
+        const leaveTypesTemplate = balanceList.length > 0
+            ? html`
+                <div class="leave-stat-grid">
+                    ${balanceList.map(balance => {
+                        const usedPercentage = balance.total > 0 ? (balance.used / balance.total) * 100 : 0;
+                        const radius = 26;
+                        const circumference = 2 * Math.PI * radius;
+                        const offset = circumference - (usedPercentage / 100) * circumference;
 
-                return `
-            <div class="leave-stat-card">
-                <div class="radial-progress-container">
-                    <svg class="w-full h-full" viewBox="0 0 60 60">
-                        <circle class="radial-progress-bg" cx="30" cy="30" r="${radius}"></circle>
-                        <circle class="radial-progress-bar"
-                                cx="30" cy="30" r="${radius}"
-                                stroke="${balance.color}"
-                                stroke-dasharray="${circumference}"
-                                stroke-dashoffset="${offset}"
-                                transform="rotate(-90 30 30)">
-                        </circle>
+                        return html`
+                            <div class="leave-stat-card">
+                                <div class="radial-progress-container">
+                                    <svg class="w-full h-full" viewBox="0 0 60 60">
+                                        <circle class="radial-progress-bg" cx="30" cy="30" r="${radius}"></circle>
+                                        <circle class="radial-progress-bar"
+                                                cx="30" cy="30" r="${radius}"
+                                                stroke="${balance.color}"
+                                                stroke-dasharray="${circumference}"
+                                                stroke-dashoffset="${offset}"
+                                                transform="rotate(-90 30 30)">
+                                        </circle>
+                                    </svg>
+                                    <div class="radial-progress-center-text" style="color: ${balance.color};">
+                                        ${Math.round(usedPercentage)}%
+                                    </div>
+                                </div>
+                                <div class="stat-card-info min-w-0 overflow-hidden">
+                                    <h5 class="truncate" title="${balance.name}">${balance.name}</h5>
+                                    <p>${i18n.t('tracker.balance')}: ${balance.balance} ${i18n.t('tracker.days')}</p>
+                                    <p>${i18n.t('tracker.used')}: ${balance.used} / ${balance.total} ${i18n.t('tracker.days')}</p>
+                                </div>
+                            </div>
+                        `;
+                    })}
+                </div>
+            `
+            : html`
+                <div class="text-center py-6 text-gray-500">
+                    <svg class="w-12 h-12 mx-auto mb-2 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                     </svg>
-                    <div class="radial-progress-center-text" style="color: ${balance.color};">
-                        ${Math.round(usedPercentage)}%
-                    </div>
+                    <p>${i18n.t('tracker.noLeaveTypesOrSummary').replace('{year}', dashboardYear)}</p>
                 </div>
-                <div class="stat-card-info min-w-0 overflow-hidden">
-                    <h5 class="truncate" title="${sanitizeHTML(balance.name)}">${sanitizeHTML(balance.name)}</h5>
-                    <p>${i18n.t('tracker.balance')}: ${balance.balance} ${i18n.t('tracker.days')}</p>
-                    <p>${i18n.t('tracker.used')}: ${balance.used} / ${balance.total} ${i18n.t('tracker.days')}</p>
-                </div>
-            </div>
-        `;
-            }).join('') + '</div>'
-            : '';
+            `;
 
-        return `
-           <details class="team-member-card ${isAdmin ? 'team-admin-card' : ''} bg-white dark:bg-gray-50 rounded-lg shadow-sm border-l-4 overflow-hidden" data-user-id="${member.userId}">
+        const isDetailOpen = openMemberIds.has(member.userId);
+
+        return html`
+           <details class="team-member-card ${isAdmin ? 'team-admin-card' : ''} bg-white dark:bg-gray-50 rounded-lg shadow-sm border-l-4 overflow-hidden" data-user-id="${member.userId}" ?open="${isDetailOpen}">
                 <summary class="flex items-center justify-between p-3 sm:p-6 cursor-pointer w-full gap-3">
                     <div class="flex items-center min-w-0 flex-1">
                         <div class="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-white font-bold text-base sm:text-lg flex-shrink-0">
                             ${initial}
                         </div>
                         <div class="ms-3 min-w-0 flex-1">
-                            <h4 class="font-bold text-base sm:text-lg truncate">${sanitizeHTML(displayName)}</h4>
+                            <h4 class="font-bold text-base sm:text-lg truncate">${displayName}</h4>
                             <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 truncate" data-i18n="${isAdmin ? 'teamAdmin' : 'member'}">${isAdmin ? i18n.t('team.roleAdmin') : i18n.t('team.roleMember')}</p>
                         </div>
                     </div>
                     <div class="flex items-center gap-2 flex-shrink-0 ms-auto">
-                        ${isAdmin ? `
+                        ${isAdmin ? html`
                         <div class="w-8 h-8 sm:w-9 sm:h-9 bg-yellow-100 dark:bg-yellow-900/50 border border-yellow-300 dark:border-yellow-600 rounded-full flex items-center justify-center shadow-sm" title="${i18n.t('team.roleAdmin')}">
                             <svg class="w-4 h-4 sm:w-5 sm:h-5 text-yellow-600 dark:text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
                                 <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
                             </svg>
                         </div>
-                        ` : ''}
-                        ${((state.teamRole === TEAM_ROLES.ADMIN || isSuperAdmin) && member.userId !== state.userId) ? `
+                        ` : html``}
+                        ${canRemove ? html`
                         <button class="remove-member-btn px-3 py-1.5 text-xs font-semibold bg-red-100 hover:bg-red-200 dark:bg-red-900/50 dark:hover:bg-red-900/70 text-red-600 dark:text-red-300 rounded-full transition-all active:scale-95 flex items-center gap-1.5 whitespace-nowrap flex-shrink-0 shadow-sm" title="${i18n.t('team.removeMember') || 'Remove Member'}" data-remove-member-id="${member.userId}" data-remove-member-name="${displayName}">
                             <i class="fa-solid fa-circle-xmark text-xs"></i>
                             <span>${i18n.t('common.remove') || 'Remove'}</span>
                         </button>
-                        ` : ''}
+                        ` : html``}
                         <svg class="w-6 h-6 text-gray-500 accordion-arrow transition-transform flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                     </div>
                 </summary>
                 <div class="team-member-details-content p-4 sm:p-6 border-t border-gray-200 dark:border-gray-700">
-                    ${Object.keys(balances).length > 0 ? `
-                        <div>
-                            <h5 class="font-semibold mb-3 sm:mb-4 team-dashboard-title">${i18n.t('tracker.leaveBalanceOverview')} (${dashboardYear})</h5>
-                            ${leaveTypesHTML}
-                        </div>
-                    ` : `
-                        <div class="text-center py-6 text-gray-500">
-                            <svg class="w-12 h-12 mx-auto mb-2 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-                            </svg>
-                            <p>${i18n.t('tracker.noLeaveTypesOrSummary').replace('{year}', dashboardYear)}</p>
-                        </div>
-                    `}
+                    <div>
+                        <h5 class="font-semibold mb-3 sm:mb-4 team-dashboard-title">${i18n.t('tracker.leaveBalanceOverview')} (${dashboardYear})</h5>
+                        ${leaveTypesTemplate}
+                    </div>
                 </div>
             </details>
         `;
-    }).join('');
+    });
 
     const headerTitleText = (i18n.t('team.teamMembersHeader') || 'Team Members - {count}').replace('{count}', sortedMembers.length);
 
-    DOM.teamDashboardContent.innerHTML = `
-        ${calendarHTML}
+    render(html`
+        ${calendarTemplate}
         <h3 class="text-xl font-bold mb-4">${headerTitleText}</h3>
         <div class="space-y-3">
-            ${membersHTML}
+            ${memberTemplates}
         </div>
-    `;
+    `, DOM.teamDashboardContent);
 
     // Attach Calendar Navigation Listeners
     document.getElementById('team-cal-header-text')?.addEventListener('click', () => {
