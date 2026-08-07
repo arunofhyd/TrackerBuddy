@@ -4390,21 +4390,23 @@ function renderTeamDashboard() {
         // If user is regular member (not Admin/SuperAdmin), show ONLY name & role with Golden Star Icon for admins. No leave balances or details.
         if (!canViewDetails) {
             return `
-                <div class="team-member-card bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-100 dark:border-gray-700 p-3 sm:p-4 flex items-center justify-between">
-                    <div class="flex items-center">
+                <div class="team-member-card bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-100 dark:border-gray-700 p-3.5 sm:p-4 flex items-center justify-between gap-3 w-full">
+                    <div class="flex items-center min-w-0 flex-1">
                         <div class="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-white font-bold text-base sm:text-lg flex-shrink-0">
                             ${initial}
                         </div>
-                        <div class="ms-3">
-                            <h4 class="font-bold text-base sm:text-lg text-gray-800 dark:text-gray-100">${sanitizeHTML(displayName)}</h4>
-                            <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400">${isAdmin ? i18n.t('team.roleAdmin') : i18n.t('team.roleMember')}</p>
+                        <div class="ms-3 min-w-0 flex-1">
+                            <h4 class="font-bold text-base sm:text-lg text-gray-800 dark:text-gray-100 truncate">${sanitizeHTML(displayName)}</h4>
+                            <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 truncate">${isAdmin ? i18n.t('team.roleAdmin') : i18n.t('team.roleMember')}</p>
                         </div>
                     </div>
                     ${isAdmin ? `
-                    <div class="w-7 h-7 bg-yellow-100 dark:bg-yellow-900/50 border border-yellow-300 dark:border-yellow-600 rounded-full flex items-center justify-center shadow-sm" title="${i18n.t('team.roleAdmin')}">
-                        <svg class="w-4 h-4 text-yellow-600 dark:text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
-                        </svg>
+                    <div class="flex-shrink-0 ms-auto">
+                        <div class="w-8 h-8 sm:w-9 sm:h-9 bg-yellow-100 dark:bg-yellow-900/50 border border-yellow-300 dark:border-yellow-600 rounded-full flex items-center justify-center shadow-sm" title="${i18n.t('team.roleAdmin')}">
+                            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-yellow-600 dark:text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                            </svg>
+                        </div>
                     </div>
                     ` : ''}
                 </div>
@@ -4447,31 +4449,31 @@ function renderTeamDashboard() {
 
         return `
            <details class="team-member-card ${isAdmin ? 'team-admin-card' : ''} bg-white dark:bg-gray-50 rounded-lg shadow-sm border-l-4 overflow-hidden" data-user-id="${member.userId}">
-                <summary class="flex items-center justify-between p-3 sm:p-6 cursor-pointer">
-                    <div class="flex items-center">
+                <summary class="flex items-center justify-between p-3 sm:p-6 cursor-pointer w-full gap-3">
+                    <div class="flex items-center min-w-0 flex-1">
                         <div class="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-white font-bold text-base sm:text-lg flex-shrink-0">
                             ${initial}
                         </div>
-                        <div class="ms-3">
-                            <h4 class="font-bold text-base sm:text-lg">${sanitizeHTML(displayName)}</h4>
-                            <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400" data-i18n="${isAdmin ? 'teamAdmin' : 'member'}">${isAdmin ? i18n.t('team.roleAdmin') : i18n.t('team.roleMember')}</p>
+                        <div class="ms-3 min-w-0 flex-1">
+                            <h4 class="font-bold text-base sm:text-lg truncate">${sanitizeHTML(displayName)}</h4>
+                            <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 truncate" data-i18n="${isAdmin ? 'teamAdmin' : 'member'}">${isAdmin ? i18n.t('team.roleAdmin') : i18n.t('team.roleMember')}</p>
                         </div>
                     </div>
-                    <div class="flex items-center">
+                    <div class="flex items-center gap-2 flex-shrink-0 ms-auto">
                         ${isAdmin ? `
-                        <div class="w-6 h-6 bg-yellow-100 dark:bg-yellow-800 rounded-full flex items-center justify-center me-2 sm:me-4">
-                            <svg class="w-4 h-4 text-yellow-600 dark:text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                        <div class="w-8 h-8 sm:w-9 sm:h-9 bg-yellow-100 dark:bg-yellow-900/50 border border-yellow-300 dark:border-yellow-600 rounded-full flex items-center justify-center shadow-sm" title="${i18n.t('team.roleAdmin')}">
+                            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-yellow-600 dark:text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
                                 <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
                             </svg>
                         </div>
                         ` : ''}
                         ${((state.teamRole === TEAM_ROLES.ADMIN || isSuperAdmin) && member.userId !== state.userId) ? `
-                        <button class="remove-member-btn px-3 py-1.5 text-xs font-semibold bg-red-100 hover:bg-red-200 dark:bg-red-900/50 dark:hover:bg-red-900/70 text-red-600 dark:text-red-300 rounded-full transition-all active:scale-95 flex items-center gap-1.5 me-2 whitespace-nowrap flex-shrink-0 shadow-sm" title="${i18n.t('team.removeMember') || 'Remove Member'}" data-remove-member-id="${member.userId}" data-remove-member-name="${displayName}">
+                        <button class="remove-member-btn px-3 py-1.5 text-xs font-semibold bg-red-100 hover:bg-red-200 dark:bg-red-900/50 dark:hover:bg-red-900/70 text-red-600 dark:text-red-300 rounded-full transition-all active:scale-95 flex items-center gap-1.5 whitespace-nowrap flex-shrink-0 shadow-sm" title="${i18n.t('team.removeMember') || 'Remove Member'}" data-remove-member-id="${member.userId}" data-remove-member-name="${displayName}">
                             <i class="fa-solid fa-circle-xmark text-xs"></i>
                             <span>${i18n.t('common.remove') || 'Remove'}</span>
                         </button>
                         ` : ''}
-                        <svg class="w-6 h-6 text-gray-500 accordion-arrow transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        <svg class="w-6 h-6 text-gray-500 accordion-arrow transition-transform flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                     </div>
                 </summary>
                 <div class="team-member-details-content p-4 sm:p-6 border-t border-gray-200 dark:border-gray-700">
