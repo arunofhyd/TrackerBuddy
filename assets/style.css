@@ -1077,15 +1077,36 @@ body.dark .tog-bonus-input { color: #eab308 !important; } /* text-yellow-500 */
     animation: tbBounceTooltip 1.5s infinite ease-in-out;
 }
 
-/* Selected Leave Pill Solid Ring Highlight */
+/* Selected Leave Pill Solid Ring Highlight with Pulsing */
+@keyframes solidRingPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 2.5px #ffffff, 0 0 0 5px var(--pill-solid-color, #3b82f6), 0 4px 10px rgba(0,0,0,0.25);
+        transform: scale(1.06);
+    }
+    50% {
+        box-shadow: 0 0 0 3px #ffffff, 0 0 0 7.5px var(--pill-solid-color, #3b82f6), 0 6px 16px rgba(0,0,0,0.38);
+        transform: scale(1.10);
+    }
+}
+
+@keyframes solidRingPulseDark {
+    0%, 100% {
+        box-shadow: 0 0 0 2.5px #0f172a, 0 0 0 5px var(--pill-solid-color, #3b82f6), 0 4px 10px rgba(0,0,0,0.5);
+        transform: scale(1.06);
+    }
+    50% {
+        box-shadow: 0 0 0 3px #0f172a, 0 0 0 7.5px var(--pill-solid-color, #3b82f6), 0 6px 16px rgba(0,0,0,0.75);
+        transform: scale(1.10);
+    }
+}
+
 .selected-pill-solid {
-    box-shadow: 0 0 0 2.5px #ffffff, 0 0 0 5.5px var(--pill-solid-color, #3b82f6), 0 4px 12px rgba(0,0,0,0.3) !important;
-    transform: scale(1.08) !important;
+    animation: solidRingPulse 1.8s infinite ease-in-out !important;
     font-weight: 700 !important;
     z-index: 10 !important;
 }
 
 .dark .selected-pill-solid {
-    box-shadow: 0 0 0 2.5px #0f172a, 0 0 0 5.5px var(--pill-solid-color, #3b82f6), 0 4px 12px rgba(0,0,0,0.6) !important;
+    animation: solidRingPulseDark 1.8s infinite ease-in-out !important;
 }
 
