@@ -518,12 +518,18 @@
             </div>
         </main>
         </div>
-        <!-- Floating Confirm Button (Fixed position) -->
+        <!-- Floating Confirm & Action Pill Container (Fixed position) -->
         <div id="floating-confirm-container" style="pointer-events: none;" class="fixed bottom-6 left-0 right-0 z-50 flex justify-center opacity-0 transition-all duration-300 transform translate-y-4 h-0 items-end overflow-visible">
-            <button id="confirm-selection-btn" class="w-auto px-6 py-3 bg-green-500 hover:bg-green-600 text-white rounded-full shadow-2xl transform transition-all duration-200 hover:scale-105 active:scale-95 flex items-center justify-center gap-2 font-bold text-base sm:text-lg mb-0">
-                <i class="fas fa-check"></i>
-                <span data-i18n="common.confirm">Confirm</span>
-            </button>
+            <div class="pointer-events-auto flex items-center gap-2 bg-slate-900/90 dark:bg-slate-800/95 backdrop-blur-md p-2 rounded-full shadow-2xl border border-slate-700/60 max-w-[95vw]">
+                <button id="cancel-selection-btn" class="px-4 py-2 bg-slate-700/80 hover:bg-slate-600 text-slate-200 hover:text-white rounded-full text-sm font-semibold transition-all active:scale-95 flex items-center gap-1.5 whitespace-nowrap">
+                    <i class="fas fa-times"></i>
+                    <span data-i18n="common.cancel">Cancel</span>
+                </button>
+                <button id="confirm-selection-btn" class="px-5 py-2 bg-green-500 hover:bg-green-600 text-white rounded-full shadow-lg transition-all active:scale-95 flex items-center gap-1.5 font-bold text-sm sm:text-base whitespace-nowrap">
+                    <i class="fas fa-check"></i>
+                    <span data-i18n="common.confirm">Confirm</span>
+                </button>
+            </div>
         </div>
 </div>
 </div>

@@ -233,7 +233,8 @@ function initUI() {
         adminDashboardModal: document.getElementById('admin-dashboard-modal'),
         adminUserList: document.getElementById('admin-user-list'),
         closeAdminDashboardBtn: document.getElementById('close-admin-dashboard-btn'),
-        // Floating Confirm Button
+        // Floating Confirm & Action Pill Container
+        cancelSelectionBtn: document.getElementById('cancel-selection-btn'),
         confirmSelectionBtn: document.getElementById('confirm-selection-btn'),
         floatingConfirmContainer: document.getElementById('floating-confirm-container'),
         bottomControlsRow: document.getElementById('bottom-controls-row'),
@@ -5218,6 +5219,12 @@ function setupEventListeners() {
             // If the section is closed and we are subscribed, clean up.
             cleanupTeamSubscriptions();
         }
+    });
+
+    DOM.cancelSelectionBtn?.addEventListener('click', () => {
+        setState({ selectedLeaveTypeId: null, leaveSelection: new Set() });
+        renderCalendar();
+        renderActionButtons();
     });
 
     DOM.confirmSelectionBtn?.addEventListener('click', () => {
