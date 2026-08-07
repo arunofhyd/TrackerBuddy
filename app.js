@@ -174,6 +174,9 @@ function initUI() {
         leavePillsContainer: document.getElementById('leave-pills-container'),
         todayBtnDay: document.getElementById('tb-today-btn'),
         addLeaveTypeBtn: document.getElementById('add-leave-type-btn'),
+        presetSelectWeekBtn: document.getElementById('preset-select-week-btn'),
+        presetSelectMonthBtn: document.getElementById('preset-select-month-btn'),
+        presetClearBtn: document.getElementById('preset-clear-btn'),
         plusTooltip: document.getElementById('plus-btn-onboarding-tooltip'),
         dismissPlusTooltipBtn: document.getElementById('dismiss-plus-tooltip-btn'),
         uploadCsvBtn: document.getElementById('upload-csv-btn'),
@@ -5362,28 +5365,182 @@ function setupEventListeners() {
         }
     });
 
+    // ── Drag-to-Select Date Range State & Handlers ──
+    let isDraggingSelection = false;
+    let dragStartDateKey = null;
+    let dragBaseSelection = new Set();
+    let hasDraggedMoved = false;
 
+    function getDateRangeArray(dateKey1, dateKey2) {
+        if (!dateKey1 || !dateKey2) return [];
+        let d1 = new Date(dateKey1 + 'T00:00:00');
+        let d2 = new Date(dateKey2 + 'T00:00:00');
+        if (isNaN(d1) || isNaN(d2)) return [];
+        if (d1 > d2) {
+            const temp = d1;
+            d1 = d2;
+            d2 = temp;
+        }
+        const range = [];
+        let curr = new Date(d1);
+        while (curr <= d2) {
+            range.push(getYYYYMMDD(curr));
+            curr.setDate(curr.getDate() + 1);
+        }
+        return range;
+    }
+
+    function handleDragSelectionStart(cell) {
+        if (!state.selectedLeaveTypeId) return;
+        const dateKey = cell.dataset.date;
+        if (!dateKey) return;
+
+        isDraggingSelection = true;
+        hasDraggedMoved = false;
+        dragStartDateKey = dateKey;
+        dragBaseSelection = new Set(state.leaveSelection);
+
+        if (!dragBaseSelection.has(dateKey)) {
+            dragBaseSelection.add(dateKey);
+        }
+        state.leaveSelection = new Set(dragBaseSelection);
+        renderCalendar();
+        renderActionButtons();
+    }
+
+    function handleDragSelectionMove(cell) {
+        if (!isDraggingSelection || !dragStartDateKey || !state.selectedLeaveTypeId) return;
+        const hoverDateKey = cell.dataset.date;
+        if (!hoverDateKey) return;
+
+        hasDraggedMoved = true;
+        const range = getDateRangeArray(dragStartDateKey, hoverDateKey);
+        const newSelection = new Set(dragBaseSelection);
+
+        range.forEach(d => newSelection.add(d));
+
+        state.leaveSelection = newSelection;
+        renderCalendar();
+        renderActionButtons();
+    }
+
+    function handleDragSelectionEnd() {
+        if (isDraggingSelection) {
+            isDraggingSelection = false;
+            dragStartDateKey = null;
+            dragBaseSelection = new Set();
+        }
+    }
+
+    // Mouse Drag Listeners
+    DOM.calendarView?.addEventListener('mousedown', (e) => {
+        if (!state.selectedLeaveTypeId) return;
+        const cell = e.target.closest('.calendar-day-cell.current-month');
+        if (cell) {
+            handleDragSelectionStart(cell);
+        }
+    });
+
+    DOM.calendarView?.addEventListener('mousemove', (e) => {
+        if (!isDraggingSelection) return;
+        const cell = e.target.closest('.calendar-day-cell.current-month');
+        if (cell) {
+            handleDragSelectionMove(cell);
+        }
+    });
+
+    document.addEventListener('mouseup', () => {
+        handleDragSelectionEnd();
+    });
+
+    // Touch Drag Listeners
+    DOM.calendarView?.addEventListener('touchstart', (e) => {
+        if (!state.selectedLeaveTypeId) return;
+        const cell = e.target.closest('.calendar-day-cell.current-month');
+        if (cell) {
+            handleDragSelectionStart(cell);
+        }
+    }, { passive: true });
+
+    DOM.calendarView?.addEventListener('touchmove', (e) => {
+        if (!isDraggingSelection || !e.touches || e.touches.length === 0) return;
+        const touch = e.touches[0];
+        const target = document.elementFromPoint(touch.clientX, touch.clientY);
+        const cell = target?.closest('.calendar-day-cell.current-month');
+        if (cell) {
+            handleDragSelectionMove(cell);
+        }
+    }, { passive: true });
+
+    DOM.calendarView?.addEventListener('touchend', () => {
+        handleDragSelectionEnd();
+    }, { passive: true });
+
+    // Quick Presets Bar Click Handlers
+    DOM.presetSelectWeekBtn?.addEventListener('click', () => {
+        if (!state.selectedLeaveTypeId) return;
+        const currentYear = state.currentMonth.getFullYear();
+        const currentMonthIdx = state.currentMonth.getMonth();
+        
+        const newSelection = new Set(state.leaveSelection);
+        const daysInMonth = new Date(currentYear, currentMonthIdx + 1, 0).getDate();
+        for (let d = 1; d <= daysInMonth; d++) {
+            const dt = new Date(currentYear, currentMonthIdx, d);
+            const dayOfWeek = dt.getDay();
+            if (dayOfWeek >= 1 && dayOfWeek <= 5) { // Monday-Friday
+                newSelection.add(getYYYYMMDD(dt));
+            }
+        }
+        setState({ leaveSelection: newSelection });
+        renderCalendar();
+        renderActionButtons();
+    });
+
+    DOM.presetSelectMonthBtn?.addEventListener('click', () => {
+        if (!state.selectedLeaveTypeId) return;
+        const currentYear = state.currentMonth.getFullYear();
+        const currentMonthIdx = state.currentMonth.getMonth();
+        
+        const newSelection = new Set(state.leaveSelection);
+        const daysInMonth = new Date(currentYear, currentMonthIdx + 1, 0).getDate();
+        for (let d = 1; d <= daysInMonth; d++) {
+            const dt = new Date(currentYear, currentMonthIdx, d);
+            newSelection.add(getYYYYMMDD(dt));
+        }
+        setState({ leaveSelection: newSelection });
+        renderCalendar();
+        renderActionButtons();
+    });
+
+    DOM.presetClearBtn?.addEventListener('click', () => {
+        setState({ leaveSelection: new Set() });
+        renderCalendar();
+        renderActionButtons();
+    });
+
+    // Calendar Click Handler (Single tap toggle & Navigation)
     DOM.calendarView?.addEventListener('click', (e) => {
         const cell = e.target.closest('.calendar-day-cell.current-month');
         if (!cell) return;
 
-        // If context menu is open and they clicked the cell, it should just close the menu (handled by document click)
-        // Let's prevent standard click navigation if they just finished a long press
         if (state.contextMenuDate) return;
 
         const dateKey = cell.dataset.date;
 
         if (state.selectedLeaveTypeId) {
-            // Toggle selection
+            if (hasDraggedMoved) {
+                hasDraggedMoved = false;
+                return; // Drag just occurred, skip single click toggle
+            }
+            // Single tap toggle
             if (state.leaveSelection.has(dateKey)) {
                 state.leaveSelection.delete(dateKey);
             } else {
                 state.leaveSelection.add(dateKey);
             }
-            // Haptic feedback
             triggerHapticFeedback('light');
             renderCalendar();
-            renderActionButtons(); // Updates Floating Button Visibility
+            renderActionButtons();
         } else {
             // Normal navigation
             const date = new Date(dateKey + 'T00:00:00');
