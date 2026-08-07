@@ -723,18 +723,19 @@
         </div>
     </div>
 </div>
-<div id="edit-team-name-modal" class="smooth-modal fixed inset-0 flex items-center justify-center p-4 z-50 modal-backdrop">
+<div id="edit-room-code-modal" class="smooth-modal fixed inset-0 flex items-center justify-center p-4 z-50 modal-backdrop">
     <div class="modal-container rounded-xl shadow-2xl p-6 w-full max-w-md">
-        <h2 class="text-2xl font-bold mb-6 text-center" data-i18n="tracker.changeName">Change Team Name</h2>
+        <h2 class="text-2xl font-bold mb-3 text-center" data-i18n="team.editRoomCode">Edit Room Code</h2>
+        <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 mb-6 text-center" data-i18n="team.editRoomCodeDesc">Enter a new unique custom room code for your team (3-20 characters).</p>
         <div class="space-y-4">
             <div>
-                <label for="new-team-name-input" class="block text-sm font-medium mb-1" data-i18n="team.name">New Team Name</label>
-                <input type="text" id="new-team-name-input" class="w-full px-4 py-2.5 text-base rounded-lg shadow-inner focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all" placeholder="Enter new team name" data-i18n-placeholder="team.enterName">
+                <label for="new-room-code-input" class="block text-sm font-medium mb-1" data-i18n="team.newRoomCode">New Room Code</label>
+                <input type="text" id="new-room-code-input" maxlength="20" class="w-full px-4 py-2.5 text-base rounded-lg shadow-inner focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all uppercase font-mono tracking-wider" placeholder="e.g. ALPHA123">
             </div>
         </div>
         <div class="flex flex-col-reverse sm:flex-row sm:justify-end mt-6 gap-3">
-            <button id="cancel-edit-team-name-btn" class="px-5 py-2 btn-secondary rounded-full active:scale-95 transition-all duration-200" data-i18n="common.cancel">Cancel</button>
-            <button id="save-edit-team-name-btn" class="px-5 py-2 btn-primary rounded-full active:scale-95 transition-all duration-200" data-i18n="common.saveChanges">Save Changes</button>
+            <button id="cancel-edit-room-code-btn" class="px-5 py-2 btn-secondary rounded-full active:scale-95 transition-all duration-200" data-i18n="common.cancel">Cancel</button>
+            <button id="save-edit-room-code-btn" class="px-5 py-2 btn-primary rounded-full active:scale-95 transition-all duration-200" data-i18n="common.saveChanges">Save Changes</button>
         </div>
     </div>
 </div>
@@ -879,11 +880,15 @@
 </div>
 <div id="edit-display-name-modal" class="smooth-modal fixed inset-0 flex items-center justify-center p-4 z-50 modal-backdrop">
     <div class="modal-container rounded-xl shadow-2xl p-6 w-full max-w-md">
-        <h2 class="text-2xl font-bold mb-6 text-center" data-i18n="tracker.changeName">Change Display Name</h2>
+        <h2 class="text-2xl font-bold mb-6 text-center" data-i18n="tracker.changeName">Change Name</h2>
         <div class="space-y-4">
             <div>
-                <label for="new-display-name-input" class="block text-sm font-medium mb-1" data-i18n="team.displayName">New Display Name</label>
+                <label for="new-display-name-input" class="block text-sm font-medium mb-1" data-i18n="team.displayName">Your Display Name</label>
                 <input type="text" id="new-display-name-input" class="w-full px-4 py-2.5 text-base rounded-lg shadow-inner focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all" placeholder="How others will see you" data-i18n-placeholder="team.howOthersSeeYou">
+            </div>
+            <div id="team-name-field-group" class="hidden">
+                <label for="new-team-name-input" class="block text-sm font-medium mb-1" data-i18n="team.name">Team Name</label>
+                <input type="text" id="new-team-name-input" class="w-full px-4 py-2.5 text-base rounded-lg shadow-inner focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all" placeholder="Enter team name" data-i18n-placeholder="team.enterName">
             </div>
         </div>
         <div class="flex flex-col-reverse sm:flex-row sm:justify-end mt-6 gap-3">
@@ -894,11 +899,11 @@
 </div>
 <div id="confirm-kick-modal" class="smooth-modal fixed inset-0 flex items-center justify-center p-4 z-50 modal-backdrop">
     <div class="modal-container rounded-xl shadow-2xl p-6 w-full max-w-md">
-        <h2 class="text-2xl font-bold mb-4 text-center" data-i18n="common.areYouSure">Are you sure?</h2>
-        <p id="kick-modal-text" class="mb-6 text-center"></p>
+        <h2 class="text-2xl font-bold mb-4 text-center" data-i18n="team.removeMember">Remove Member</h2>
+        <p id="kick-modal-text" class="mb-6 text-center text-gray-600 dark:text-gray-300"></p>
         <div class="flex flex-col-reverse sm:flex-row sm:justify-end mt-6 gap-3">
             <button id="cancel-kick-btn" class="px-5 py-2 btn-secondary rounded-full active:scale-95 transition-all duration-200" data-i18n="common.cancel">Cancel</button>
-            <button id="confirm-kick-btn" class="px-5 py-2 btn-danger rounded-full active:scale-95 transition-all duration-200" data-i18n="team.confirmKick">Confirm Kick</button>
+            <button id="confirm-kick-btn" class="px-5 py-2 btn-danger rounded-full active:scale-95 transition-all duration-200" data-i18n="common.remove">Remove</button>
         </div>
     </div>
 </div>

@@ -226,6 +226,10 @@ function initUI() {
         newDisplayNameInput: document.getElementById('new-display-name-input'),
         editTeamNameModal: document.getElementById('edit-team-name-modal'),
         newTeamNameInput: document.getElementById('new-team-name-input'),
+        editRoomCodeModal: document.getElementById('edit-room-code-modal'),
+        newRoomCodeInput: document.getElementById('new-room-code-input'),
+        cancelEditRoomCodeBtn: document.getElementById('cancel-edit-room-code-btn'),
+        saveEditRoomCodeBtn: document.getElementById('save-edit-room-code-btn'),
         confirmKickModal: document.getElementById('confirm-kick-modal'),
         kickModalText: document.getElementById('kick-modal-text'),
         exitSearchBtn: document.getElementById('exit-search-btn'),
@@ -2075,6 +2079,94 @@ async function editTeamName() {
     }
 }
 
+async function updateTeamRoomCode() {
+    const button = DOM.editRoomCodeModal?.querySelector('#save-edit-room-code-btn') || DOM.saveEditRoomCodeBtn;
+    let newCode = DOM.newRoomCodeInput.value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+
+    if (!newCode || newCode.length < 3 || newCode.length > 20) {
+        showMessage(i18n.t("team.msgRoomCodeInvalid") || "Room code must be between 3 and 20 alphanumeric characters or hyphens.", 'error');
+        return;
+    }
+
+    if (newCode === state.currentTeam) {
+        closeEditRoomCodeModal();
+        return;
+    }
+
+    const currentUser = authService.getCurrentUser();
+    const isSuperAdmin = state.superAdmins.includes(currentUser?.email);
+    const isAdmin = state.teamRole === TEAM_ROLES.ADMIN;
+
+    if (!isAdmin && !isSuperAdmin) {
+        showMessage(i18n.t("team.msgOnlyAdminCanUpdateRoomCode"), 'error');
+        return;
+    }
+
+    setButtonLoadingState(button, true);
+    const oldCode = state.currentTeam;
+
+    try {
+        const newTeamRef = doc(db, COLLECTIONS.TEAMS, newCode);
+        const oldTeamRef = doc(db, COLLECTIONS.TEAMS, oldCode);
+
+        // 1. Check if new code is already taken by another team
+        const newTeamSnap = await getDoc(newTeamRef);
+        if (newTeamSnap.exists()) {
+            throw new Error((i18n.t("team.msgRoomCodeInUse") || "Room code '{code}' is already in use by another team.").replace('{code}', newCode));
+        }
+
+        const oldTeamSnap = await getDoc(oldTeamRef);
+        if (!oldTeamSnap.exists()) {
+            throw new Error("Original team document not found.");
+        }
+
+        const oldTeamData = oldTeamSnap.data();
+        const updatedTeamData = {
+            ...oldTeamData,
+            roomCode: newCode
+        };
+
+        // 2. Create new team document
+        await setDoc(newTeamRef, updatedTeamData);
+
+        // 3. Copy member summaries subcollection
+        const oldSummariesRef = collection(db, COLLECTIONS.TEAMS, oldCode, COLLECTIONS.MEMBER_SUMMARIES);
+        const summariesSnap = await getDocs(oldSummariesRef);
+        for (const summaryDoc of summariesSnap.docs) {
+            const newSummaryRef = doc(db, COLLECTIONS.TEAMS, newCode, COLLECTIONS.MEMBER_SUMMARIES, summaryDoc.id);
+            await setDoc(newSummaryRef, summaryDoc.data());
+            await deleteDoc(summaryDoc.ref);
+        }
+
+        // 4. Update teamId for all members in USERS collection
+        const memberIds = Object.keys(oldTeamData.members || {});
+        for (const memberId of memberIds) {
+            const userRef = doc(db, COLLECTIONS.USERS, memberId);
+            await updateDoc(userRef, { teamId: newCode });
+        }
+
+        // 5. Delete old team document
+        await deleteDoc(oldTeamRef);
+
+        // 6. Cleanup old subscription & update state
+        cleanupTeamSubscriptions();
+        setState({ currentTeam: newCode });
+
+        showMessage((i18n.t("team.msgRoomCodeUpdated") || "Room code updated to '{code}'!").replace('{code}', newCode), 'success');
+        closeEditRoomCodeModal();
+
+        // 7. Subscribe to new team & re-render
+        subscribeToTeamData();
+        renderTeamSection();
+
+    } catch (error) {
+        Logger.error('Error updating room code:', error);
+        showMessage(error.message || "Failed to update room code.", 'error');
+    } finally {
+        setButtonLoadingState(button, false);
+    }
+}
+
 async function signInWithEmail(email, password) {
     const button = DOM.emailSigninBtn;
     let hasError = false;
@@ -3594,11 +3686,6 @@ function renderTeamSection() {
                     <h3 class="text-base sm:text-lg font-semibold mb-2 flex items-center justify-center">
                         <i class="fa-solid fa-user-group w-4 h-4 sm:w-5 sm:h-5 me-2 text-blue-600"></i>
                         <span class="truncate">${sanitizeHTML(state.teamName || 'Your Team')}</span>
-                        ${isAdmin ? html`
-                        <button id="open-edit-team-name-btn" class="icon-btn ms-2 text-gray-500 hover:text-blue-600" title="Edit Team Name">
-                            <svg class="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.5L16.732 3.732z"></path></svg>
-                        </button>
-                        ` : ''}
                     </h3>
                     <p class="text-xs sm:text-base text-gray-600 dark:text-gray-400">${isAdmin ? i18n.t('team.youAreAdmin') : i18n.t('team.youAreMember')} • ${memberCount === 1 ? i18n.t('team.memberCount').replace('{count}', memberCount) : i18n.t('team.membersCount').replace('{count}', memberCount)}</p>
                 </div>
@@ -3611,6 +3698,11 @@ function renderTeamSection() {
                             <button id="copy-room-code-btn" class="icon-btn hover:border hover:border-white ms-2" title="${i18n.t('team.copyCode')}">
                                 <i class="fa-regular fa-copy text-white"></i>
                             </button>
+                            ${(isAdmin || isSuperAdmin) ? html`
+                            <button id="open-edit-room-code-btn" class="icon-btn hover:border hover:border-white ms-1" title="${i18n.t('team.editRoomCode') || 'Edit Room Code'}">
+                                <i class="fa-solid fa-pencil text-white text-xs"></i>
+                            </button>
+                            ` : ''}
                         </div>
                     </div>
                     <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 text-center mt-2 sm:mt-3">${i18n.t('team.shareCodeMessage')}</p>
@@ -3718,9 +3810,25 @@ function closeJoinTeamModal() {
 }
 
 function openEditDisplayNameModal() {
-    // Find current user's display name
     const currentMember = state.teamMembers.find(m => m.userId === state.userId);
     DOM.newDisplayNameInput.value = currentMember?.displayName || '';
+
+    const currentUser = authService.getCurrentUser();
+    const isSuperAdmin = state.superAdmins.includes(currentUser?.email);
+    const isAdmin = state.teamRole === TEAM_ROLES.ADMIN;
+
+    const teamNameGroup = document.getElementById('team-name-field-group');
+    if (teamNameGroup) {
+        if (isAdmin || isSuperAdmin) {
+            teamNameGroup.classList.remove('hidden');
+            if (DOM.newTeamNameInput) {
+                DOM.newTeamNameInput.value = state.teamName || '';
+            }
+        } else {
+            teamNameGroup.classList.add('hidden');
+        }
+    }
+
     DOM.editDisplayNameModal.classList.add('visible');
 }
 
@@ -3728,13 +3836,15 @@ function closeEditDisplayNameModal() {
     DOM.editDisplayNameModal.classList.remove('visible');
 }
 
-function openEditTeamNameModal() {
-    DOM.newTeamNameInput.value = state.teamName || '';
-    DOM.editTeamNameModal.classList.add('visible');
+function openEditRoomCodeModal() {
+    if (DOM.newRoomCodeInput) {
+        DOM.newRoomCodeInput.value = state.currentTeam || '';
+    }
+    DOM.editRoomCodeModal?.classList.add('visible');
 }
 
-function closeEditTeamNameModal() {
-    DOM.editTeamNameModal.classList.remove('visible');
+function closeEditRoomCodeModal() {
+    DOM.editRoomCodeModal?.classList.remove('visible');
 }
 
 async function createTeam() {
@@ -3891,18 +4001,29 @@ async function joinTeam() {
 async function editDisplayName() {
     const button = DOM.editDisplayNameModal.querySelector('#save-edit-name-btn');
     const newDisplayName = DOM.newDisplayNameInput.value.trim();
+    const newTeamName = DOM.newTeamNameInput?.value.trim();
 
     if (!newDisplayName) {
         showMessage(i18n.t("team.msgDisplayNameRequired"), 'error');
         return;
     }
 
+    const currentUser = authService.getCurrentUser();
+    const isSuperAdmin = state.superAdmins.includes(currentUser?.email);
+    const isAdmin = state.teamRole === TEAM_ROLES.ADMIN;
+
     setButtonLoadingState(button, true);
     try {
         const teamRef = doc(db, COLLECTIONS.TEAMS, state.currentTeam);
-        await updateDoc(teamRef, {
+        const updateData = {
             [`members.${state.userId}.displayName`]: newDisplayName
-        });
+        };
+
+        if ((isAdmin || isSuperAdmin) && newTeamName && newTeamName !== state.teamName) {
+            updateData.name = newTeamName;
+        }
+
+        await updateDoc(teamRef, updateData);
 
         // Also update local summary
         const userRef = doc(db, COLLECTIONS.USERS, state.userId);
@@ -3918,7 +4039,7 @@ async function editDisplayName() {
         showMessage(i18n.t("team.msgDisplayNameUpdated"), 'success');
         closeEditDisplayNameModal();
     } catch (error) {
-        Logger.error('Error updating display name:', error);
+        Logger.error('Error updating name:', error);
         showMessage(i18n.t("team.msgDisplayNameUpdateFailed").replace('{error}', error.message), 'error');
     } finally {
         setButtonLoadingState(button, false);
@@ -3935,7 +4056,7 @@ async function leaveTeam(button) {
 
         const teamSnap = await getDoc(teamRef);
         if (teamSnap.exists() && teamSnap.data().adminId === state.userId) {
-            throw new Error("Admin cannot leave the team, must delete it instead.");
+            throw new Error(i18n.t("team.msgAdminCannotLeave"));
         }
 
         const batch = writeBatch(db);
@@ -3969,8 +4090,11 @@ async function deleteTeam(button) {
         }
 
         const teamData = teamSnap.data();
-        if (teamData.adminId !== state.userId) {
-            throw new Error("Only the team admin can delete the team.");
+        const currentUser = authService.getCurrentUser();
+        const isSuperAdmin = state.superAdmins.includes(currentUser?.email);
+
+        if (teamData.adminId !== state.userId && !isSuperAdmin) {
+            throw new Error(i18n.t("team.msgOnlyAdminCanDelete"));
         }
 
         const members = teamData.members || {};
@@ -4008,17 +4132,17 @@ function copyRoomCode() {
     });
 }
 
-function openKickMemberModal(memberId, memberName) {
-    DOM.kickModalText.innerHTML = i18n.t('team.confirmKickMessage').replace('{name}', sanitizeHTML(memberName));
+function openRemoveMemberModal(memberId, memberName) {
+    DOM.kickModalText.innerHTML = (i18n.t('team.confirmRemoveMessage') || "You are about to remove <strong>{name}</strong> from the team. This action cannot be undone.").replace('{name}', sanitizeHTML(memberName));
     DOM.confirmKickModal.dataset.memberId = memberId;
     DOM.confirmKickModal.classList.add('visible');
 }
 
-function closeKickMemberModal() {
+function closeRemoveMemberModal() {
     DOM.confirmKickModal.classList.remove('visible');
 }
 
-async function kickMember() {
+async function removeMember() {
     const memberId = DOM.confirmKickModal.dataset.memberId;
     if (!memberId || !state.currentTeam) return;
 
@@ -4030,17 +4154,15 @@ async function kickMember() {
         const memberRef = doc(db, COLLECTIONS.USERS, memberId);
         const summaryRef = doc(db, COLLECTIONS.TEAMS, state.currentTeam, COLLECTIONS.MEMBER_SUMMARIES, memberId);
 
-        const teamSnap = await getDoc(teamRef);
-        if (!teamSnap.exists()) {
-            throw new Error("Team not found.");
-        }
+        const currentUser = authService.getCurrentUser();
+        const isSuperAdmin = state.superAdmins.includes(currentUser?.email);
+        const isAdmin = state.teamRole === TEAM_ROLES.ADMIN;
 
-        const teamData = teamSnap.data();
-        if (teamData.adminId !== state.userId) {
-            throw new Error("Only the team admin can kick members.");
+        if (!isAdmin && !isSuperAdmin) {
+            throw new Error(i18n.t("team.msgOnlyAdminCanRemove"));
         }
-        if (memberId === state.userId) {
-            throw new Error("The team admin cannot kick themselves.");
+        if (memberId === state.userId && !isSuperAdmin) {
+            throw new Error(i18n.t("team.msgAdminCannotRemoveSelf"));
         }
 
         const batch = writeBatch(db);
@@ -4055,11 +4177,15 @@ async function kickMember() {
 
         await batch.commit();
 
-        showMessage(i18n.t("team.msgKickSuccess") || "Team member successfully kicked.", 'success');
-        closeKickMemberModal();
+        showMessage(i18n.t("team.msgRemoveSuccess") || "Member removed successfully.", 'success');
+        closeRemoveMemberModal();
+
+        if (DOM.teamDashboardModal?.classList.contains('visible')) {
+            renderTeamDashboard();
+        }
     } catch (error) {
-        Logger.error('Error kicking member:', error);
-        showMessage(i18n.t("team.msgKickFailed").replace('{error}', error.message), 'error');
+        Logger.error('Error removing member:', error);
+        showMessage(i18n.t("team.msgRemoveFailed").replace('{error}', error.message), 'error');
     } finally {
         setButtonLoadingState(button, false);
     }
@@ -4310,9 +4436,10 @@ function renderTeamDashboard() {
                             </svg>
                         </div>
                         ` : ''}
-                        ${(state.teamRole === TEAM_ROLES.ADMIN && !isAdmin) ? `
-                        <button class="kick-member-btn icon-btn text-red-500 hover:text-red-700 dark:text-red-500 dark:hover:text-red-700 me-2" title="Kick Member" data-kick-member-id="${member.userId}" data-kick-member-name="${member.displayName}">
-                            <i class="fa-solid fa-circle-xmark"></i>
+                        ${((state.teamRole === TEAM_ROLES.ADMIN || isSuperAdmin) && member.userId !== state.userId) ? `
+                        <button class="remove-member-btn px-2.5 py-1 text-xs bg-red-100 hover:bg-red-200 dark:bg-red-900/40 dark:hover:bg-red-900/60 text-red-600 dark:text-red-400 rounded-full font-semibold transition-all active:scale-95 flex items-center gap-1 me-2" title="${i18n.t('team.removeMember') || 'Remove Member'}" data-remove-member-id="${member.userId}" data-remove-member-name="${member.displayName}">
+                            <i class="fa-solid fa-user-minus text-xs"></i>
+                            <span>${i18n.t('common.remove') || 'Remove'}</span>
                         </button>
                         ` : ''}
                         <svg class="w-6 h-6 text-gray-500 accordion-arrow transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
@@ -5621,6 +5748,8 @@ function setupEventListeners() {
     document.getElementById('close-team-dashboard-btn')?.addEventListener('click', closeTeamDashboard);
     document.getElementById('cancel-edit-team-name-btn')?.addEventListener('click', closeEditTeamNameModal);
     document.getElementById('save-edit-team-name-btn')?.addEventListener('click', editTeamName);
+    document.getElementById('cancel-edit-room-code-btn')?.addEventListener('click', closeEditRoomCodeModal);
+    document.getElementById('save-edit-room-code-btn')?.addEventListener('click', updateTeamRoomCode);
 
     if (DOM.closeAdminDashboardBtn) {
         DOM.closeAdminDashboardBtn?.addEventListener('click', () => {
@@ -5629,16 +5758,16 @@ function setupEventListeners() {
     }
 
     DOM.teamDashboardContent?.addEventListener('click', (e) => {
-        const kickBtn = e.target.closest('.kick-member-btn');
-        if (kickBtn) {
-            const memberId = kickBtn.dataset.kickMemberId;
-            const memberName = kickBtn.dataset.kickMemberName;
-            openKickMemberModal(memberId, memberName);
+        const removeBtn = e.target.closest('.remove-member-btn') || e.target.closest('.kick-member-btn');
+        if (removeBtn) {
+            const memberId = removeBtn.dataset.removeMemberId || removeBtn.dataset.kickMemberId;
+            const memberName = removeBtn.dataset.removeMemberName || removeBtn.dataset.kickMemberName;
+            openRemoveMemberModal(memberId, memberName);
         }
     });
 
-    document.getElementById('cancel-kick-btn')?.addEventListener('click', closeKickMemberModal);
-    document.getElementById('confirm-kick-btn')?.addEventListener('click', kickMember);
+    document.getElementById('cancel-kick-btn')?.addEventListener('click', closeRemoveMemberModal);
+    document.getElementById('confirm-kick-btn')?.addEventListener('click', removeMember);
 
     // Delegated event listener for the team section
     DOM.teamSection?.addEventListener('click', (e) => {
@@ -5675,6 +5804,7 @@ function setupEventListeners() {
             case 'team-dashboard-btn': openTeamDashboard(); break;
             case 'edit-display-name-btn': openEditDisplayNameModal(); break;
             case 'open-edit-team-name-btn': openEditTeamNameModal(); break;
+            case 'open-edit-room-code-btn': openEditRoomCodeModal(); break;
             case 'copy-room-code-btn': copyRoomCode(); break;
             case 'leave-team-btn':
                 handleDoubleClick('leaveTeam', 'team.confirmLeave', (btn) => {
