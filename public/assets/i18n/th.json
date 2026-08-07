@@ -185,8 +185,7 @@
     "days": "วัน",
     "applyToAllYears": "นำไปใช้กับทุกปี",
     "selectMore": "เลือกเพิ่มเติม",
-    "deleteLeaveEntry": "ลบออก",
-    "cancelSelection": "ยกเลิก"
+    "deleteLeaveEntry": "ลบออก"
   },
   "search": {
     "placeholder": "ค้นหา...",

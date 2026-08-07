@@ -185,8 +185,7 @@
     "days": "天",
     "applyToAllYears": "应用于所有年份",
     "selectMore": "选择更多",
-    "deleteLeaveEntry": "删除休假",
-    "cancelSelection": "取消"
+    "deleteLeaveEntry": "删除休假"
   },
   "search": {
     "placeholder": "搜索...",

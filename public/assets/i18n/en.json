@@ -122,7 +122,6 @@
     "closeAdminDashboard": "Close admin dashboard"
   },
   "tracker": {
-    "cancelSelection": "Cancel",
     "howToLog": "How to Log Leave",
     "addLeaveType": "Add/Edit Leave Types",
     "dailyNote": "Note",

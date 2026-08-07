@@ -185,8 +185,7 @@
     "days": "일",
     "applyToAllYears": "모든 연도에 적용",
     "selectMore": "더 선택",
-    "deleteLeaveEntry": "휴가 삭제",
-    "cancelSelection": "취소"
+    "deleteLeaveEntry": "휴가 삭제"
   },
   "search": {
     "placeholder": "활동, 메모 검색...",

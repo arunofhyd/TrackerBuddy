@@ -185,8 +185,7 @@
     "days": "dagen",
     "applyToAllYears": "Toepassen op alle jaren",
     "selectMore": "Selecteer meer",
-    "deleteLeaveEntry": "Verlof verwijderen",
-    "cancelSelection": "Annuleren"
+    "deleteLeaveEntry": "Verlof verwijderen"
   },
   "search": {
     "placeholder": "Zoek activiteiten, notities...",

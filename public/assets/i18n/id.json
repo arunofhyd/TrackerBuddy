@@ -185,8 +185,7 @@
     "days": "hari",
     "applyToAllYears": "Terapkan untuk semua tahun",
     "selectMore": "Pilih Lebih Banyak",
-    "deleteLeaveEntry": "Hapus Cuti",
-    "cancelSelection": "Membatalkan"
+    "deleteLeaveEntry": "Hapus Cuti"
   },
   "search": {
     "placeholder": "Cari aktivitas, catatan...",

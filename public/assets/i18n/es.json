@@ -185,8 +185,7 @@
     "days": "días",
     "applyToAllYears": "Aplicar a todos los años",
     "selectMore": "Seleccionar más",
-    "deleteLeaveEntry": "Eliminar salir",
-    "cancelSelection": "Cancelar"
+    "deleteLeaveEntry": "Eliminar salir"
   },
   "search": {
     "placeholder": "Buscar...",

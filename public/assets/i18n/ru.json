@@ -185,8 +185,7 @@
     "days": "дн.",
     "applyToAllYears": "Применить ко всем годам",
     "selectMore": "Выбрать еще",
-    "deleteLeaveEntry": "Удалить отпуск",
-    "cancelSelection": "Отмена"
+    "deleteLeaveEntry": "Удалить отпуск"
   },
   "search": {
     "placeholder": "Поиск...",
