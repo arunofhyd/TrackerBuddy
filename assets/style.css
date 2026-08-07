@@ -1077,3 +1077,17 @@ body.dark .tog-bonus-input { color: #eab308 !important; } /* text-yellow-500 */
     animation: tbBounceTooltip 1.5s infinite ease-in-out;
 }
 
+/* Selected Leave Pill Glow */
+@keyframes pillGlowPulse {
+    0%, 100% {
+        box-shadow: 0 0 8px 2px var(--pill-glow-color, rgba(59, 130, 246, 0.6)), 0 0 0 2px var(--pill-glow-color, rgba(59, 130, 246, 0.9));
+    }
+    50% {
+        box-shadow: 0 0 18px 5px var(--pill-glow-color, rgba(59, 130, 246, 0.85)), 0 0 0 3px var(--pill-glow-color, rgba(59, 130, 246, 1));
+    }
+}
+
+.selected-pill-glow {
+    animation: pillGlowPulse 2s infinite ease-in-out !important;
+}
+

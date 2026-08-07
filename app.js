@@ -431,6 +431,7 @@ function switchView(viewToShow, viewToHide, callback) {
 
 async function handleUserLogin(user) {
     localStorage.setItem(LOCAL_STORAGE_KEYS.SESSION_MODE, 'online');
+    sessionStorage.setItem('tb_just_logged_in', 'true');
     if (state.unsubscribeFromFirestore) {
         state.unsubscribeFromFirestore();
     }
@@ -2838,11 +2839,11 @@ function renderLeavePills() {
 
     const pills = visibleLeaveTypes.map(lt => {
         const isSelected = state.selectedLeaveTypeId === lt.id;
-        const classes = `flex-shrink-0 truncate max-w-40 px-3 py-1.5 rounded-full text-sm font-semibold text-white shadow transition-transform transform hover:scale-105 ${isSelected ? 'ring-2 ring-offset-1 ring-blue-400 scale-105' : ''}`;
+        const classes = `flex-shrink-0 truncate max-w-40 px-3 py-1.5 rounded-full text-sm font-semibold text-white shadow transition-all transform hover:scale-105 ${isSelected ? 'selected-pill-glow scale-105' : ''}`;
 
         return html`
         <button class="${classes}"
-                style="background-color: ${lt.color};"
+                style="background-color: ${lt.color}; --pill-glow-color: ${lt.color};"
                 data-id="${lt.id}">
             ${lt.name}
         </button>`;
@@ -6661,10 +6662,13 @@ function triggerLeaveTrackerOnboarding() {
             DOM.plusTooltip.classList.remove('hidden');
         }
     } else {
-        // Follow-up logins / reloads / another device: Non-persistent (disappears after 5 seconds, once per session)
-        if (hasShownFollowupTooltipThisSession) return;
+        // Follow-up logins (new device / logging in after logout): Non-persistent (disappears after 5 seconds)
+        // MUST NOT show on plain page reload / refresh
+        const isFreshLogin = sessionStorage.getItem('tb_just_logged_in') === 'true';
+        if (!isFreshLogin) return;
 
-        hasShownFollowupTooltipThisSession = true;
+        sessionStorage.removeItem('tb_just_logged_in');
+
         if (DOM.addLeaveTypeBtn) {
             DOM.addLeaveTypeBtn.classList.add('onboarding-pulse');
         }
