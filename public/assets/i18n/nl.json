@@ -279,7 +279,8 @@
     "msgOnlyAdminCanDelete": "Alleen de teambeheerder heeft toestemming om het team te verwijderen.",
     "msgOnlyAdminCanRemove": "Alleen de teambeheerder heeft toestemming om leden te verwijderen.",
     "msgAdminCannotRemoveSelf": "Als teambeheerder kun je jezelf niet uit het team verwijderen.",
-    "msgOnlyAdminCanUpdateRoomCode": "Alleen teambeheerders of superbeheerders hebben toestemming om de kamercode bij te werken."
+    "msgOnlyAdminCanUpdateRoomCode": "Alleen teambeheerders of superbeheerders hebben toestemming om de kamercode bij te werken.",
+    "teamMembersHeader": "Teamleden - {count}"
   },
   "pro": {
     "setDuration": "Pro-duur instellen",

@@ -279,7 +279,8 @@
     "msgOnlyAdminCanDelete": "Hanya admin tim yang mempunyai izin untuk menghapus tim.",
     "msgOnlyAdminCanRemove": "Hanya admin tim yang memiliki izin untuk menghapus anggota.",
     "msgAdminCannotRemoveSelf": "Sebagai admin tim, Anda tidak dapat mengeluarkan diri Anda dari tim.",
-    "msgOnlyAdminCanUpdateRoomCode": "Hanya admin tim atau admin super yang memiliki izin untuk memperbarui kode ruangan."
+    "msgOnlyAdminCanUpdateRoomCode": "Hanya admin tim atau admin super yang memiliki izin untuk memperbarui kode ruangan.",
+    "teamMembersHeader": "Anggota Tim - {count}"
   },
   "pro": {
     "setDuration": "Atur Durasi Pro",

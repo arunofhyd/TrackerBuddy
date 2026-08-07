@@ -279,7 +279,8 @@
     "msgOnlyAdminCanDelete": "Sólo el administrador del equipo tiene permiso para eliminar el equipo.",
     "msgOnlyAdminCanRemove": "Sólo el administrador del equipo tiene permiso para eliminar miembros.",
     "msgAdminCannotRemoveSelf": "Como administrador del equipo, no puedes eliminarte del equipo.",
-    "msgOnlyAdminCanUpdateRoomCode": "Solo los administradores del equipo o los superadministradores tienen permiso para actualizar el código de la sala."
+    "msgOnlyAdminCanUpdateRoomCode": "Solo los administradores del equipo o los superadministradores tienen permiso para actualizar el código de la sala.",
+    "teamMembersHeader": "Miembros del equipo: {count}"
   },
   "pro": {
     "setDuration": "Duración Pro",

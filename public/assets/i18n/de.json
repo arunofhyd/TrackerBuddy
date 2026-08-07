@@ -279,7 +279,8 @@
     "msgOnlyAdminCanDelete": "Nur der Teamadministrator hat die Berechtigung, das Team zu löschen.",
     "msgOnlyAdminCanRemove": "Nur der Teamadministrator hat die Berechtigung, Mitglieder zu entfernen.",
     "msgAdminCannotRemoveSelf": "Als Teamadministrator können Sie sich nicht selbst aus dem Team entfernen.",
-    "msgOnlyAdminCanUpdateRoomCode": "Nur Teamadministratoren oder Superadministratoren haben die Berechtigung, den Raumcode zu aktualisieren."
+    "msgOnlyAdminCanUpdateRoomCode": "Nur Teamadministratoren oder Superadministratoren haben die Berechtigung, den Raumcode zu aktualisieren.",
+    "teamMembersHeader": "Teammitglieder – {count}"
   },
   "pro": {
     "setDuration": "Pro-Dauer festlegen",

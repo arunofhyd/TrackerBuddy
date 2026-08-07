@@ -279,7 +279,8 @@
     "msgOnlyAdminCanDelete": "مسؤول الفريق فقط لديه الإذن بحذف الفريق.",
     "msgOnlyAdminCanRemove": "مسؤول الفريق فقط لديه الإذن بإزالة الأعضاء.",
     "msgAdminCannotRemoveSelf": "باعتبارك مسؤول الفريق، لا يمكنك إزالة نفسك من الفريق.",
-    "msgOnlyAdminCanUpdateRoomCode": "فقط مشرفو الفريق أو المشرفون المتميزون لديهم الإذن لتحديث رمز الغرفة."
+    "msgOnlyAdminCanUpdateRoomCode": "فقط مشرفو الفريق أو المشرفون المتميزون لديهم الإذن لتحديث رمز الغرفة.",
+    "teamMembersHeader": "أعضاء الفريق - {count}"
   },
   "pro": {
     "setDuration": "تعيين مدة Pro",

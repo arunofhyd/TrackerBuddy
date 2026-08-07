@@ -279,7 +279,8 @@
     "msgOnlyAdminCanDelete": "チーム管理者のみがチームを削除する権限を持っています。",
     "msgOnlyAdminCanRemove": "チーム管理者のみがメンバーを削除する権限を持っています。",
     "msgAdminCannotRemoveSelf": "チーム管理者は、自分をチームから削除することはできません。",
-    "msgOnlyAdminCanUpdateRoomCode": "チーム管理者またはスーパー管理者のみがルームコードを更新する権限を持っています。"
+    "msgOnlyAdminCanUpdateRoomCode": "チーム管理者またはスーパー管理者のみがルームコードを更新する権限を持っています。",
+    "teamMembersHeader": "チームメンバー - {count}"
   },
   "pro": {
     "setDuration": "Pro期間設定",

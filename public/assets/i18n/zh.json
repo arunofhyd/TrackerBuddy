@@ -279,7 +279,8 @@
     "msgOnlyAdminCanDelete": "只有团队管理员有权限删除团队。",
     "msgOnlyAdminCanRemove": "只有团队管理员有权删除成员。",
     "msgAdminCannotRemoveSelf": "作为团队管理员，您无法将自己从团队中删除。",
-    "msgOnlyAdminCanUpdateRoomCode": "只有团队管理员或超级管理员才有权限更新房间代码。"
+    "msgOnlyAdminCanUpdateRoomCode": "只有团队管理员或超级管理员才有权限更新房间代码。",
+    "teamMembersHeader": "团队成员 - {count}"
   },
   "pro": {
     "setDuration": "Pro 有效期",

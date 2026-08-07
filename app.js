@@ -4230,12 +4230,15 @@ function renderTeamDashboard() {
         summary: state.teamMembersData[member.userId] || {}
     }));
 
-    const admin = combinedMembers.find(m => m.role === TEAM_ROLES.ADMIN);
-    const members = combinedMembers.filter(m => m.role !== TEAM_ROLES.ADMIN);
-    const sortedMembers = [
-        ...(admin ? [admin] : []),
-        ...members.sort((a, b) => a.displayName.localeCompare(b.displayName))
-    ];
+    // Sort all team members alphabetically A-Z by display name
+    const sortedMembers = [...combinedMembers].sort((a, b) =>
+        (a.displayName || '').localeCompare(b.displayName || '', undefined, { sensitivity: 'base' })
+    );
+
+    const currentUser = authService.getCurrentUser();
+    const isSuperAdmin = state.superAdmins.includes(currentUser?.email);
+    const isUserAdmin = state.teamRole === TEAM_ROLES.ADMIN;
+    const canViewDetails = isUserAdmin || isSuperAdmin;
 
     const dashboardYear = state.currentMonth.getFullYear().toString();
 
@@ -4346,7 +4349,7 @@ function renderTeamDashboard() {
 
     const headerDateText = state.teamDashboardStartDate.toLocaleDateString(i18n.currentLang, { month: 'long', year: 'numeric' });
 
-    const calendarHTML = `
+    const calendarHTML = canViewDetails ? `
         <div class="mb-6">
             <div class="flex flex-col md:flex-row justify-between items-center mb-4 gap-4">
                 <div class="flex items-center w-full md:w-auto justify-between md:justify-start gap-2 sm:gap-4">
@@ -4375,12 +4378,38 @@ function renderTeamDashboard() {
                 <!-- Details injected here -->
             </div>
         </div>
-    `;
+    ` : '';
 
 
     const membersHTML = sortedMembers.map(member => {
-        const balances = member.summary.yearlyLeaveBalances ? (member.summary.yearlyLeaveBalances[dashboardYear] || {}) : {};
+        const balances = member.summary?.yearlyLeaveBalances ? (member.summary.yearlyLeaveBalances[dashboardYear] || {}) : {};
         const isAdmin = member.role === TEAM_ROLES.ADMIN;
+        const displayName = member.displayName || member.name || 'Member';
+        const initial = (displayName.charAt(0) || 'M').toUpperCase();
+
+        // If user is regular member (not Admin/SuperAdmin), show ONLY name & role with Golden Star Icon for admins. No leave balances or details.
+        if (!canViewDetails) {
+            return `
+                <div class="team-member-card bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-100 dark:border-gray-700 p-3 sm:p-4 flex items-center justify-between">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-white font-bold text-base sm:text-lg flex-shrink-0">
+                            ${initial}
+                        </div>
+                        <div class="ms-3">
+                            <h4 class="font-bold text-base sm:text-lg text-gray-800 dark:text-gray-100">${sanitizeHTML(displayName)}</h4>
+                            <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400">${isAdmin ? i18n.t('team.roleAdmin') : i18n.t('team.roleMember')}</p>
+                        </div>
+                    </div>
+                    ${isAdmin ? `
+                    <div class="w-7 h-7 bg-yellow-100 dark:bg-yellow-900/50 border border-yellow-300 dark:border-yellow-600 rounded-full flex items-center justify-center shadow-sm" title="${i18n.t('team.roleAdmin')}">
+                        <svg class="w-4 h-4 text-yellow-600 dark:text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                        </svg>
+                    </div>
+                    ` : ''}
+                </div>
+            `;
+        }
 
         const leaveTypesHTML = Object.values(balances).length > 0
             ? '<div class="leave-stat-grid">' + Object.values(balances).map(balance => {
@@ -4421,10 +4450,10 @@ function renderTeamDashboard() {
                 <summary class="flex items-center justify-between p-3 sm:p-6 cursor-pointer">
                     <div class="flex items-center">
                         <div class="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-white font-bold text-base sm:text-lg flex-shrink-0">
-                            ${member.displayName.charAt(0).toUpperCase()}
+                            ${initial}
                         </div>
                         <div class="ms-3">
-                            <h4 class="font-bold text-base sm:text-lg">${sanitizeHTML(member.displayName)}</h4>
+                            <h4 class="font-bold text-base sm:text-lg">${sanitizeHTML(displayName)}</h4>
                             <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400" data-i18n="${isAdmin ? 'teamAdmin' : 'member'}">${isAdmin ? i18n.t('team.roleAdmin') : i18n.t('team.roleMember')}</p>
                         </div>
                     </div>
@@ -4437,8 +4466,8 @@ function renderTeamDashboard() {
                         </div>
                         ` : ''}
                         ${((state.teamRole === TEAM_ROLES.ADMIN || isSuperAdmin) && member.userId !== state.userId) ? `
-                        <button class="remove-member-btn px-2.5 py-1 text-xs bg-red-100 hover:bg-red-200 dark:bg-red-900/40 dark:hover:bg-red-900/60 text-red-600 dark:text-red-400 rounded-full font-semibold transition-all active:scale-95 flex items-center gap-1 me-2" title="${i18n.t('team.removeMember') || 'Remove Member'}" data-remove-member-id="${member.userId}" data-remove-member-name="${member.displayName}">
-                            <i class="fa-solid fa-user-minus text-xs"></i>
+                        <button class="remove-member-btn px-3 py-1.5 text-xs font-semibold bg-red-100 hover:bg-red-200 dark:bg-red-900/50 dark:hover:bg-red-900/70 text-red-600 dark:text-red-300 rounded-full transition-all active:scale-95 flex items-center gap-1.5 me-2 whitespace-nowrap flex-shrink-0 shadow-sm" title="${i18n.t('team.removeMember') || 'Remove Member'}" data-remove-member-id="${member.userId}" data-remove-member-name="${displayName}">
+                            <i class="fa-solid fa-circle-xmark text-xs"></i>
                             <span>${i18n.t('common.remove') || 'Remove'}</span>
                         </button>
                         ` : ''}
@@ -4464,9 +4493,11 @@ function renderTeamDashboard() {
         `;
     }).join('');
 
+    const headerTitleText = (i18n.t('team.teamMembersHeader') || 'Team Members - {count}').replace('{count}', sortedMembers.length);
+
     DOM.teamDashboardContent.innerHTML = `
         ${calendarHTML}
-        <h3 class="text-xl font-bold mb-4" data-i18n="team.members">Team Members</h3>
+        <h3 class="text-xl font-bold mb-4">${headerTitleText}</h3>
         <div class="space-y-3">
             ${membersHTML}
         </div>

@@ -279,7 +279,8 @@
     "msgOnlyAdminCanDelete": "टीम को हटाने की अनुमति केवल टीम एडमिन के पास है।",
     "msgOnlyAdminCanRemove": "सदस्यों को हटाने की अनुमति केवल टीम व्यवस्थापक के पास है।",
     "msgAdminCannotRemoveSelf": "टीम व्यवस्थापक के रूप में, आप स्वयं को टीम से नहीं हटा सकते।",
-    "msgOnlyAdminCanUpdateRoomCode": "केवल टीम एडमिन या सुपर एडमिन को ही रूम कोड अपडेट करने की अनुमति है।"
+    "msgOnlyAdminCanUpdateRoomCode": "केवल टीम एडमिन या सुपर एडमिन को ही रूम कोड अपडेट करने की अनुमति है।",
+    "teamMembersHeader": "टीम के सदस्य - {गिनती}"
   },
   "pro": {
     "setDuration": "प्रो अवधि निर्धारित करें",

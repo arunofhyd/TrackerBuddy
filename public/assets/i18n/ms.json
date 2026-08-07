@@ -279,7 +279,8 @@
     "msgOnlyAdminCanDelete": "Hanya pentadbir pasukan mempunyai kebenaran untuk memadamkan pasukan.",
     "msgOnlyAdminCanRemove": "Hanya pentadbir pasukan mempunyai kebenaran untuk mengalih keluar ahli.",
     "msgAdminCannotRemoveSelf": "Sebagai pentadbir pasukan, anda tidak boleh mengalih keluar diri anda daripada pasukan.",
-    "msgOnlyAdminCanUpdateRoomCode": "Hanya pentadbir pasukan atau pentadbir super mempunyai kebenaran untuk mengemas kini kod bilik."
+    "msgOnlyAdminCanUpdateRoomCode": "Hanya pentadbir pasukan atau pentadbir super mempunyai kebenaran untuk mengemas kini kod bilik.",
+    "teamMembersHeader": "Ahli Pasukan - {count}"
   },
   "pro": {
     "setDuration": "Tempoh Pro",

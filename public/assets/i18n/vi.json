@@ -279,7 +279,8 @@
     "msgOnlyAdminCanDelete": "Chỉ quản trị viên nhóm mới có quyền xóa nhóm.",
     "msgOnlyAdminCanRemove": "Chỉ quản trị viên nhóm mới có quyền xóa thành viên.",
     "msgAdminCannotRemoveSelf": "Với tư cách là quản trị viên nhóm, bạn không thể xóa mình khỏi nhóm.",
-    "msgOnlyAdminCanUpdateRoomCode": "Chỉ quản trị viên nhóm hoặc quản trị viên cấp cao mới có quyền cập nhật mã phòng."
+    "msgOnlyAdminCanUpdateRoomCode": "Chỉ quản trị viên nhóm hoặc quản trị viên cấp cao mới có quyền cập nhật mã phòng.",
+    "teamMembersHeader": "Thành viên nhóm - {count}"
   },
   "pro": {
     "setDuration": "Hạn Pro",

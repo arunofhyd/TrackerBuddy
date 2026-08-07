@@ -279,7 +279,8 @@
     "msgOnlyAdminCanDelete": "Tylko administrator zespołu ma uprawnienia do usunięcia zespołu.",
     "msgOnlyAdminCanRemove": "Tylko administrator zespołu ma uprawnienia do usuwania członków.",
     "msgAdminCannotRemoveSelf": "Jako administrator zespołu nie możesz usunąć się z zespołu.",
-    "msgOnlyAdminCanUpdateRoomCode": "Tylko administratorzy zespołu lub superadministratorzy mają uprawnienia do aktualizowania kodu pokoju."
+    "msgOnlyAdminCanUpdateRoomCode": "Tylko administratorzy zespołu lub superadministratorzy mają uprawnienia do aktualizowania kodu pokoju.",
+    "teamMembersHeader": "Członkowie zespołu – {count}"
   },
   "pro": {
     "setDuration": "Ustaw czas trwania Pro",

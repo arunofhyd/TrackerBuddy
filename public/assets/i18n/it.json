@@ -279,7 +279,8 @@
     "msgOnlyAdminCanDelete": "Solo l'amministratore del team ha l'autorizzazione per eliminare il team.",
     "msgOnlyAdminCanRemove": "Solo l'amministratore del team ha l'autorizzazione per rimuovere i membri.",
     "msgAdminCannotRemoveSelf": "In qualità di amministratore del team, non puoi rimuoverti dal team.",
-    "msgOnlyAdminCanUpdateRoomCode": "Solo gli amministratori del team o i super amministratori hanno l'autorizzazione per aggiornare il codice della stanza."
+    "msgOnlyAdminCanUpdateRoomCode": "Solo gli amministratori del team o i super amministratori hanno l'autorizzazione per aggiornare il codice della stanza.",
+    "teamMembersHeader": "Membri del team - {count}"
   },
   "pro": {
     "setDuration": "Durata Pro",

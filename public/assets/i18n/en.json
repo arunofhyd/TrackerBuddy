@@ -234,6 +234,7 @@
     "youAreMember": "You are a Member",
     "memberCount": "{count} Member",
     "membersCount": "{count} Members",
+    "teamMembersHeader": "Team Members - {count}",
     "editRoomCode": "Edit Room Code",
     "editRoomCodeDesc": "Enter a new unique custom room code for your team (3-20 characters).",
     "newRoomCode": "New Room Code",
