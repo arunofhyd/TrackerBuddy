@@ -5223,6 +5223,7 @@ function setupEventListeners() {
 
     DOM.cancelSelectionBtn?.addEventListener('click', () => {
         setState({ selectedLeaveTypeId: null, leaveSelection: new Set() });
+        renderLeavePills();
         renderCalendar();
         renderActionButtons();
     });
