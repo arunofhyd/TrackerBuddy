@@ -5640,13 +5640,16 @@ async function confirmTimeSlots() {
         state.pendingConfirmCallback = async () => {
             const selectedDateKeys = Array.from(state.leaveSelection);
             const currentYear = state.currentMonth.getFullYear();
-            const updatedYearlyData = JSON.parse(JSON.stringify(state.yearlyData));
+            const updatedYearlyData = JSON.parse(JSON.stringify(state.yearlyData || {}));
+            const timestamp = Date.now();
+            const partialUpdate = { lastUpdated: timestamp };
 
             let deletedAny = false;
             selectedDateKeys.forEach(dateKey => {
                 const year = parseInt(dateKey.split('-')[0], 10);
-                if (updatedYearlyData[year] && updatedYearlyData[year].activities && updatedYearlyData[year].activities[dateKey] && updatedYearlyData[year].activities[dateKey].leave) {
+                if (updatedYearlyData[year]?.activities?.[dateKey]?.leave) {
                     delete updatedYearlyData[year].activities[dateKey].leave;
+                    partialUpdate[`yearlyData.${year}.activities.${dateKey}.leave`] = deleteField();
                     deletedAny = true;
                 }
             });
@@ -5660,21 +5663,19 @@ async function confirmTimeSlots() {
                 });
 
                 try {
-                    const timestamp = Date.now();
                     state.lastUpdated = timestamp;
-                    await persistData({ yearlyData: updatedYearlyData, leaveTypes: state.leaveTypes, lastUpdated: timestamp });
+                    await persistData({ yearlyData: updatedYearlyData, leaveTypes: state.leaveTypes, lastUpdated: timestamp }, partialUpdate);
                     triggerTeamSync();
-                    showMessage(i18n.t("tracker.msgLeaveEntryDeleted") || "Leave entries deleted successfully", 'success');
+                    showMessage(i18n.t("tracker.msgLeaveEntryDeleted") || "Selected leaves deleted successfully.", 'success');
                 } catch (error) {
                     Logger.error("Failed to delete leaves from selection:", error);
-                    showMessage(i18n.t("messages.deleteSaveError"), "error");
+                    showMessage(i18n.t("messages.deleteSaveError") || "Error saving deletion.", "error");
                 }
             } else {
                 state.leaveSelection.clear();
             }
 
-            renderCalendar();
-            renderActionButtons();
+            updateView();
         };
 
         if (DOM.resetModalText) {
