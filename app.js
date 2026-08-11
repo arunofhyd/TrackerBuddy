@@ -852,8 +852,9 @@ function renderDailyActivities() {
         }
 
         const hasStoredActivities = Object.keys(dailyActivitiesMap).filter(key => key !== '_userCleared' && key !== 'note' && key !== 'leave').length > 0;
+        const hasCustomText = hasStoredActivities && Object.keys(dailyActivitiesMap).some(key => key !== '_userCleared' && key !== 'note' && key !== 'leave' && typeof dailyActivitiesMap[key]?.text === 'string' && dailyActivitiesMap[key].text.trim() !== '');
 
-        if (hasStoredActivities) {
+        if (hasCustomText) {
             dailyActivitiesArray = Object.keys(dailyActivitiesMap)
                 .filter(timeKey => timeKey !== '_userCleared' && timeKey !== 'note' && timeKey !== 'leave')
                 .map(timeKey => {
@@ -5460,8 +5461,8 @@ async function confirmTimeSlots() {
 
     const currentYearActivities = updatedYearlyData[currentYear].activities;
 
-    // Helper to generate new hourly slots for a day while preserving existing note/leave/custom text
-    const generateSlotsForDay = (dayObj = {}) => {
+    // Helper to generate fresh new hourly slots for an untouched day (clearing old slots outside range)
+    const generateFreshSlotsForDay = (dayObj = {}) => {
         const newDay = {};
         if (dayObj.note) newDay.note = dayObj.note;
         if (dayObj.leave) newDay.leave = dayObj.leave;
@@ -5470,25 +5471,29 @@ async function confirmTimeSlots() {
         let orderCounter = 0;
         for (let h = startHour; h < endHour; h++) {
             const timeKey = `${String(h).padStart(2, '0')}:00-${String(h + 1).padStart(2, '0')}:00`;
-            const existingText = dayObj[timeKey]?.text || '';
-            newDay[timeKey] = { text: existingText, order: orderCounter++ };
+            newDay[timeKey] = { text: '', order: orderCounter++ };
         }
         return newDay;
     };
 
-    // Update the currently selected date explicitly
-    const selectedDateKey = getYYYYMMDD(state.selectedDate);
-    currentYearActivities[selectedDateKey] = generateSlotsForDay(currentYearActivities[selectedDateKey]);
+    const hasCustomText = (dayObj) => {
+        if (!dayObj) return false;
+        return Object.keys(dayObj).some(key => key !== '_userCleared' && key !== 'note' && key !== 'leave' && typeof dayObj[key]?.text === 'string' && dayObj[key].text.trim() !== '');
+    };
 
-    // Update all existing days in currentYearActivities unless the day has custom typed activity text
+    // Update currently selected date ONLY IF it has no custom typed text
+    const selectedDateKey = getYYYYMMDD(state.selectedDate);
+    if (!hasCustomText(currentYearActivities[selectedDateKey])) {
+        currentYearActivities[selectedDateKey] = generateFreshSlotsForDay(currentYearActivities[selectedDateKey]);
+    }
+
+    // Update all other days in currentYearActivities ONLY IF they have no custom typed text and are not _userCleared
     Object.keys(currentYearActivities).forEach(dateKey => {
         const dayObj = currentYearActivities[dateKey];
         if (!dayObj) return;
 
-        const hasCustomText = Object.keys(dayObj).some(key => key !== '_userCleared' && key !== 'note' && key !== 'leave' && typeof dayObj[key]?.text === 'string' && dayObj[key].text.trim() !== '');
-
-        if (!hasCustomText && !dayObj._userCleared) {
-            currentYearActivities[dateKey] = generateSlotsForDay(dayObj);
+        if (!hasCustomText(dayObj) && !dayObj._userCleared) {
+            currentYearActivities[dateKey] = generateFreshSlotsForDay(dayObj);
         }
     });
 
