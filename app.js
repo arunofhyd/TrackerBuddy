@@ -1629,14 +1629,30 @@ async function performTrackerReset() {
 async function updateActivityOrder() {
     const dateKey = getYYYYMMDD(state.selectedDate);
     const year = state.selectedDate.getFullYear();
-    const updatedYearlyData = JSON.parse(JSON.stringify(state.yearlyData));
+    const updatedYearlyData = JSON.parse(JSON.stringify(state.yearlyData || {}));
 
-    if (!updatedYearlyData[year] || !updatedYearlyData[year].activities[dateKey]) {
-        return;
+    if (!updatedYearlyData[year]) {
+        updatedYearlyData[year] = { activities: {}, leaveOverrides: {} };
+    }
+    if (!updatedYearlyData[year].activities) {
+        updatedYearlyData[year].activities = {};
     }
 
-    const dayData = updatedYearlyData[year].activities[dateKey];
-    const orderedTimeKeys = Array.from(DOM.dailyActivityTableBody.children).map(row => row.dataset.time);
+    let dayData = updatedYearlyData[year].activities[dateKey];
+
+    // If dayData doesn't exist or has no stored activities, populate default slots first if weekday
+    const hasStored = dayData && Object.keys(dayData).filter(key => key !== '_userCleared' && key !== 'note' && key !== 'leave').length > 0;
+    if (!hasStored && (!dayData || dayData._userCleared !== true) && state.selectedDate.getDay() !== 0) {
+        dayData = dayData ? { ...dayData } : {};
+        for (let h = 8; h <= 17; h++) {
+            const timeKey = `${String(h).padStart(2, '0')}:00-${String(h + 1).padStart(2, '0')}:00`;
+            if (!dayData[timeKey]) dayData[timeKey] = { text: "", order: h - 8 };
+        }
+    } else if (!dayData) {
+        dayData = {};
+    }
+
+    const orderedTimeKeys = Array.from(DOM.dailyActivityTableBody.children).map(row => row.dataset.time).filter(Boolean);
     const newDayData = {};
 
     if (dayData.note) newDayData.note = dayData.note;
@@ -2384,19 +2400,19 @@ function handleInlineEditClick(event) {
 
 function handleInlineEditBlur(event) {
     const target = event.currentTarget;
-    if (state.editingInlineTimeKey === target.dataset.time) {
+    const timeKey = target.dataset.time;
+    if (state.editingInlineTimeKey === timeKey) {
+        setState({ editingInlineTimeKey: null });
         if (target.classList.contains('time-editable')) {
-            const oldTimeKey = state.editingInlineTimeKey;
             const newTimeKey = target.innerText.trim();
 
             // Only save if the time value has actually changed
-            if (oldTimeKey !== newTimeKey) {
-                saveData({ type: ACTION_TYPES.UPDATE_TIME, payload: { oldTimeKey, newTimeKey } });
+            if (timeKey !== newTimeKey) {
+                saveData({ type: ACTION_TYPES.UPDATE_TIME, payload: { oldTimeKey: timeKey, newTimeKey } });
             }
         } else {
-            saveData({ type: ACTION_TYPES.UPDATE_ACTIVITY_TEXT, payload: { timeKey: target.dataset.time, newText: target.innerText.trim() } });
+            saveData({ type: ACTION_TYPES.UPDATE_ACTIVITY_TEXT, payload: { timeKey: timeKey, newText: target.innerText.trim() } });
         }
-        setState({ editingInlineTimeKey: null });
     }
     target.classList.remove('editing');
 }
