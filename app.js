@@ -151,6 +151,12 @@ function initUI() {
         monthPickerModal: document.getElementById('month-picker-modal'),
         pickerYearDisplay: document.getElementById('picker-year-display'),
         monthGrid: document.getElementById('month-grid'),
+        configureTimeSlotsBtn: document.getElementById('configure-time-slots-btn'),
+        timeSlotsModal: document.getElementById('time-slots-modal'),
+        slotStartTimeSelect: document.getElementById('slot-start-time-select'),
+        slotEndTimeSelect: document.getElementById('slot-end-time-select'),
+        confirmTimeSlotsBtn: document.getElementById('confirm-time-slots-btn'),
+        cancelTimeSlotsBtn: document.getElementById('cancel-time-slots-btn'),
         confirmResetModal: document.getElementById('confirm-reset-modal'),
         resetModalText: document.getElementById('reset-modal-text'),
         leaveTypeModal: document.getElementById('leave-type-modal'),
@@ -868,8 +874,10 @@ function renderDailyActivities() {
                 .filter(Boolean)
                 .sort((a, b) => a.order - b.order);
         } else if (dailyActivitiesMap._userCleared !== true && state.selectedDate.getDay() !== 0) {
-            for (let h = 8; h <= 17; h++) {
-                dailyActivitiesArray.push({ time: `${String(h).padStart(2, '0')}:00-${String(h + 1).padStart(2, '0')}:00`, text: "", order: h - 8 });
+            const startH = state.defaultStartHour ?? 8;
+            const endH = state.defaultEndHour ?? 18;
+            for (let h = startH; h < endH; h++) {
+                dailyActivitiesArray.push({ time: `${String(h).padStart(2, '0')}:00-${String(h + 1).padStart(2, '0')}:00`, text: "", order: h - startH });
             }
         }
 
@@ -1406,9 +1414,11 @@ async function saveData(action) {
 
     if (isNewDay && (action.type === ACTION_TYPES.ADD_SLOT || action.type === ACTION_TYPES.UPDATE_ACTIVITY_TEXT)) {
         if (state.selectedDate.getDay() !== 0) {
-            for (let h = 8; h <= 17; h++) {
+            const startH = state.defaultStartHour ?? 8;
+            const endH = state.defaultEndHour ?? 18;
+            for (let h = startH; h < endH; h++) {
                 const timeKey = `${String(h).padStart(2, '0')}:00-${String(h + 1).padStart(2, '0')}:00`;
-                if (!dayDataCopy[timeKey]) dayDataCopy[timeKey] = { text: "", order: h - 8 };
+                if (!dayDataCopy[timeKey]) dayDataCopy[timeKey] = { text: "", order: h - startH };
             }
             populatedDefaultSlots = true;
         }
@@ -5373,7 +5383,109 @@ function setupEventListeners() {
         DOM.exitSearchBtn?.addEventListener('click', exitSearchMode);
     }
 
-    // Language Switcher Logic
+function openTimeSlotsModal() {
+    if (!DOM.timeSlotsModal) return;
+
+    const startSelect = DOM.slotStartTimeSelect;
+    const endSelect = DOM.slotEndTimeSelect;
+
+    const currentStart = state.defaultStartHour ?? 8;
+    const currentEnd = state.defaultEndHour ?? 18;
+
+    if (startSelect && endSelect) {
+        startSelect.innerHTML = '';
+        endSelect.innerHTML = '';
+
+        for (let h = 0; h < 24; h++) {
+            const padH = String(h).padStart(2, '0');
+            const label = `${padH}:00`;
+            const optStart = new Option(label, String(h), false, h === currentStart);
+            startSelect.add(optStart);
+        }
+
+        for (let h = 1; h <= 24; h++) {
+            const padH = String(h).padStart(2, '0');
+            const label = `${padH}:00`;
+            const optEnd = new Option(label, String(h), false, h === currentEnd);
+            endSelect.add(optEnd);
+        }
+    }
+
+    DOM.timeSlotsModal.classList.add('visible');
+}
+
+async function confirmTimeSlots() {
+    const startHour = parseInt(DOM.slotStartTimeSelect?.value ?? '8', 10);
+    const endHour = parseInt(DOM.slotEndTimeSelect?.value ?? '18', 10);
+
+    if (isNaN(startHour) || isNaN(endHour) || startHour >= endHour) {
+        showMessage(i18n.t("messages.invalidTimeRange") || "Start time must be before end time", "error");
+        return;
+    }
+
+    state.defaultStartHour = startHour;
+    state.defaultEndHour = endHour;
+
+    const dateKey = getYYYYMMDD(state.selectedDate);
+    const year = state.selectedDate.getFullYear();
+    const updatedYearlyData = JSON.parse(JSON.stringify(state.yearlyData || {}));
+
+    if (!updatedYearlyData[year]) {
+        updatedYearlyData[year] = { activities: {}, leaveOverrides: {} };
+    }
+    if (!updatedYearlyData[year].activities) {
+        updatedYearlyData[year].activities = {};
+    }
+
+    const currentDayData = updatedYearlyData[year].activities[dateKey] || {};
+    const newDayData = {};
+
+    if (currentDayData.note) newDayData.note = currentDayData.note;
+    if (currentDayData.leave) newDayData.leave = currentDayData.leave;
+
+    let orderCounter = 0;
+    for (let h = startHour; h < endHour; h++) {
+        const timeKey = `${String(h).padStart(2, '0')}:00-${String(h + 1).padStart(2, '0')}:00`;
+        const existingText = currentDayData[timeKey]?.text || '';
+        newDayData[timeKey] = { text: existingText, order: orderCounter++ };
+    }
+
+    updatedYearlyData[year].activities[dateKey] = newDayData;
+    const currentYearData = updatedYearlyData[year];
+
+    setState({
+        yearlyData: updatedYearlyData,
+        currentYearData: currentYearData,
+        defaultStartHour: startHour,
+        defaultEndHour: endHour
+    });
+
+    DOM.timeSlotsModal?.classList.remove('visible');
+
+    try {
+        const timestamp = Date.now();
+        state.lastUpdated = timestamp;
+        await persistData({
+            yearlyData: updatedYearlyData,
+            leaveTypes: state.leaveTypes,
+            lastUpdated: timestamp,
+            defaultStartHour: startHour,
+            defaultEndHour: endHour
+        });
+        triggerTeamSync();
+        showMessage(i18n.t("messages.timeSlotsUpdated") || "Daily time slots updated successfully!", 'success');
+    } catch (error) {
+        Logger.error("Failed to save time slots:", error);
+        showMessage(i18n.t("messages.updateSaveError") || "Error saving time slots", "error");
+    }
+
+    updateView();
+}
+
+    DOM.configureTimeSlotsBtn?.addEventListener('click', openTimeSlotsModal);
+    DOM.cancelTimeSlotsBtn?.addEventListener('click', () => DOM.timeSlotsModal?.classList.remove('visible'));
+    DOM.confirmTimeSlotsBtn?.addEventListener('click', confirmTimeSlots);
+
     const openLangBtn = document.getElementById('open-lang-btn');
     const closeLangBtn = document.getElementById('close-lang-btn');
     const languageModal = document.getElementById('language-modal');
