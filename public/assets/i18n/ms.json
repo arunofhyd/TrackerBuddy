@@ -185,7 +185,12 @@
     "days": "hari",
     "applyToAllYears": "Gunakan untuk semua tahun",
     "selectMore": "Pilih Lebih Banyak",
-    "deleteLeaveEntry": "Padam Cuti"
+    "deleteLeaveEntry": "Padam Cuti",
+    "setTimeSlots": "Tetapkan Slot Masa",
+    "setDailyTimeSlots": "Tetapkan Slot Masa Harian",
+    "selectTimeSlotRange": "Pilih masa mula dan tamat untuk slot aktiviti setiap jam:",
+    "startTime": "Masa Mula",
+    "endTime": "Masa Tamat"
   },
   "search": {
     "placeholder": "Cari...",
@@ -356,7 +361,10 @@
     "realTimeEnabled": "Kemas kini masa nyata didayakan.",
     "realTimeDisabled": "Kemas kini masa nyata dilumpuhkan.",
     "syncSuccess": "Berjaya disegerakkan.",
-    "syncFailed": "Penyegerakan gagal."
+    "syncFailed": "Penyegerakan gagal.",
+    "timeSlotsUpdated": "Slot masa harian dikemas kini untuk semua hari!",
+    "invalidTimeRange": "Masa mula mestilah sebelum masa tamat",
+    "updateSaveError": "Ralat menyimpan slot masa"
   },
   "colors": {
     "red": "Merah",

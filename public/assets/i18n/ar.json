@@ -185,7 +185,12 @@
     "days": "أيام",
     "applyToAllYears": "تطبيق على كل السنوات",
     "selectMore": "اختر المزيد",
-    "deleteLeaveEntry": "حذف الإجازة"
+    "deleteLeaveEntry": "حذف الإجازة",
+    "setTimeSlots": "ضبط فترات زمنية",
+    "setDailyTimeSlots": "ضبط فترات زمنية يومية",
+    "selectTimeSlotRange": "حدد وقت البدء والانتهاء لفترات النشاط كل ساعة:",
+    "startTime": "وقت البدء",
+    "endTime": "وقت النهاية"
   },
   "search": {
     "placeholder": "بحث في الأنشطة، الملاحظات...",
@@ -355,7 +360,10 @@
     "realTimeEnabled": "تم تمكين التحديثات في الوقت الحقيقي.",
     "realTimeDisabled": "تم تعطيل التحديثات في الوقت الحقيقي.",
     "syncSuccess": "تمت المزامنة بنجاح.",
-    "syncFailed": "فشلت المزامنة."
+    "syncFailed": "فشلت المزامنة.",
+    "timeSlotsUpdated": "فتحات زمنية يومية محدثة لجميع الأيام!",
+    "invalidTimeRange": "يجب أن يكون وقت البدء قبل وقت الانتهاء",
+    "updateSaveError": "حدث خطأ أثناء حفظ الفترات الزمنية"
   },
   "colors": {
     "red": "أحمر",

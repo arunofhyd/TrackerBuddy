@@ -132,6 +132,7 @@
     "noActivities": "No activities recorded for this day.",
     "addSlot": "Add Activity Slot",
     "setTimeSlots": "Set Time Slots",
+    "setDailyTimeSlots": "Set Daily Time Slots",
     "selectTimeSlotRange": "Select start and end time for hourly activity slots:",
     "startTime": "Start Time",
     "endTime": "End Time",
@@ -354,7 +355,10 @@
     "realTimeEnabled": "Real-time updates enabled.",
     "realTimeDisabled": "Real-time updates disabled.",
     "syncSuccess": "Synced successfully.",
-    "syncFailed": "Sync failed."
+    "syncFailed": "Sync failed.",
+    "timeSlotsUpdated": "Daily time slots updated for all days!",
+    "invalidTimeRange": "Start time must be before end time",
+    "updateSaveError": "Error saving time slots"
   },
   "colors": {
     "red": "Red",

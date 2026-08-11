@@ -185,7 +185,12 @@
     "days": "दिन",
     "applyToAllYears": "सभी वर्षों पर लागू करें",
     "selectMore": "और चुनें",
-    "deleteLeaveEntry": "छोड़ें हटाएँ"
+    "deleteLeaveEntry": "छोड़ें हटाएँ",
+    "setTimeSlots": "समय स्लॉट निर्धारित करें",
+    "setDailyTimeSlots": "दैनिक समय स्लॉट निर्धारित करें",
+    "selectTimeSlotRange": "प्रति घंटा गतिविधि स्लॉट के लिए प्रारंभ और समाप्ति समय का चयन करें:",
+    "startTime": "समय शुरू",
+    "endTime": "अंत समय"
   },
   "search": {
     "placeholder": "गतिविधियाँ, नोट्स खोजें...",
@@ -355,7 +360,10 @@
     "realTimeEnabled": "वास्तविक समय अपडेट सक्षम।",
     "realTimeDisabled": "रीयल-टाइम अपडेट अक्षम किए गए.",
     "syncSuccess": "सफलतापूर्वक समन्वयित किया गया.",
-    "syncFailed": "समन्वयन विफल."
+    "syncFailed": "समन्वयन विफल.",
+    "timeSlotsUpdated": "सभी दिनों के लिए दैनिक समय स्लॉट अपडेट किया गया!",
+    "invalidTimeRange": "प्रारंभ समय समाप्ति समय से पहले होना चाहिए",
+    "updateSaveError": "समय स्लॉट सहेजने में त्रुटि"
   },
   "colors": {
     "red": "लाल",

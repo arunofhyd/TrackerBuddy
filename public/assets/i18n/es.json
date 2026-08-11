@@ -185,7 +185,12 @@
     "days": "días",
     "applyToAllYears": "Aplicar a todos los años",
     "selectMore": "Seleccionar más",
-    "deleteLeaveEntry": "Eliminar salir"
+    "deleteLeaveEntry": "Eliminar salir",
+    "setTimeSlots": "Establecer franjas horarias",
+    "setDailyTimeSlots": "Establecer franjas horarias diarias",
+    "selectTimeSlotRange": "Seleccione la hora de inicio y finalización de los espacios de actividad por horas:",
+    "startTime": "Hora de inicio",
+    "endTime": "Hora de finalización"
   },
   "search": {
     "placeholder": "Buscar...",
@@ -356,7 +361,10 @@
     "realTimeEnabled": "Actualizaciones en tiempo real habilitadas.",
     "realTimeDisabled": "Actualizaciones en tiempo real deshabilitadas.",
     "syncSuccess": "Sincronizado correctamente.",
-    "syncFailed": "Error de sincronización."
+    "syncFailed": "Error de sincronización.",
+    "timeSlotsUpdated": "¡Horarios diarios actualizados para todos los días!",
+    "invalidTimeRange": "La hora de inicio debe ser anterior a la hora de finalización.",
+    "updateSaveError": "Error al guardar franjas horarias"
   },
   "colors": {
     "red": "Rojo",

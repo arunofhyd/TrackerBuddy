@@ -185,7 +185,12 @@
     "days": "Tage",
     "applyToAllYears": "Auf alle Jahre anwenden",
     "selectMore": "Mehr auswählen",
-    "deleteLeaveEntry": "Urlaub löschen"
+    "deleteLeaveEntry": "Urlaub löschen",
+    "setTimeSlots": "Legen Sie Zeitfenster fest",
+    "setDailyTimeSlots": "Legen Sie tägliche Zeitfenster fest",
+    "selectTimeSlotRange": "Wählen Sie die Start- und Endzeit für stündliche Aktivitätsslots aus:",
+    "startTime": "Startzeit",
+    "endTime": "Endzeit"
   },
   "search": {
     "placeholder": "Suche nach Aktivitäten, Notizen...",
@@ -355,7 +360,10 @@
     "realTimeEnabled": "Echtzeit-Updates aktiviert.",
     "realTimeDisabled": "Echtzeit-Updates deaktiviert.",
     "syncSuccess": "Erfolgreich synchronisiert.",
-    "syncFailed": "Die Synchronisierung ist fehlgeschlagen."
+    "syncFailed": "Die Synchronisierung ist fehlgeschlagen.",
+    "timeSlotsUpdated": "Täglich aktualisierte Zeitfenster für alle Tage!",
+    "invalidTimeRange": "Die Startzeit muss vor der Endzeit liegen",
+    "updateSaveError": "Fehler beim Speichern der Zeitfenster"
   },
   "colors": {
     "red": "Rot",

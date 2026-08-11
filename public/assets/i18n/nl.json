@@ -185,7 +185,12 @@
     "days": "dagen",
     "applyToAllYears": "Toepassen op alle jaren",
     "selectMore": "Selecteer meer",
-    "deleteLeaveEntry": "Verlof verwijderen"
+    "deleteLeaveEntry": "Verlof verwijderen",
+    "setTimeSlots": "Stel tijdslots in",
+    "setDailyTimeSlots": "Stel dagelijkse tijdvakken in",
+    "selectTimeSlotRange": "Selecteer de begin- en eindtijd voor activiteitsblokken per uur:",
+    "startTime": "Begintijd",
+    "endTime": "Eindtijd"
   },
   "search": {
     "placeholder": "Zoek activiteiten, notities...",
@@ -355,7 +360,10 @@
     "realTimeEnabled": "Realtime updates ingeschakeld.",
     "realTimeDisabled": "Realtime updates uitgeschakeld.",
     "syncSuccess": "Gesynchroniseerd.",
-    "syncFailed": "Synchronisatie mislukt."
+    "syncFailed": "Synchronisatie mislukt.",
+    "timeSlotsUpdated": "Dagelijkse tijdvakken bijgewerkt voor alle dagen!",
+    "invalidTimeRange": "De starttijd moet vóór de eindtijd liggen",
+    "updateSaveError": "Fout bij opslaan van tijdvakken"
   },
   "colors": {
     "red": "Rood",

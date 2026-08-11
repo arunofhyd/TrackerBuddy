@@ -185,7 +185,12 @@
     "days": "วัน",
     "applyToAllYears": "นำไปใช้กับทุกปี",
     "selectMore": "เลือกเพิ่มเติม",
-    "deleteLeaveEntry": "ลบออก"
+    "deleteLeaveEntry": "ลบออก",
+    "setTimeSlots": "ตั้งค่าช่วงเวลา",
+    "setDailyTimeSlots": "ตั้งค่าช่องเวลารายวัน",
+    "selectTimeSlotRange": "เลือกเวลาเริ่มต้นและเวลาสิ้นสุดสำหรับช่วงกิจกรรมรายชั่วโมง:",
+    "startTime": "เวลาเริ่มต้น",
+    "endTime": "เวลาสิ้นสุด"
   },
   "search": {
     "placeholder": "ค้นหา...",
@@ -356,7 +361,10 @@
     "realTimeEnabled": "เปิดใช้งานการอัปเดตแบบเรียลไทม์",
     "realTimeDisabled": "ปิดใช้งานการอัปเดตแบบเรียลไทม์",
     "syncSuccess": "ซิงค์เรียบร้อยแล้ว",
-    "syncFailed": "การซิงค์ล้มเหลว"
+    "syncFailed": "การซิงค์ล้มเหลว",
+    "timeSlotsUpdated": "ช่วงเวลารายวันอัพเดททุกวัน!",
+    "invalidTimeRange": "เวลาเริ่มต้นต้องมาก่อนเวลาสิ้นสุด",
+    "updateSaveError": "เกิดข้อผิดพลาดในการบันทึกช่วงเวลา"
   },
   "colors": {
     "red": "แดง",

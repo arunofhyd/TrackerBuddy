@@ -185,7 +185,12 @@
     "days": "天",
     "applyToAllYears": "应用于所有年份",
     "selectMore": "选择更多",
-    "deleteLeaveEntry": "删除休假"
+    "deleteLeaveEntry": "删除休假",
+    "setTimeSlots": "设置时间段",
+    "setDailyTimeSlots": "设置每日时段",
+    "selectTimeSlotRange": "选择每小时活动时段的开始和结束时间：",
+    "startTime": "开始时间",
+    "endTime": "结束时间"
   },
   "search": {
     "placeholder": "搜索...",
@@ -356,7 +361,10 @@
     "realTimeEnabled": "启用实时更新。",
     "realTimeDisabled": "实时更新已禁用。",
     "syncSuccess": "同步成功。",
-    "syncFailed": "同步失败。"
+    "syncFailed": "同步失败。",
+    "timeSlotsUpdated": "每日时段更新全天！",
+    "invalidTimeRange": "开始时间必须早于结束时间",
+    "updateSaveError": "保存时隙时出错"
   },
   "colors": {
     "red": "红",

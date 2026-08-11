@@ -185,7 +185,12 @@
     "days": "jours",
     "applyToAllYears": "Appliquer à toutes les années",
     "selectMore": "Sélectionner plus",
-    "deleteLeaveEntry": "Supprimer un congé"
+    "deleteLeaveEntry": "Supprimer un congé",
+    "setTimeSlots": "Définir des plages horaires",
+    "setDailyTimeSlots": "Définir des plages horaires quotidiennes",
+    "selectTimeSlotRange": "Sélectionnez l'heure de début et de fin des plages horaires d'activité :",
+    "startTime": "Heure de début",
+    "endTime": "Heure de fin"
   },
   "search": {
     "placeholder": "Rechercher des activités, des notes...",
@@ -355,7 +360,10 @@
     "realTimeEnabled": "Mises à jour en temps réel activées.",
     "realTimeDisabled": "Mises à jour en temps réel désactivées.",
     "syncSuccess": "Synchronisé avec succès.",
-    "syncFailed": "La synchronisation a échoué."
+    "syncFailed": "La synchronisation a échoué.",
+    "timeSlotsUpdated": "Plages horaires quotidiennes mises à jour pour tous les jours !",
+    "invalidTimeRange": "L'heure de début doit être antérieure à l'heure de fin",
+    "updateSaveError": "Erreur lors de l'enregistrement des créneaux horaires"
   },
   "colors": {
     "red": "Rouge",

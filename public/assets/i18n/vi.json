@@ -185,7 +185,12 @@
     "days": "ngày",
     "applyToAllYears": "Áp dụng cho tất cả các năm",
     "selectMore": "Chọn thêm",
-    "deleteLeaveEntry": "Xóa nghỉ phép"
+    "deleteLeaveEntry": "Xóa nghỉ phép",
+    "setTimeSlots": "Đặt khe thời gian",
+    "setDailyTimeSlots": "Đặt khe thời gian hàng ngày",
+    "selectTimeSlotRange": "Chọn thời gian bắt đầu và kết thúc cho các khung giờ hoạt động:",
+    "startTime": "Thời gian bắt đầu",
+    "endTime": "Thời gian kết thúc"
   },
   "search": {
     "placeholder": "Tìm kiếm...",
@@ -356,7 +361,10 @@
     "realTimeEnabled": "Đã bật cập nhật theo thời gian thực.",
     "realTimeDisabled": "Cập nhật thời gian thực bị vô hiệu hóa.",
     "syncSuccess": "Đã đồng bộ hóa thành công.",
-    "syncFailed": "Đồng bộ hóa không thành công."
+    "syncFailed": "Đồng bộ hóa không thành công.",
+    "timeSlotsUpdated": "Các khe thời gian hàng ngày được cập nhật cho tất cả các ngày!",
+    "invalidTimeRange": "Thời gian bắt đầu phải trước thời gian kết thúc",
+    "updateSaveError": "Lỗi lưu các khe thời gian"
   },
   "colors": {
     "red": "Đỏ",

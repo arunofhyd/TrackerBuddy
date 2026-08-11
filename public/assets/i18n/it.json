@@ -185,7 +185,12 @@
     "days": "giorni",
     "applyToAllYears": "Applica a tutti gli anni",
     "selectMore": "Seleziona di più",
-    "deleteLeaveEntry": "Elimina Lascia"
+    "deleteLeaveEntry": "Elimina Lascia",
+    "setTimeSlots": "Imposta le fasce orarie",
+    "setDailyTimeSlots": "Imposta fasce orarie giornaliere",
+    "selectTimeSlotRange": "Seleziona l'ora di inizio e di fine per gli intervalli di attività orarie:",
+    "startTime": "Ora di inizio",
+    "endTime": "Ora di fine"
   },
   "search": {
     "placeholder": "Cerca...",
@@ -356,7 +361,10 @@
     "realTimeEnabled": "Aggiornamenti in tempo reale abilitati.",
     "realTimeDisabled": "Aggiornamenti in tempo reale disabilitati.",
     "syncSuccess": "Sincronizzazione riuscita.",
-    "syncFailed": "Sincronizzazione non riuscita."
+    "syncFailed": "Sincronizzazione non riuscita.",
+    "timeSlotsUpdated": "Fasce orarie giornaliere aggiornate per tutti i giorni!",
+    "invalidTimeRange": "L'ora di inizio deve essere precedente all'ora di fine",
+    "updateSaveError": "Errore durante il salvataggio delle fasce orarie"
   },
   "colors": {
     "red": "Rosso",

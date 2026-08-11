@@ -185,7 +185,12 @@
     "days": "dias",
     "applyToAllYears": "Aplicar a todos os anos",
     "selectMore": "Selecionar Mais",
-    "deleteLeaveEntry": "Excluir licença"
+    "deleteLeaveEntry": "Excluir licença",
+    "setTimeSlots": "Definir intervalos de tempo",
+    "setDailyTimeSlots": "Definir intervalos de tempo diários",
+    "selectTimeSlotRange": "Selecione o horário de início e término dos intervalos de atividades por hora:",
+    "startTime": "Hora de início",
+    "endTime": "Hora de término"
   },
   "search": {
     "placeholder": "Pesquisar...",
@@ -356,7 +361,10 @@
     "realTimeEnabled": "Atualizações em tempo real habilitadas.",
     "realTimeDisabled": "Atualizações em tempo real desativadas.",
     "syncSuccess": "Sincronizado com sucesso.",
-    "syncFailed": "Falha na sincronização."
+    "syncFailed": "Falha na sincronização.",
+    "timeSlotsUpdated": "Horários diários atualizados para todos os dias!",
+    "invalidTimeRange": "O horário de início deve ser antes do horário de término",
+    "updateSaveError": "Erro ao salvar intervalos de tempo"
   },
   "colors": {
     "red": "Vermelho",

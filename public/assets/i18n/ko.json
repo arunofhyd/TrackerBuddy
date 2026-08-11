@@ -185,7 +185,12 @@
     "days": "일",
     "applyToAllYears": "모든 연도에 적용",
     "selectMore": "더 선택",
-    "deleteLeaveEntry": "휴가 삭제"
+    "deleteLeaveEntry": "휴가 삭제",
+    "setTimeSlots": "시간 슬롯 설정",
+    "setDailyTimeSlots": "일일 시간대 설정",
+    "selectTimeSlotRange": "시간별 활동 슬롯의 시작 및 종료 시간을 선택합니다.",
+    "startTime": "시작 시간",
+    "endTime": "종료 시간"
   },
   "search": {
     "placeholder": "활동, 메모 검색...",
@@ -355,7 +360,10 @@
     "realTimeEnabled": "실시간 업데이트가 활성화되었습니다.",
     "realTimeDisabled": "실시간 업데이트가 비활성화되었습니다.",
     "syncSuccess": "성공적으로 동기화되었습니다.",
-    "syncFailed": "동기화에 실패했습니다."
+    "syncFailed": "동기화에 실패했습니다.",
+    "timeSlotsUpdated": "모든 요일에 대한 일일 시간 슬롯이 업데이트되었습니다!",
+    "invalidTimeRange": "시작 시간은 종료 시간 이전이어야 합니다.",
+    "updateSaveError": "시간 슬롯을 저장하는 중에 오류가 발생했습니다."
   },
   "colors": {
     "red": "빨강",

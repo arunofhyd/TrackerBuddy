@@ -185,7 +185,12 @@
     "days": "hari",
     "applyToAllYears": "Terapkan untuk semua tahun",
     "selectMore": "Pilih Lebih Banyak",
-    "deleteLeaveEntry": "Hapus Cuti"
+    "deleteLeaveEntry": "Hapus Cuti",
+    "setTimeSlots": "Tetapkan Slot Waktu",
+    "setDailyTimeSlots": "Tetapkan Slot Waktu Harian",
+    "selectTimeSlotRange": "Pilih waktu mulai dan berakhir untuk slot aktivitas setiap jam:",
+    "startTime": "Waktu Mulai",
+    "endTime": "Akhir Waktu"
   },
   "search": {
     "placeholder": "Cari aktivitas, catatan...",
@@ -355,7 +360,10 @@
     "realTimeEnabled": "Pembaruan waktu nyata diaktifkan.",
     "realTimeDisabled": "Pembaruan waktu nyata dinonaktifkan.",
     "syncSuccess": "Berhasil disinkronkan.",
-    "syncFailed": "Sinkronisasi gagal."
+    "syncFailed": "Sinkronisasi gagal.",
+    "timeSlotsUpdated": "Slot waktu harian diperbarui sepanjang hari!",
+    "invalidTimeRange": "Waktu mulai harus sebelum waktu berakhir",
+    "updateSaveError": "Terjadi kesalahan saat menyimpan slot waktu"
   },
   "colors": {
     "red": "Merah",

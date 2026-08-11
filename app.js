@@ -5434,6 +5434,7 @@ function openTimeSlotsModal() {
         }
     }
 
+    i18n.translatePage();
     DOM.timeSlotsModal.classList.add('visible');
 }
 

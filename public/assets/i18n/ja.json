@@ -185,7 +185,12 @@
     "days": "日",
     "applyToAllYears": "すべての年に適用する",
     "selectMore": "さらに選択",
-    "deleteLeaveEntry": "休暇の削除"
+    "deleteLeaveEntry": "休暇の削除",
+    "setTimeSlots": "時間帯を設定する",
+    "setDailyTimeSlots": "毎日の時間枠を設定する",
+    "selectTimeSlotRange": "時間単位のアクティビティ スロットの開始時刻と終了時刻を選択します。",
+    "startTime": "開始時間",
+    "endTime": "終了時間"
   },
   "search": {
     "placeholder": "活動、メモを検索...",
@@ -355,7 +360,10 @@
     "realTimeEnabled": "リアルタイム更新が有効になりました。",
     "realTimeDisabled": "リアルタイム更新が無効になっています。",
     "syncSuccess": "正常に同期されました。",
-    "syncFailed": "同期に失敗しました。"
+    "syncFailed": "同期に失敗しました。",
+    "timeSlotsUpdated": "毎日のタイムスロットが全日更新されます。",
+    "invalidTimeRange": "開始時間は終了時間より前でなければなりません",
+    "updateSaveError": "タイムスロットの保存中にエラーが発生しました"
   },
   "colors": {
     "red": "赤",

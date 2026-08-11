@@ -185,7 +185,12 @@
     "days": "dni",
     "applyToAllYears": "Zastosuj do wszystkich lat",
     "selectMore": "Wybierz więcej",
-    "deleteLeaveEntry": "Usuń Opuść"
+    "deleteLeaveEntry": "Usuń Opuść",
+    "setTimeSlots": "Ustaw przedziały czasowe",
+    "setDailyTimeSlots": "Ustaw dzienne przedziały czasowe",
+    "selectTimeSlotRange": "Wybierz godzinę rozpoczęcia i zakończenia godzinnych przedziałów aktywności:",
+    "startTime": "Czas rozpoczęcia",
+    "endTime": "Czas zakończenia"
   },
   "search": {
     "placeholder": "Szukaj aktywności, notatek...",
@@ -355,7 +360,10 @@
     "realTimeEnabled": "Włączono aktualizacje w czasie rzeczywistym.",
     "realTimeDisabled": "Aktualizacje w czasie rzeczywistym wyłączone.",
     "syncSuccess": "Zsynchronizowano pomyślnie.",
-    "syncFailed": "Synchronizacja nie powiodła się."
+    "syncFailed": "Synchronizacja nie powiodła się.",
+    "timeSlotsUpdated": "Codzienne przedziały czasowe aktualizowane na wszystkie dni!",
+    "invalidTimeRange": "Czas rozpoczęcia musi przypadać przed czasem zakończenia",
+    "updateSaveError": "Błąd podczas zapisywania przedziałów czasowych"
   },
   "colors": {
     "red": "Czerwony",
