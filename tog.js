@@ -854,7 +854,7 @@ export function renderCalendar(preserveFocus = false) {
 
             if (state.halfDayCapping && isHalfDayLeave) {
                 if (numVal > 0 || numBonus > 0) {
-                    dailySum = Math.min(5.20, (numVal * 2) + numBonus);
+                    dailySum = Math.min(state.expectedDaily || 5.2, (numVal * 2) + numBonus);
                     showTopTotalBadge = true;
                 }
             } else if (numBonus > 0) {

@@ -42,5 +42,8 @@ export const createInitialState = () => ({
     userRole: USER_ROLES.STANDARD, // 'standard', 'pro', 'co-admin'
     isAdminDashboardOpen: false,
     adminTargetUserId: null,
-    superAdmins: []
+    superAdmins: [],
+    // Time Slot Configuration
+    defaultStartHour: 8,
+    defaultEndHour: 18
 });

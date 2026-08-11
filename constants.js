@@ -57,6 +57,13 @@ export const COLOR_MAP = {
     '#78716c': 'Gray'
 };
 
+export const DEFAULT_TIME_SLOTS = {
+    START_HOUR: 8,
+    END_HOUR: 18
+};
+
+export const LONG_PRESS_DURATION = 500;
+
 export const LOCAL_STORAGE_KEYS = {
     SESSION_MODE: 'sessionMode',
     GUEST_USER_DATA: 'guestUserData',
@@ -69,7 +76,9 @@ export const LOCAL_STORAGE_KEYS = {
     TOG_DATA: 'tog_tracker_v1',
     HAS_SEEN_LEAVE_HELP: 'tb_has_seen_leave_help',
     HAS_SEEN_PLUS_TOOLTIP: 'tb_has_seen_plus_tooltip',
-    HAS_SEEN_TOG_HELP: 'tb_has_seen_tog_help'
+    HAS_SEEN_TOG_HELP: 'tb_has_seen_tog_help',
+    DEFAULT_START_HOUR: 'tb_default_start_hour',
+    DEFAULT_END_HOUR: 'tb_default_end_hour'
 };
 
 export const NOTIFICATION_SHAPE = 'rounded-full';

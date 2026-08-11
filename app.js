@@ -28,7 +28,9 @@ import {
     NOTIFICATION_SHAPE,
     APP_NAME,
     TOG_APP_NAME,
-    BACKUP_PREFIX
+    BACKUP_PREFIX,
+    DEFAULT_TIME_SLOTS,
+    LONG_PRESS_DURATION
 } from './constants.js';
 import { createInitialState } from './services/state.js';
 import { Logger } from './services/logger.js';
@@ -1068,6 +1070,11 @@ async function subscribeToData(userId, callback) {
         const newTeam = data.teamId || null;
         const newRole = data.teamRole || null;
 
+        const savedStart = localStorage.getItem(LOCAL_STORAGE_KEYS.DEFAULT_START_HOUR);
+        const savedEnd = localStorage.getItem(LOCAL_STORAGE_KEYS.DEFAULT_END_HOUR);
+        const startH = savedStart !== null ? parseInt(savedStart, 10) : (data.defaultStartHour ?? DEFAULT_TIME_SLOTS.START_HOUR);
+        const endH = savedEnd !== null ? parseInt(savedEnd, 10) : (data.defaultEndHour ?? DEFAULT_TIME_SLOTS.END_HOUR);
+
         setState({
             yearlyData: yearlyData,
             currentYearData: currentYearData,
@@ -1076,7 +1083,9 @@ async function subscribeToData(userId, callback) {
             teamRole: newRole,
             userRole: userRole,
             lastViewMode: data.lastViewMode || null,
-            lastTrackerView: data.lastTrackerView || null
+            lastTrackerView: data.lastTrackerView || null,
+            defaultStartHour: startH,
+            defaultEndHour: endH
         });
 
         renderAdminButton();
@@ -1577,12 +1586,19 @@ function loadOfflineData() {
     const yearlyData = data.yearlyData || {};
     const currentYearData = yearlyData[year] || { activities: {}, leaveOverrides: {} };
 
+    const savedStart = localStorage.getItem(LOCAL_STORAGE_KEYS.DEFAULT_START_HOUR);
+    const savedEnd = localStorage.getItem(LOCAL_STORAGE_KEYS.DEFAULT_END_HOUR);
+    const startH = savedStart !== null ? parseInt(savedStart, 10) : (data.defaultStartHour ?? DEFAULT_TIME_SLOTS.START_HOUR);
+    const endH = savedEnd !== null ? parseInt(savedEnd, 10) : (data.defaultEndHour ?? DEFAULT_TIME_SLOTS.END_HOUR);
+
     setState({
         yearlyData: yearlyData,
         currentYearData: currentYearData,
         leaveTypes: data.leaveTypes || [],
         isOnlineMode: false,
-        userId: null
+        userId: null,
+        defaultStartHour: startH,
+        defaultEndHour: endH
     });
     setupTbUserMenu(null);
     // Switch directly to app view
@@ -5500,6 +5516,11 @@ async function confirmTimeSlots() {
     });
 
     const currentYearData = updatedYearlyData[currentYear];
+
+    try {
+        localStorage.setItem(LOCAL_STORAGE_KEYS.DEFAULT_START_HOUR, String(startHour));
+        localStorage.setItem(LOCAL_STORAGE_KEYS.DEFAULT_END_HOUR, String(endHour));
+    } catch (e) {}
 
     setState({
         yearlyData: updatedYearlyData,
