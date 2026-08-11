@@ -1113,3 +1113,9 @@ body.dark .tog-bonus-input { color: #eab308 !important; } /* text-yellow-500 */
     animation: solidRingPulseDark 1.8s infinite ease-in-out !important;
 }
 
+/* --- Drag and Drop Activity Row Styles --- */
+.drag-handle-btn { touch-action: none; cursor: grab; }
+.drag-handle-btn:active { cursor: grabbing; }
+tr.dragging { background-color: #f1f5f9 !important; opacity: 0.6; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); }
+body.dark tr.dragging { background-color: #334155 !important; }
+

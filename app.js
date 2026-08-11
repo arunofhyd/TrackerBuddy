@@ -239,6 +239,7 @@ function initUI() {
         closeAdminDashboardBtn: document.getElementById('close-admin-dashboard-btn'),
         // Floating Confirm & Action Pill Container
         cancelSelectionBtn: document.getElementById('cancel-selection-btn'),
+        deleteSelectionBtn: document.getElementById('delete-selection-btn'),
         confirmSelectionBtn: document.getElementById('confirm-selection-btn'),
         floatingConfirmContainer: document.getElementById('floating-confirm-container'),
         bottomControlsRow: document.getElementById('bottom-controls-row'),
@@ -668,6 +669,24 @@ function renderActionButtons() {
     const hasSelection = state.leaveSelection.size > 0 && state.selectedLeaveTypeId;
     if (hasSelection) {
         DOM.floatingConfirmContainer.classList.add('visible');
+
+        // Dynamically show Delete button if ANY selected date contains an existing leave
+        const currentActivities = state.currentYearData?.activities || {};
+        let hasExistingLeave = false;
+        for (const dateKey of state.leaveSelection) {
+            if (currentActivities[dateKey]?.leave) {
+                hasExistingLeave = true;
+                break;
+            }
+        }
+
+        if (DOM.deleteSelectionBtn) {
+            if (hasExistingLeave) {
+                DOM.deleteSelectionBtn.classList.remove('hidden');
+            } else {
+                DOM.deleteSelectionBtn.classList.add('hidden');
+            }
+        }
     } else {
         DOM.floatingConfirmContainer.classList.remove('visible');
     }
@@ -870,11 +889,8 @@ function renderDailyActivities() {
                         <div class="activity-text-editable" data-time="${activity.time}" contenteditable="true" .innerHTML="${formatTextForDisplay(activity.text, state.searchQuery)}"></div>
                     </td>
                     <td class="py-2 px-2 sm:py-3 sm:px-4 text-sm flex gap-1 justify-center items-center">
-                        <button class="icon-btn move-up-btn" aria-label="Move Up" ?disabled=${isFirst}>
-                            <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path></svg>
-                        </button>
-                        <button class="icon-btn move-down-btn" aria-label="Move Down" ?disabled=${isLast}>
-                            <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        <button class="icon-btn drag-handle-btn cursor-grab active:cursor-grabbing text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 p-1 rounded transition-colors" aria-label="Drag to reorder" title="Click and hold to drag">
+                            <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
                         </button>
                         <button class="icon-btn delete-btn delete" aria-label="Delete Activity">
                             <svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
@@ -4558,8 +4574,8 @@ function renderTeamDashboard() {
         if (state.teamDashboardViewMode === 'week') {
             state.teamDashboardStartDate.setDate(state.teamDashboardStartDate.getDate() - 7);
         } else {
-            state.teamDashboardStartDate.setMonth(state.teamDashboardStartDate.getMonth() - 1);
             state.teamDashboardStartDate.setDate(1);
+            state.teamDashboardStartDate.setMonth(state.teamDashboardStartDate.getMonth() - 1);
         }
         renderTeamDashboard();
     });
@@ -4568,8 +4584,8 @@ function renderTeamDashboard() {
         if (state.teamDashboardViewMode === 'week') {
             state.teamDashboardStartDate.setDate(state.teamDashboardStartDate.getDate() + 7);
         } else {
-            state.teamDashboardStartDate.setMonth(state.teamDashboardStartDate.getMonth() + 1);
             state.teamDashboardStartDate.setDate(1);
+            state.teamDashboardStartDate.setMonth(state.teamDashboardStartDate.getMonth() + 1);
         }
         renderTeamDashboard();
     });
@@ -4674,6 +4690,100 @@ function setupDailyViewEventListeners() {
         return;
     }
 
+    // Enable draggable ONLY when clicking/holding the hamburger handle
+    tableBody?.addEventListener('mousedown', e => {
+        const handle = e.target.closest('.drag-handle-btn');
+        if (handle) {
+            const row = handle.closest('tr');
+            if (row) {
+                row.setAttribute('draggable', 'true');
+            }
+        }
+    });
+
+    tableBody?.addEventListener('mouseup', e => {
+        const row = e.target.closest('tr');
+        if (row && !row.classList.contains('dragging')) {
+            row.removeAttribute('draggable');
+        }
+    });
+
+    let draggedRow = null;
+
+    tableBody?.addEventListener('dragstart', e => {
+        const row = e.target.closest('tr');
+        if (!row || row.getAttribute('draggable') !== 'true') {
+            e.preventDefault();
+            return;
+        }
+        draggedRow = row;
+        row.classList.add('dragging', 'opacity-50');
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', row.dataset.time || '');
+    });
+
+    tableBody?.addEventListener('dragover', e => {
+        e.preventDefault();
+        if (!draggedRow) return;
+        e.dataTransfer.dropEffect = 'move';
+
+        const targetRow = e.target.closest('tr');
+        if (targetRow && targetRow !== draggedRow && targetRow.parentNode === tableBody) {
+            const rect = targetRow.getBoundingClientRect();
+            const next = (e.clientY - rect.top) / (rect.bottom - rect.top) > 0.5;
+            tableBody.insertBefore(draggedRow, next ? targetRow.nextSibling : targetRow);
+        }
+    });
+
+    tableBody?.addEventListener('dragend', e => {
+        if (draggedRow) {
+            draggedRow.classList.remove('dragging', 'opacity-50');
+            draggedRow.removeAttribute('draggable');
+            draggedRow = null;
+            triggerHapticFeedback('medium');
+            updateActivityOrder();
+        }
+    });
+
+    // Touch events for mobile drag-and-hold support
+    let touchRow = null;
+
+    tableBody?.addEventListener('touchstart', e => {
+        const handle = e.target.closest('.drag-handle-btn');
+        if (handle) {
+            touchRow = handle.closest('tr');
+            if (touchRow) {
+                touchRow.classList.add('dragging', 'opacity-50');
+                triggerHapticFeedback('light');
+            }
+        }
+    }, { passive: true });
+
+    tableBody?.addEventListener('touchmove', e => {
+        if (!touchRow) return;
+        const touch = e.touches[0];
+        const element = document.elementFromPoint(touch.clientX, touch.clientY);
+        const targetRow = element?.closest('tr');
+
+        if (targetRow && targetRow !== touchRow && targetRow.parentNode === tableBody) {
+            const rect = targetRow.getBoundingClientRect();
+            const next = (touch.clientY - rect.top) / (rect.bottom - rect.top) > 0.5;
+            tableBody.insertBefore(touchRow, next ? targetRow.nextSibling : targetRow);
+        }
+    }, { passive: true });
+
+    const handleTouchEnd = () => {
+        if (touchRow) {
+            touchRow.classList.remove('dragging', 'opacity-50');
+            touchRow = null;
+            triggerHapticFeedback('medium');
+            updateActivityOrder();
+        }
+    };
+
+    tableBody?.addEventListener('touchend', handleTouchEnd);
+    tableBody?.addEventListener('touchcancel', handleTouchEnd);
+
     tableBody?.addEventListener('click', async e => {
         const target = e.target;
 
@@ -4691,11 +4801,7 @@ function setupDailyViewEventListeners() {
 
         const timeKey = row.dataset.time;
 
-        if (button.classList.contains('move-up-btn')) {
-            handleMoveUpClick(row);
-        } else if (button.classList.contains('move-down-btn')) {
-            handleMoveDownClick(row);
-        } else if (button.classList.contains('delete-btn')) {
+        if (button.classList.contains('delete-btn')) {
             if (button.classList.contains('confirm-action')) {
                 await deleteActivity(getYYYYMMDD(state.selectedDate), timeKey);
                 button.classList.remove('confirm-action');
@@ -5338,8 +5444,73 @@ function setupEventListeners() {
     }
 
     document.getElementById('reset-data-btn')?.addEventListener('click', confirmTrackerReset);
-    document.getElementById('cancel-reset-btn')?.addEventListener('click', () => DOM.confirmResetModal.classList.remove('visible'));
-    document.getElementById('confirm-reset-btn')?.addEventListener('click', performTrackerReset);
+    document.getElementById('cancel-reset-btn')?.addEventListener('click', () => {
+        state.pendingConfirmCallback = null;
+        DOM.confirmResetModal?.classList.remove('visible');
+    });
+    document.getElementById('confirm-reset-btn')?.addEventListener('click', async () => {
+        if (state.pendingConfirmCallback) {
+            const callback = state.pendingConfirmCallback;
+            state.pendingConfirmCallback = null;
+            DOM.confirmResetModal?.classList.remove('visible');
+            await callback();
+        } else {
+            performTrackerReset();
+        }
+    });
+
+    DOM.deleteSelectionBtn?.addEventListener('click', () => {
+        if (!state.leaveSelection || state.leaveSelection.size === 0) return;
+
+        state.pendingConfirmCallback = async () => {
+            const selectedDateKeys = Array.from(state.leaveSelection);
+            const currentYear = state.currentMonth.getFullYear();
+            const updatedYearlyData = JSON.parse(JSON.stringify(state.yearlyData));
+
+            let deletedAny = false;
+            selectedDateKeys.forEach(dateKey => {
+                const year = parseInt(dateKey.split('-')[0], 10);
+                if (updatedYearlyData[year] && updatedYearlyData[year].activities && updatedYearlyData[year].activities[dateKey] && updatedYearlyData[year].activities[dateKey].leave) {
+                    delete updatedYearlyData[year].activities[dateKey].leave;
+                    deletedAny = true;
+                }
+            });
+
+            if (deletedAny) {
+                const currentYearData = updatedYearlyData[currentYear] || { activities: {}, leaveOverrides: {} };
+                setState({
+                    yearlyData: updatedYearlyData,
+                    currentYearData: currentYearData,
+                    leaveSelection: new Set()
+                });
+
+                try {
+                    const timestamp = Date.now();
+                    state.lastUpdated = timestamp;
+                    await persistData({ yearlyData: updatedYearlyData, leaveTypes: state.leaveTypes, lastUpdated: timestamp });
+                    triggerTeamSync();
+                    showMessage(i18n.t("tracker.msgLeaveEntryDeleted") || "Leave entries deleted successfully", 'success');
+                } catch (error) {
+                    Logger.error("Failed to delete leaves from selection:", error);
+                    showMessage(i18n.t("messages.deleteSaveError"), "error");
+                }
+            } else {
+                state.leaveSelection.clear();
+            }
+
+            renderCalendar();
+            renderActionButtons();
+        };
+
+        if (DOM.resetModalText) {
+            DOM.resetModalText.textContent = i18n.t('admin.swipeToDeleteDesc') || 'This will delete leaves from the selected dates. Are you sure?';
+        }
+        const confirmBtn = DOM.confirmResetModal?.querySelector('#confirm-reset-btn');
+        if (confirmBtn) {
+            confirmBtn.textContent = i18n.t('tracker.delete') || 'Delete';
+        }
+        DOM.confirmResetModal?.classList.add('visible');
+    });
 
     const uploadCsvInput = document.getElementById('upload-csv-input');
     DOM.uploadCsvBtn?.addEventListener('click', () => uploadCsvInput.click());
