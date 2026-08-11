@@ -5411,21 +5411,24 @@ function openTimeSlotsModal() {
     const currentEnd = state.defaultEndHour ?? 18;
 
     if (startSelect && endSelect) {
-        startSelect.innerHTML = '';
-        endSelect.innerHTML = '';
-
-        for (let h = 0; h < 24; h++) {
-            const padH = String(h).padStart(2, '0');
-            const label = `${padH}:00`;
-            const optStart = new Option(label, String(h), false, h === currentStart);
-            startSelect.add(optStart);
+        if (startSelect.options.length === 0) {
+            for (let h = 0; h < 24; h++) {
+                const padH = String(h).padStart(2, '0');
+                const optStart = new Option(`${padH}:00`, String(h), false, h === currentStart);
+                startSelect.add(optStart);
+            }
+        } else {
+            startSelect.value = String(currentStart);
         }
 
-        for (let h = 1; h <= 24; h++) {
-            const padH = String(h).padStart(2, '0');
-            const label = `${padH}:00`;
-            const optEnd = new Option(label, String(h), false, h === currentEnd);
-            endSelect.add(optEnd);
+        if (endSelect.options.length === 0) {
+            for (let h = 1; h <= 24; h++) {
+                const padH = String(h).padStart(2, '0');
+                const optEnd = new Option(`${padH}:00`, String(h), false, h === currentEnd);
+                endSelect.add(optEnd);
+            }
+        } else {
+            endSelect.value = String(currentEnd);
         }
     }
 
@@ -5444,32 +5447,51 @@ async function confirmTimeSlots() {
     state.defaultStartHour = startHour;
     state.defaultEndHour = endHour;
 
-    const dateKey = getYYYYMMDD(state.selectedDate);
-    const year = state.selectedDate.getFullYear();
     const updatedYearlyData = JSON.parse(JSON.stringify(state.yearlyData || {}));
+    const currentYear = state.currentMonth.getFullYear();
 
-    if (!updatedYearlyData[year]) {
-        updatedYearlyData[year] = { activities: {}, leaveOverrides: {} };
+    if (!updatedYearlyData[currentYear]) {
+        updatedYearlyData[currentYear] = { activities: {}, leaveOverrides: {} };
     }
-    if (!updatedYearlyData[year].activities) {
-        updatedYearlyData[year].activities = {};
-    }
-
-    const currentDayData = updatedYearlyData[year].activities[dateKey] || {};
-    const newDayData = {};
-
-    if (currentDayData.note) newDayData.note = currentDayData.note;
-    if (currentDayData.leave) newDayData.leave = currentDayData.leave;
-
-    let orderCounter = 0;
-    for (let h = startHour; h < endHour; h++) {
-        const timeKey = `${String(h).padStart(2, '0')}:00-${String(h + 1).padStart(2, '0')}:00`;
-        const existingText = currentDayData[timeKey]?.text || '';
-        newDayData[timeKey] = { text: existingText, order: orderCounter++ };
+    if (!updatedYearlyData[currentYear].activities) {
+        updatedYearlyData[currentYear].activities = {};
     }
 
-    updatedYearlyData[year].activities[dateKey] = newDayData;
-    const currentYearData = updatedYearlyData[year];
+    const currentYearActivities = updatedYearlyData[currentYear].activities;
+
+    // Helper to generate new hourly slots for a day while preserving existing note/leave/custom text
+    const generateSlotsForDay = (dayObj = {}) => {
+        const newDay = {};
+        if (dayObj.note) newDay.note = dayObj.note;
+        if (dayObj.leave) newDay.leave = dayObj.leave;
+        if (dayObj._userCleared) newDay._userCleared = true;
+
+        let orderCounter = 0;
+        for (let h = startHour; h < endHour; h++) {
+            const timeKey = `${String(h).padStart(2, '0')}:00-${String(h + 1).padStart(2, '0')}:00`;
+            const existingText = dayObj[timeKey]?.text || '';
+            newDay[timeKey] = { text: existingText, order: orderCounter++ };
+        }
+        return newDay;
+    };
+
+    // Update the currently selected date explicitly
+    const selectedDateKey = getYYYYMMDD(state.selectedDate);
+    currentYearActivities[selectedDateKey] = generateSlotsForDay(currentYearActivities[selectedDateKey]);
+
+    // Update all existing days in currentYearActivities unless the day has custom typed activity text
+    Object.keys(currentYearActivities).forEach(dateKey => {
+        const dayObj = currentYearActivities[dateKey];
+        if (!dayObj) return;
+
+        const hasCustomText = Object.keys(dayObj).some(key => key !== '_userCleared' && key !== 'note' && key !== 'leave' && typeof dayObj[key]?.text === 'string' && dayObj[key].text.trim() !== '');
+
+        if (!hasCustomText && !dayObj._userCleared) {
+            currentYearActivities[dateKey] = generateSlotsForDay(dayObj);
+        }
+    });
+
+    const currentYearData = updatedYearlyData[currentYear];
 
     setState({
         yearlyData: updatedYearlyData,
@@ -5491,7 +5513,7 @@ async function confirmTimeSlots() {
             defaultEndHour: endHour
         });
         triggerTeamSync();
-        showMessage(i18n.t("messages.timeSlotsUpdated") || "Daily time slots updated successfully!", 'success');
+        showMessage(i18n.t("messages.timeSlotsUpdated") || "Daily time slots updated for all days!", 'success');
     } catch (error) {
         Logger.error("Failed to save time slots:", error);
         showMessage(i18n.t("messages.updateSaveError") || "Error saving time slots", "error");
