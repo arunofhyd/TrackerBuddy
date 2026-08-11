@@ -769,32 +769,18 @@ export function renderCalendar(preserveFocus = false) {
     const daysKey = (state.i18n?.getValue('common.shortDays')) ? 'common.shortDays' : 'common.days';
     const dayNames = state.i18n?.getValue(daysKey) || ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
-    DOM.dayToggles.innerHTML = '';
-    dayNames.forEach((name, idx) => {
-        const isVisible = state.dayVisibility[idx];
-        const btn = document.createElement('button');
-        const activeClass = isVisible
-            ? "bg-blue-100 text-blue-700 border-blue-200 dark:border-blue-800 dark:bg-blue-900/40 dark:text-blue-300"
-            : "bg-slate-50 text-slate-300 border-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-700";
+    if (DOM.dayToggles) {
+        DOM.dayToggles.innerHTML = '';
+    }
 
-        // Added flex-shrink-0 to prevent squeezing
-        btn.className = `flex-shrink-0 flex items-center justify-center w-8 h-8 rounded text-[10px] font-bold border transition-colors ${activeClass}`;
-        btn.onclick = () => toggleDay(idx);
-        btn.innerText = name.charAt(0);
-        DOM.dayToggles.appendChild(btn);
-    });
-
-    // 2. Grid Setup
-    const visibleCount = state.dayVisibility.filter(Boolean).length;
-    const gridCols = visibleCount + 1;
-    const style = `grid-template-columns: repeat(${gridCols}, minmax(100px, 1fr)); min-width: 900px;`;
+    // 2. Grid Setup (Always 7 days + 1 Weekly column = 8 columns)
+    const style = `grid-template-columns: repeat(8, minmax(100px, 1fr)); min-width: 900px;`;
     DOM.headerRow.style.cssText = style;
     DOM.calendarGrid.style.cssText = style;
 
     // 3. Headers
     DOM.headerRow.innerHTML = '';
     dayNames.forEach((name, idx) => {
-        if(!state.dayVisibility[idx]) return;
         const div = document.createElement('div');
         const textColor = idx === 0 ? "text-red-500" : "text-slate-400";
         div.className = `text-center text-xs font-bold ${textColor} uppercase py-1`;
@@ -871,80 +857,78 @@ export function renderCalendar(preserveFocus = false) {
                 weekActiveDays++;
             }
 
-            if (state.dayVisibility[i]) {
-                const baseOpacity = isCurrentMonth ? 'opacity-100' : 'opacity-40 hover:opacity-100 transition-opacity';
-                let cardBg = isToday ? 'bg-blue-50 dark:bg-blue-900/20' : 'bg-white dark:bg-slate-900';
-                const cardBorder = isToday ? 'border-blue-500 ring-1 ring-blue-500' : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700';
-                let dayText = isToday ? 'text-blue-600 dark:text-blue-400 font-bold' : 'text-slate-500 dark:text-slate-400 font-medium';
-                if (currentLoopDate.getDay() === 0) {
-                    dayText = isToday ? 'text-red-500 font-bold' : 'text-red-500 font-medium';
-                }
-                const footerBg = 'bg-yellow-50 dark:bg-yellow-900/10';
+            const baseOpacity = isCurrentMonth ? 'opacity-100' : 'opacity-40 hover:opacity-100 transition-opacity';
+            let cardBg = isToday ? 'bg-blue-50 dark:bg-blue-900/20' : 'bg-white dark:bg-slate-900';
+            const cardBorder = isToday ? 'border-blue-500 ring-1 ring-blue-500' : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700';
+            let dayText = isToday ? 'text-blue-600 dark:text-blue-400 font-bold' : 'text-slate-500 dark:text-slate-400 font-medium';
+            if (currentLoopDate.getDay() === 0) {
+                dayText = isToday ? 'text-red-500 font-bold' : 'text-red-500 font-medium';
+            }
+            const footerBg = 'bg-yellow-50 dark:bg-yellow-900/10';
 
-                let overlayStyle = '';
-                if (state.showTrackerData) {
-                    const currentYear = currentLoopDate.getFullYear();
-                    const trackerDayData = state.trackerYearlyData[currentYear]?.activities?.[dateKey];
-                    if (trackerDayData?.leave) {
-                        const leaveType = state.trackerLeaveTypes.find(lt => lt.id === trackerDayData.leave.typeId);
-                        if (leaveType) {
-                            // Convert hex to RGBA for consistency if possible, assuming hex color from picker
-                            const hex = leaveType.color.startsWith('#') ? leaveType.color : '#3b82f6';
-                            const alphaHex = '40'; // 25% opacity
+            let overlayStyle = '';
+            if (state.showTrackerData) {
+                const currentYear = currentLoopDate.getFullYear();
+                const trackerDayData = state.trackerYearlyData[currentYear]?.activities?.[dateKey];
+                if (trackerDayData?.leave) {
+                    const leaveType = state.trackerLeaveTypes.find(lt => lt.id === trackerDayData.leave.typeId);
+                    if (leaveType) {
+                        // Convert hex to RGBA for consistency if possible, assuming hex color from picker
+                        const hex = leaveType.color.startsWith('#') ? leaveType.color : '#3b82f6';
+                        const alphaHex = '40'; // 25% opacity
 
-                            if (trackerDayData.leave.dayType === 'half') {
-                                // Half day: Linear gradient
-                                // "half filled cells of the same leave type colour"
-                                // We use the color with 25% opacity (alphaHex) for the filled part
-                                const colorWithOpacity = `${hex}${alphaHex}`;
-                                overlayStyle = `background-image: linear-gradient(to bottom right, ${colorWithOpacity} 50%, transparent 50%) !important;`;
-                            } else {
-                                // Full day
-                                overlayStyle = `background-color: ${hex}${alphaHex} !important;`;
-                            }
+                        if (trackerDayData.leave.dayType === 'half') {
+                            // Half day: Linear gradient
+                            // "half filled cells of the same leave type colour"
+                            // We use the color with 25% opacity (alphaHex) for the filled part
+                            const colorWithOpacity = `${hex}${alphaHex}`;
+                            overlayStyle = `background-image: linear-gradient(to bottom right, ${colorWithOpacity} 50%, transparent 50%) !important;`;
+                        } else {
+                            // Full day
+                            overlayStyle = `background-color: ${hex}${alphaHex} !important;`;
                         }
                     }
                 }
+            }
 
-                const card = document.createElement('div');
-                card.className = `day-card min-h-[100px] border ${cardBorder} ${!overlayStyle ? cardBg : ''} ${baseOpacity}`;
-                if (overlayStyle) {
-                     card.style.cssText = overlayStyle;
-                }
+            const card = document.createElement('div');
+            card.className = `day-card min-h-[100px] border ${cardBorder} ${!overlayStyle ? cardBg : ''} ${baseOpacity}`;
+            if (overlayStyle) {
+                 card.style.cssText = overlayStyle;
+            }
 
-                const translatedTotalLabel = (state.i18n?.t('tog.total') || 'Total').toLowerCase();
+            const translatedTotalLabel = (state.i18n?.t('tog.total') || 'Total').toLowerCase();
 
-                // Restored structure exactly from prompt source
-                card.innerHTML = `
-                    <div class="day-header flex items-center justify-between px-1.5 pt-1">
-                        <span class="${dayText}">${currentLoopDate.getDate()}</span>
-                        ${showTopTotalBadge ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-200/80 dark:border-amber-700/50 shadow-xs" title="Total used: ${dailySum.toFixed(2)}h">${dailySum.toFixed(2)}h ${translatedTotalLabel}</span>` : ''}
-                        <button onclick="window.tog_insertValue('${dateKey}', 'main')" class="icon-btn text-slate-300 hover:text-blue-600 hover:bg-slate-100 dark:hover:bg-slate-800" title="Insert Memory">
+            // Restored structure exactly from prompt source
+            card.innerHTML = `
+                <div class="day-header flex items-center justify-between px-1.5 pt-1">
+                    <span class="${dayText}">${currentLoopDate.getDate()}</span>
+                    ${showTopTotalBadge ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-200/80 dark:border-amber-700/50 shadow-xs" title="Total used: ${dailySum.toFixed(2)}h">${dailySum.toFixed(2)}h ${translatedTotalLabel}</span>` : ''}
+                    <button onclick="window.tog_insertValue('${dateKey}', 'main')" class="icon-btn text-slate-300 hover:text-blue-600 hover:bg-slate-100 dark:hover:bg-slate-800" title="Insert Memory">
+                        <!-- lucide arrow-down-to-line replacement -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down-to-line w-3 h-3"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
+                    </button>
+                </div>
+                <div class="day-body">
+                    <input type="number" step="0.1"
+                        data-key="${dateKey}" data-type="main"
+                        class="input-field bg-transparent border-none font-mono font-bold text-center text-xl w-full text-slate-900 dark:text-white"
+                        value="${val}" onchange="window.tog_handleInputChange('${dateKey}', this.value)">
+                </div>
+                <div class="day-footer ${footerBg}">
+                    <div class="flex items-center w-full px-1">
+                        <button onclick="window.tog_insertValue('${bonusKey}', 'bonus')" class="icon-btn text-yellow-500 hover:text-yellow-700 hover:bg-yellow-100 dark:hover:bg-yellow-900/50 me-1" title="Insert Memory">
                             <!-- lucide arrow-down-to-line replacement -->
                             <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down-to-line w-3 h-3"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
                         </button>
-                    </div>
-                    <div class="day-body">
                         <input type="number" step="0.1"
-                            data-key="${dateKey}" data-type="main"
-                            class="input-field bg-transparent border-none font-mono font-bold text-center text-xl w-full text-slate-900 dark:text-white"
-                            value="${val}" onchange="window.tog_handleInputChange('${dateKey}', this.value)">
+                            data-key="${dateKey}" data-type="bonus"
+                            class="input-field bg-transparent border-none font-mono font-bold text-center text-xs w-full text-yellow-700 dark:text-yellow-500 placeholder-yellow-200 dark:placeholder-yellow-700 tog-bonus-input"
+                            value="${bonusVal}" placeholder="-" onchange="window.tog_handleInputChange('${bonusKey}', this.value)">
                     </div>
-                    <div class="day-footer ${footerBg}">
-                        <div class="flex items-center w-full px-1">
-                            <button onclick="window.tog_insertValue('${bonusKey}', 'bonus')" class="icon-btn text-yellow-500 hover:text-yellow-700 hover:bg-yellow-100 dark:hover:bg-yellow-900/50 me-1" title="Insert Memory">
-                                <!-- lucide arrow-down-to-line replacement -->
-                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down-to-line w-3 h-3"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
-                            </button>
-                            <input type="number" step="0.1"
-                                data-key="${dateKey}" data-type="bonus"
-                                class="input-field bg-transparent border-none font-mono font-bold text-center text-xs w-full text-yellow-700 dark:text-yellow-500 placeholder-yellow-200 dark:placeholder-yellow-700 tog-bonus-input"
-                                value="${bonusVal}" placeholder="-" onchange="window.tog_handleInputChange('${bonusKey}', this.value)">
-                        </div>
-                    </div>
-                `;
-                weekNodes.push(card);
-            }
+                </div>
+            `;
+            weekNodes.push(card);
             currentLoopDate.setDate(currentLoopDate.getDate() + 1);
         }
 
