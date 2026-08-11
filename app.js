@@ -852,9 +852,8 @@ function renderDailyActivities() {
         }
 
         const hasStoredActivities = Object.keys(dailyActivitiesMap).filter(key => key !== '_userCleared' && key !== 'note' && key !== 'leave').length > 0;
-        const hasCustomText = hasStoredActivities && Object.keys(dailyActivitiesMap).some(key => key !== '_userCleared' && key !== 'note' && key !== 'leave' && typeof dailyActivitiesMap[key]?.text === 'string' && dailyActivitiesMap[key].text.trim() !== '');
 
-        if (hasCustomText) {
+        if (hasStoredActivities) {
             dailyActivitiesArray = Object.keys(dailyActivitiesMap)
                 .filter(timeKey => timeKey !== '_userCleared' && timeKey !== 'note' && timeKey !== 'leave')
                 .map(timeKey => {
