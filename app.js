@@ -30,7 +30,8 @@ import {
     TOG_APP_NAME,
     BACKUP_PREFIX,
     DEFAULT_TIME_SLOTS,
-    LONG_PRESS_DURATION
+    LONG_PRESS_DURATION,
+    NOTIFICATION_TIMEOUT
 } from './constants.js';
 import { createInitialState } from './services/state.js';
 import { Logger } from './services/logger.js';
@@ -572,7 +573,7 @@ function showMessage(msg, type = 'info') {
 
     // Auto-dismiss
     clearTimeout(DOM.messageDisplay.dataset.timeoutId);
-    const timeoutId = setTimeout(() => hideMessage(), 3000);
+    const timeoutId = setTimeout(() => hideMessage(), NOTIFICATION_TIMEOUT);
     DOM.messageDisplay.dataset.timeoutId = timeoutId;
 }
 
@@ -623,7 +624,7 @@ function setupMessageSwipe() {
             el.style.opacity = '1';
 
             // Resume auto-dismiss
-            const timeoutId = setTimeout(() => hideMessage(), 3000);
+            const timeoutId = setTimeout(() => hideMessage(), NOTIFICATION_TIMEOUT);
             el.dataset.timeoutId = timeoutId;
              if (DOM.messageProgress) {
                 DOM.messageProgress.style.transition = 'width 3s linear';

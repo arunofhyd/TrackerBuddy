@@ -64,6 +64,8 @@ export const DEFAULT_TIME_SLOTS = {
 
 export const LONG_PRESS_DURATION = 500;
 
+export const NOTIFICATION_TIMEOUT = 3000;
+
 // Industry standard capping limit for half-day leave total hours
 export const HALF_DAY_CAPPING_MAX_HOURS = 5.2;
 
