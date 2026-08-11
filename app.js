@@ -672,8 +672,9 @@ function updateView() {
 
 function renderActionButtons() {
     // Logic for Floating Confirm Button visibility and Bottom Controls
+    const isMonthView = state.currentView === VIEW_MODES.MONTH;
     const hasSelection = state.leaveSelection.size > 0 && state.selectedLeaveTypeId;
-    if (hasSelection) {
+    if (isMonthView && hasSelection) {
         DOM.floatingConfirmContainer.classList.add('visible');
 
         // Dynamically show Delete button if ANY selected date contains an existing leave
