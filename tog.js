@@ -1,5 +1,5 @@
 import { doc, onSnapshot, setDoc, updateDoc, deleteField } from './services/firebase.js';
-import { LOCAL_STORAGE_KEYS, TOG_BACKUP_PREFIX, COLLECTIONS } from './constants.js';
+import { LOCAL_STORAGE_KEYS, TOG_BACKUP_PREFIX, COLLECTIONS, HALF_DAY_CAPPING_MAX_HOURS } from './constants.js';
 
 let state = {
     viewDate: new Date(),
@@ -854,7 +854,8 @@ export function renderCalendar(preserveFocus = false) {
 
             if (state.halfDayCapping && isHalfDayLeave) {
                 if (numVal > 0 || numBonus > 0) {
-                    dailySum = Math.min(state.expectedDaily || 5.2, (numVal * 2) + numBonus);
+                    // Cap half day leaves to HALF_DAY_CAPPING_MAX_HOURS (industry standard constant in constants.js)
+                    dailySum = Math.min(HALF_DAY_CAPPING_MAX_HOURS, (numVal * 2) + numBonus);
                     showTopTotalBadge = true;
                 }
             } else if (numBonus > 0) {

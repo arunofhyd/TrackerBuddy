@@ -64,6 +64,9 @@ export const DEFAULT_TIME_SLOTS = {
 
 export const LONG_PRESS_DURATION = 500;
 
+// Industry standard capping limit for half-day leave total hours
+export const HALF_DAY_CAPPING_MAX_HOURS = 5.2;
+
 export const LOCAL_STORAGE_KEYS = {
     SESSION_MODE: 'sessionMode',
     GUEST_USER_DATA: 'guestUserData',
