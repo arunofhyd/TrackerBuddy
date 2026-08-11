@@ -4572,7 +4572,11 @@ function renderTeamDashboard() {
         `;
     });
 
-    const headerTitleText = (i18n.t('team.teamMembersHeader') || 'Team Members - {count}').replace('{count}', sortedMembers.length);
+    let rawHeader = i18n.t('team.teamMembersHeader');
+    if (!rawHeader || rawHeader === 'team.teamMembersHeader' || !rawHeader.includes('{count}')) {
+        rawHeader = 'Team Members - {count}';
+    }
+    const headerTitleText = rawHeader.replace('{count}', sortedMembers.length);
 
     render(html`
         ${calendarTemplate}
@@ -4582,67 +4586,81 @@ function renderTeamDashboard() {
         </div>
     `, DOM.teamDashboardContent);
 
-    // Attach Calendar Navigation Listeners
-    document.getElementById('team-cal-header-text')?.addEventListener('click', () => {
-        state.pickerYear = state.teamDashboardStartDate.getFullYear();
-        state.pickerCallback = (selectedDate) => {
-            state.teamDashboardStartDate = new Date(selectedDate);
-            if (state.teamDashboardViewMode === 'week') {
-                state.teamDashboardStartDate.setDate(state.teamDashboardStartDate.getDate() - state.teamDashboardStartDate.getDay());
+    // Attach Delegated Team Dashboard Navigation Listeners ONLY ONCE on container
+    if (DOM.teamDashboardModal && !DOM.teamDashboardModal._navListenersAttached) {
+        DOM.teamDashboardModal._navListenersAttached = true;
+
+        DOM.teamDashboardModal.addEventListener('click', (e) => {
+            const headerTextBtn = e.target.closest('#team-cal-header-text');
+            if (headerTextBtn) {
+                state.pickerYear = state.teamDashboardStartDate.getFullYear();
+                state.pickerCallback = (selectedDate) => {
+                    state.teamDashboardStartDate = new Date(selectedDate);
+                    if (state.teamDashboardViewMode === 'week') {
+                        state.teamDashboardStartDate.setDate(state.teamDashboardStartDate.getDate() - state.teamDashboardStartDate.getDay());
+                    } else {
+                        state.teamDashboardStartDate.setDate(1);
+                    }
+                    renderTeamDashboard();
+                };
+                renderMonthPicker();
+                DOM.monthPickerModal?.classList.add('visible');
+                return;
             }
-            renderTeamDashboard();
-        };
-        renderMonthPicker();
-        DOM.monthPickerModal.classList.add('visible');
-    });
 
-    document.getElementById('team-cal-prev')?.addEventListener('click', () => {
-        if (state.teamDashboardViewMode === 'week') {
-            state.teamDashboardStartDate.setDate(state.teamDashboardStartDate.getDate() - 7);
-        } else {
-            state.teamDashboardStartDate.setDate(1);
-            state.teamDashboardStartDate.setMonth(state.teamDashboardStartDate.getMonth() - 1);
-        }
-        renderTeamDashboard();
-    });
+            const prevBtn = e.target.closest('#team-cal-prev');
+            if (prevBtn) {
+                if (state.teamDashboardViewMode === 'week') {
+                    state.teamDashboardStartDate.setDate(state.teamDashboardStartDate.getDate() - 7);
+                } else {
+                    const y = state.teamDashboardStartDate.getFullYear();
+                    const m = state.teamDashboardStartDate.getMonth();
+                    state.teamDashboardStartDate = new Date(y, m - 1, 1);
+                }
+                renderTeamDashboard();
+                return;
+            }
 
-    document.getElementById('team-cal-next')?.addEventListener('click', () => {
-        if (state.teamDashboardViewMode === 'week') {
-            state.teamDashboardStartDate.setDate(state.teamDashboardStartDate.getDate() + 7);
-        } else {
-            state.teamDashboardStartDate.setDate(1);
-            state.teamDashboardStartDate.setMonth(state.teamDashboardStartDate.getMonth() + 1);
-        }
-        renderTeamDashboard();
-    });
+            const nextBtn = e.target.closest('#team-cal-next');
+            if (nextBtn) {
+                if (state.teamDashboardViewMode === 'week') {
+                    state.teamDashboardStartDate.setDate(state.teamDashboardStartDate.getDate() + 7);
+                } else {
+                    const y = state.teamDashboardStartDate.getFullYear();
+                    const m = state.teamDashboardStartDate.getMonth();
+                    state.teamDashboardStartDate = new Date(y, m + 1, 1);
+                }
+                renderTeamDashboard();
+                return;
+            }
 
-    document.getElementById('team-cal-today')?.addEventListener('click', () => {
-        state.teamDashboardStartDate = new Date();
-        if (state.teamDashboardViewMode === 'week') {
-            state.teamDashboardStartDate.setDate(state.teamDashboardStartDate.getDate() - state.teamDashboardStartDate.getDay());
-        } else {
-            state.teamDashboardStartDate.setDate(1);
-        }
-        renderTeamDashboard();
-    });
-
-    const viewToggle = DOM.teamDashboardContent.querySelector('.day-type-toggle');
-    if (viewToggle) {
-        viewToggle.addEventListener('click', (e) => {
-            const btn = e.target.closest('.toggle-btn');
-            if (!btn) return;
-            const val = btn.dataset.value;
-            if (val && val !== state.teamDashboardViewMode) {
-                state.teamDashboardViewMode = val;
-
-                if (val === 'week') {
-                    const snapDate = new Date(state.teamDashboardStartDate);
-                    snapDate.setDate(snapDate.getDate() - snapDate.getDay());
-                    state.teamDashboardStartDate = snapDate;
+            const todayBtn = e.target.closest('#team-cal-today');
+            if (todayBtn) {
+                state.teamDashboardStartDate = new Date();
+                if (state.teamDashboardViewMode === 'week') {
+                    state.teamDashboardStartDate.setDate(state.teamDashboardStartDate.getDate() - state.teamDashboardStartDate.getDay());
                 } else {
                     state.teamDashboardStartDate.setDate(1);
                 }
                 renderTeamDashboard();
+                return;
+            }
+
+            const toggleBtn = e.target.closest('.day-type-toggle .toggle-btn');
+            if (toggleBtn) {
+                const val = toggleBtn.dataset.value;
+                if (val && val !== state.teamDashboardViewMode) {
+                    state.teamDashboardViewMode = val;
+                    if (val === 'week') {
+                        const snapDate = new Date(state.teamDashboardStartDate);
+                        snapDate.setDate(snapDate.getDate() - snapDate.getDay());
+                        state.teamDashboardStartDate = snapDate;
+                    } else {
+                        state.teamDashboardStartDate.setDate(1);
+                    }
+                    renderTeamDashboard();
+                }
+                return;
             }
         });
     }
@@ -5631,11 +5649,11 @@ async function confirmTimeSlots() {
         };
 
         if (DOM.resetModalText) {
-            DOM.resetModalText.textContent = i18n.t('admin.swipeToDeleteDesc') || 'This will delete leaves from the selected dates. Are you sure?';
+            DOM.resetModalText.textContent = i18n.t('tracker.msgLeavesRemovalConfirmation') || 'This will remove leaves for selected days.';
         }
         const confirmBtn = DOM.confirmResetModal?.querySelector('#confirm-reset-btn');
         if (confirmBtn) {
-            confirmBtn.textContent = i18n.t('tracker.delete') || 'Delete';
+            confirmBtn.textContent = i18n.t('tracker.deleteLeaveEntry') || 'Delete Leave';
         }
         DOM.confirmResetModal?.classList.add('visible');
     });
