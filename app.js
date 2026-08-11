@@ -1653,12 +1653,14 @@ async function updateActivityOrder() {
     let dayData = updatedYearlyData[year].activities[dateKey];
 
     // If dayData doesn't exist or has no stored activities, populate default slots first if weekday
+    const startH = state.defaultStartHour ?? 8;
+    const endH = state.defaultEndHour ?? 18;
     const hasStored = dayData && Object.keys(dayData).filter(key => key !== '_userCleared' && key !== 'note' && key !== 'leave').length > 0;
     if (!hasStored && (!dayData || dayData._userCleared !== true) && state.selectedDate.getDay() !== 0) {
         dayData = dayData ? { ...dayData } : {};
-        for (let h = 8; h <= 17; h++) {
+        for (let h = startH; h < endH; h++) {
             const timeKey = `${String(h).padStart(2, '0')}:00-${String(h + 1).padStart(2, '0')}:00`;
-            if (!dayData[timeKey]) dayData[timeKey] = { text: "", order: h - 8 };
+            if (!dayData[timeKey]) dayData[timeKey] = { text: "", order: h - startH };
         }
     } else if (!dayData) {
         dayData = {};
