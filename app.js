@@ -915,7 +915,13 @@ function renderDailyActivities() {
             }
         });
 
-        render(html`${rows}`, DOM.dailyActivityTableBody);
+        try {
+            render(html`${rows}`, DOM.dailyActivityTableBody);
+        } catch (renderErr) {
+            Logger.warn("lit-html reconciliation warning after DOM edit, attempting clean DOM render:", renderErr);
+            if (DOM.dailyActivityTableBody) DOM.dailyActivityTableBody.innerHTML = '';
+            render(html`${rows}`, DOM.dailyActivityTableBody);
+        }
     } catch (error) {
         Logger.error("Error rendering daily activities:", error);
         // Fallback or empty state
@@ -1385,11 +1391,15 @@ function handleUpdateActivityText(dayDataCopy, payload) {
 }
 
 function handleUpdateTime(dayDataCopy, payload) {
-    const { oldTimeKey, newTimeKey } = payload;
+    let { oldTimeKey, newTimeKey } = payload;
     if (!newTimeKey) {
         showMessage(i18n.t("messages.timeEmpty"), 'error');
         return null;
     }
+    // Clean newTimeKey: strip newlines and replace forbidden Firestore chars
+    newTimeKey = newTimeKey.replace(/[\r\n]/g, '').trim().replace(/[./]/g, ':');
+    payload.newTimeKey = newTimeKey;
+
     if (Object.prototype.hasOwnProperty.call(dayDataCopy, newTimeKey) && oldTimeKey !== newTimeKey) {
         showMessage(i18n.t("messages.timeExists").replace('{time}', newTimeKey), 'error');
         return null;
@@ -4890,6 +4900,24 @@ document?.addEventListener('click', (e) => {
         triggerHapticFeedback('light');
     }
 });
+
+    tableBody?.addEventListener('paste', e => {
+        const target = e.target.closest('.activity-text-editable, .time-editable');
+        if (!target) return;
+        e.preventDefault();
+        const clipboardData = e.clipboardData || window.clipboardData;
+        const text = clipboardData ? clipboardData.getData('text/plain') : '';
+        const cleanText = target.classList.contains('time-editable') ? text.replace(/[\r\n]/g, '').trim() : text;
+        if (document.queryCommandSupported && document.queryCommandSupported('insertText')) {
+            document.execCommand('insertText', false, cleanText);
+        } else {
+            const selection = window.getSelection();
+            if (selection.rangeCount) {
+                selection.getRangeAt(0).deleteContents();
+                selection.getRangeAt(0).insertNode(document.createTextNode(cleanText));
+            }
+        }
+    });
 
     tableBody?.addEventListener('focusout', e => {
         const target = e.target;
