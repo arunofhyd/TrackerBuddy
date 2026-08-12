@@ -834,7 +834,13 @@ function renderCalendar() {
         currentView: state.currentView
     };
 
-    render(renderCalendarComponent(props), DOM.calendarView);
+    try {
+        render(renderCalendarComponent(props), DOM.calendarView);
+    } catch (err) {
+        Logger.warn("Calendar lit-html render warning, attempting clean DOM render:", err);
+        if (DOM.calendarView) DOM.calendarView.innerHTML = '';
+        render(renderCalendarComponent(props), DOM.calendarView);
+    }
 }
 
 function renderDailyActivities() {
@@ -3047,7 +3053,13 @@ function renderLeavePills() {
         </button>`;
     });
 
-    render(html`${pills}`, DOM.leavePillsContainer);
+    try {
+        render(html`${pills}`, DOM.leavePillsContainer);
+    } catch (err) {
+        Logger.warn("Leave pills lit-html render warning, attempting clean DOM render:", err);
+        if (DOM.leavePillsContainer) DOM.leavePillsContainer.innerHTML = '';
+        render(html`${pills}`, DOM.leavePillsContainer);
+    }
 }
 
 function calculateLeaveBalances() {
@@ -3290,7 +3302,13 @@ function renderLeaveStats() {
         `;
     });
 
-    render(html`<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4">${stats}</div>`, DOM.leaveStatsSection);
+    try {
+        render(html`<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4">${stats}</div>`, DOM.leaveStatsSection);
+    } catch (err) {
+        Logger.warn("Leave stats lit-html render warning, attempting clean DOM render:", err);
+        if (DOM.leaveStatsSection) DOM.leaveStatsSection.innerHTML = '';
+        render(html`<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4">${stats}</div>`, DOM.leaveStatsSection);
+    }
 }
 
 function openLeaveCustomizationModal() {
@@ -4608,13 +4626,25 @@ function renderTeamDashboard() {
     }
     const headerTitleText = rawHeader.replace('{count}', sortedMembers.length);
 
-    render(html`
-        ${calendarTemplate}
-        <h3 class="text-xl font-bold mb-4">${headerTitleText}</h3>
-        <div class="space-y-3">
-            ${memberTemplates}
-        </div>
-    `, DOM.teamDashboardContent);
+    try {
+        render(html`
+            ${calendarTemplate}
+            <h3 class="text-xl font-bold mb-4">${headerTitleText}</h3>
+            <div class="space-y-3">
+                ${memberTemplates}
+            </div>
+        `, DOM.teamDashboardContent);
+    } catch (err) {
+        Logger.warn("Team dashboard lit-html render warning, attempting clean DOM render:", err);
+        if (DOM.teamDashboardContent) DOM.teamDashboardContent.innerHTML = '';
+        render(html`
+            ${calendarTemplate}
+            <h3 class="text-xl font-bold mb-4">${headerTitleText}</h3>
+            <div class="space-y-3">
+                ${memberTemplates}
+            </div>
+        `, DOM.teamDashboardContent);
+    }
 
     // Attach Delegated Team Dashboard Navigation Listeners ONLY ONCE on container
     if (DOM.teamDashboardModal && !DOM.teamDashboardModal._navListenersAttached) {
