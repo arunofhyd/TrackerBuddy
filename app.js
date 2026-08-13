@@ -1525,7 +1525,9 @@ async function saveData(action) {
     const dataToSave = {
         yearlyData: updatedYearlyData,
         leaveTypes: state.leaveTypes,
-        lastUpdated: timestamp
+        lastUpdated: timestamp,
+        defaultStartHour: state.defaultStartHour ?? DEFAULT_TIME_SLOTS.START_HOUR,
+        defaultEndHour: state.defaultEndHour ?? DEFAULT_TIME_SLOTS.END_HOUR
     };
 
     renderStorageUsage(calculateDataSize(dataToSave));
@@ -1570,8 +1572,20 @@ function loadDataFromLocalStorage() {
 
 function saveDataToLocalStorage(data) {
     try {
+        if (state.defaultStartHour !== undefined) {
+            data.defaultStartHour = state.defaultStartHour;
+        }
+        if (state.defaultEndHour !== undefined) {
+            data.defaultEndHour = state.defaultEndHour;
+        }
         renderStorageUsage(calculateDataSize(data));
         localStorage.setItem(LOCAL_STORAGE_KEYS.GUEST_USER_DATA, JSON.stringify(data));
+        if (state.defaultStartHour !== undefined) {
+            localStorage.setItem(LOCAL_STORAGE_KEYS.DEFAULT_START_HOUR, String(state.defaultStartHour));
+        }
+        if (state.defaultEndHour !== undefined) {
+            localStorage.setItem(LOCAL_STORAGE_KEYS.DEFAULT_END_HOUR, String(state.defaultEndHour));
+        }
     } catch (error) {
         Logger.error("Error saving local data:", error);
         showMessage(i18n.t("admin.msgSaveLocalError"), 'error');
@@ -2457,7 +2471,15 @@ function handleInlineEditBlur(event) {
                 saveData({ type: ACTION_TYPES.UPDATE_TIME, payload: { oldTimeKey: timeKey, newTimeKey } });
             }
         } else {
-            saveData({ type: ACTION_TYPES.UPDATE_ACTIVITY_TEXT, payload: { timeKey: timeKey, newText: target.innerText.trim() } });
+            const dateKey = getYYYYMMDD(state.selectedDate);
+            const year = state.selectedDate.getFullYear();
+            const existingText = (state.yearlyData[year]?.activities?.[dateKey]?.[timeKey]?.text || '').trim();
+            const newText = target.innerText.trim();
+
+            // Only save if the activity text value has actually changed
+            if (newText !== existingText) {
+                saveData({ type: ACTION_TYPES.UPDATE_ACTIVITY_TEXT, payload: { timeKey: timeKey, newText: newText } });
+            }
         }
     }
     target.classList.remove('editing');
