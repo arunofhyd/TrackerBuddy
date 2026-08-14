@@ -2568,62 +2568,76 @@ function loadSplashScreenVideo() {
     const splashImage = document.getElementById('splash-image');
     if (!splashImage) return;
 
-    if (document.getElementById('splash-video')) return;
+    let video = document.getElementById('splash-video');
+    if (!video) {
+        const videoSrc = splashImage.dataset.videoSrc;
+        if (!videoSrc) return;
 
-    const videoSrc = splashImage.dataset.videoSrc;
-    if (!videoSrc) return;
+        video = document.createElement('video');
+        video.id = 'splash-video';
+        video.style.position = 'absolute';
+        video.style.top = '50%';
+        video.style.left = '50%';
+        video.style.minWidth = '100%';
+        video.style.minHeight = '100%';
+        video.style.width = 'auto';
+        video.style.height = 'auto';
+        video.style.transform = 'translateX(-50%) translateY(-50%)';
+        video.style.objectFit = 'cover';
+        video.style.zIndex = '11';
+        video.style.opacity = '0';
+        video.style.transition = 'opacity 0.5s ease-in';
+        video.autoplay = true;
+        video.loop = true;
+        video.defaultMuted = true;
+        video.muted = true;
+        video.volume = 0;
+        video.playsInline = true;
+        video.setAttribute('muted', '');
+        video.setAttribute('playsinline', '');
+        video.setAttribute('webkit-playsinline', '');
+        video.preload = 'auto';
 
-    const video = document.createElement('video');
-    video.id = 'splash-video';
-    video.style.position = 'absolute';
-    video.style.top = '50%';
-    video.style.left = '50%';
-    video.style.minWidth = '100%';
-    video.style.minHeight = '100%';
-    video.style.width = 'auto';
-    video.style.height = 'auto';
-    video.style.transform = 'translateX(-50%) translateY(-50%)';
-    video.style.objectFit = 'cover';
-    video.style.zIndex = '11';
-    video.style.opacity = '0';
-    video.style.transition = 'opacity 0.5s ease-in';
-    video.autoplay = true;
-    video.loop = true;
-    video.muted = true;
-    video.playsInline = true;
-    video.setAttribute('muted', '');
-    video.setAttribute('playsinline', '');
-    video.preload = 'auto';
+        // Set src directly for better compatibility
+        video.src = videoSrc;
 
-    // Set src directly for better compatibility
-    video.src = videoSrc;
+        const track = document.createElement('track');
+        track.kind = 'captions';
+        track.label = 'English';
+        track.srclang = 'en';
+        track.src = 'data:text/vtt;base64,V0VCVVRUClxu'; // Empty VTT file
+        track.default = true;
+        video.appendChild(track);
 
-    const track = document.createElement('track');
-    track.kind = 'captions';
-    track.label = 'English';
-    track.srclang = 'en';
-    track.src = 'data:text/vtt;base64,V0VCVVRUClxu'; // Empty VTT file
-    track.default = true;
-    video.appendChild(track);
+        // Append to DOM FIRST so browser allows autoplay policy
+        splashImage.parentNode.insertBefore(video, splashImage.nextSibling);
+    }
 
     const showAndPlayVideo = () => {
         video.style.opacity = '1';
-        video.play().catch(error => {
-            Logger.warn("Splash video playback error:", error);
-        });
+        const promise = video.play();
+        if (promise !== undefined) {
+            promise.catch(error => {
+                Logger.warn("Splash video playback error or waiting for gesture:", error);
+            });
+        }
     };
 
-    video.addEventListener('canplay', showAndPlayVideo, { once: true });
-    video.addEventListener('loadeddata', showAndPlayVideo, { once: true });
+    video.addEventListener('canplay', showAndPlayVideo);
+    video.addEventListener('canplaythrough', showAndPlayVideo);
+    video.addEventListener('loadeddata', showAndPlayVideo);
+    video.addEventListener('loadedmetadata', showAndPlayVideo);
 
-    // Append to DOM FIRST so browser allows autoplay policy
-    splashImage.parentNode.insertBefore(video, splashImage.nextSibling);
+    showAndPlayVideo();
 
-    if (video.readyState >= 2) {
+    // Unlock video playback on user touch/click gesture if autoplay policy paused it
+    const unlockPlayback = () => {
         showAndPlayVideo();
-    } else {
-        video.play().catch(() => {});
-    }
+        document.removeEventListener('click', unlockPlayback);
+        document.removeEventListener('touchstart', unlockPlayback);
+    };
+    document.addEventListener('click', unlockPlayback, { once: true });
+    document.addEventListener('touchstart', unlockPlayback, { once: true });
 }
 
 
