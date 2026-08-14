@@ -2568,6 +2568,8 @@ function loadSplashScreenVideo() {
     const splashImage = document.getElementById('splash-image');
     if (!splashImage) return;
 
+    if (document.getElementById('splash-video')) return;
+
     const videoSrc = splashImage.dataset.videoSrc;
     if (!videoSrc) return;
 
@@ -2589,6 +2591,8 @@ function loadSplashScreenVideo() {
     video.loop = true;
     video.muted = true;
     video.playsInline = true;
+    video.setAttribute('muted', '');
+    video.setAttribute('playsinline', '');
     video.preload = 'auto';
 
     // Set src directly for better compatibility
@@ -2602,20 +2606,24 @@ function loadSplashScreenVideo() {
     track.default = true;
     video.appendChild(track);
 
-    const showVideo = () => {
+    const showAndPlayVideo = () => {
         video.style.opacity = '1';
+        video.play().catch(error => {
+            Logger.warn("Splash video playback error:", error);
+        });
     };
 
-    // Use addEventListener for better reliability
-    video?.addEventListener('canplay', showVideo, { once: true });
-    video?.addEventListener('loadeddata', showVideo, { once: true });
+    video.addEventListener('canplay', showAndPlayVideo, { once: true });
+    video.addEventListener('loadeddata', showAndPlayVideo, { once: true });
 
-    // Explicitly try to play
-    video.play().catch(error => {
-        Logger.warn("Autoplay failed:", error);
-    });
-
+    // Append to DOM FIRST so browser allows autoplay policy
     splashImage.parentNode.insertBefore(video, splashImage.nextSibling);
+
+    if (video.readyState >= 2) {
+        showAndPlayVideo();
+    } else {
+        video.play().catch(() => {});
+    }
 }
 
 
