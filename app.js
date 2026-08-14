@@ -2565,37 +2565,57 @@ function handleLogoTap() {
 }
 
 function loadSplashScreenVideo() {
-    const video = document.getElementById('splash-video');
-    if (!video) return;
+    const splashImage = document.getElementById('splash-image');
+    if (!splashImage) return;
 
-    video.defaultMuted = true;
+    const videoSrc = splashImage.dataset.videoSrc;
+    if (!videoSrc) return;
+
+    const video = document.createElement('video');
+    video.id = 'splash-video';
+    video.style.position = 'absolute';
+    video.style.top = '50%';
+    video.style.left = '50%';
+    video.style.minWidth = '100%';
+    video.style.minHeight = '100%';
+    video.style.width = 'auto';
+    video.style.height = 'auto';
+    video.style.transform = 'translateX(-50%) translateY(-50%)';
+    video.style.objectFit = 'cover';
+    video.style.zIndex = '11';
+    video.style.opacity = '0';
+    video.style.transition = 'opacity 0.5s ease-in';
+    video.autoplay = true;
+    video.loop = true;
     video.muted = true;
-    video.volume = 0;
+    video.playsInline = true;
+    video.preload = 'auto';
 
-    const playVideo = () => {
-        const promise = video.play();
-        if (promise !== undefined) {
-            promise.catch(error => {
-                Logger.warn("Splash video playback error or waiting for gesture:", error);
-            });
-        }
+    // Set src directly for better compatibility
+    video.src = videoSrc;
+
+    const track = document.createElement('track');
+    track.kind = 'captions';
+    track.label = 'English';
+    track.srclang = 'en';
+    track.src = 'data:text/vtt;base64,V0VCVVRUClxu'; // Empty VTT file
+    track.default = true;
+    video.appendChild(track);
+
+    const showVideo = () => {
+        video.style.opacity = '1';
     };
 
-    video.addEventListener('canplay', playVideo);
-    video.addEventListener('canplaythrough', playVideo);
-    video.addEventListener('loadeddata', playVideo);
-    video.addEventListener('loadedmetadata', playVideo);
+    // Use addEventListener for better reliability
+    video?.addEventListener('canplay', showVideo, { once: true });
+    video?.addEventListener('loadeddata', showVideo, { once: true });
 
-    playVideo();
+    // Explicitly try to play
+    video.play().catch(error => {
+        Logger.warn("Autoplay failed:", error);
+    });
 
-    // Unlock video playback on first user touch/click gesture if browser held autoplay
-    const unlockPlayback = () => {
-        playVideo();
-        document.removeEventListener('click', unlockPlayback);
-        document.removeEventListener('touchstart', unlockPlayback);
-    };
-    document.addEventListener('click', unlockPlayback, { once: true });
-    document.addEventListener('touchstart', unlockPlayback, { once: true });
+    splashImage.parentNode.insertBefore(video, splashImage.nextSibling);
 }
 
 
