@@ -2565,56 +2565,14 @@ function handleLogoTap() {
 }
 
 function loadSplashScreenVideo() {
-    const splashImage = document.getElementById('splash-image');
-    if (!splashImage) return;
+    const video = document.getElementById('splash-video');
+    if (!video) return;
 
-    let video = document.getElementById('splash-video');
-    if (!video) {
-        const videoSrc = splashImage.dataset.videoSrc;
-        if (!videoSrc) return;
+    video.defaultMuted = true;
+    video.muted = true;
+    video.volume = 0;
 
-        video = document.createElement('video');
-        video.id = 'splash-video';
-        video.style.position = 'absolute';
-        video.style.top = '50%';
-        video.style.left = '50%';
-        video.style.minWidth = '100%';
-        video.style.minHeight = '100%';
-        video.style.width = 'auto';
-        video.style.height = 'auto';
-        video.style.transform = 'translateX(-50%) translateY(-50%)';
-        video.style.objectFit = 'cover';
-        video.style.zIndex = '11';
-        video.style.opacity = '0';
-        video.style.transition = 'opacity 0.5s ease-in';
-        video.autoplay = true;
-        video.loop = true;
-        video.defaultMuted = true;
-        video.muted = true;
-        video.volume = 0;
-        video.playsInline = true;
-        video.setAttribute('muted', '');
-        video.setAttribute('playsinline', '');
-        video.setAttribute('webkit-playsinline', '');
-        video.preload = 'auto';
-
-        // Set src directly for better compatibility
-        video.src = videoSrc;
-
-        const track = document.createElement('track');
-        track.kind = 'captions';
-        track.label = 'English';
-        track.srclang = 'en';
-        track.src = 'data:text/vtt;base64,V0VCVVRUClxu'; // Empty VTT file
-        track.default = true;
-        video.appendChild(track);
-
-        // Append to DOM FIRST so browser allows autoplay policy
-        splashImage.parentNode.insertBefore(video, splashImage.nextSibling);
-    }
-
-    const showAndPlayVideo = () => {
-        video.style.opacity = '1';
+    const playVideo = () => {
         const promise = video.play();
         if (promise !== undefined) {
             promise.catch(error => {
@@ -2623,16 +2581,16 @@ function loadSplashScreenVideo() {
         }
     };
 
-    video.addEventListener('canplay', showAndPlayVideo);
-    video.addEventListener('canplaythrough', showAndPlayVideo);
-    video.addEventListener('loadeddata', showAndPlayVideo);
-    video.addEventListener('loadedmetadata', showAndPlayVideo);
+    video.addEventListener('canplay', playVideo);
+    video.addEventListener('canplaythrough', playVideo);
+    video.addEventListener('loadeddata', playVideo);
+    video.addEventListener('loadedmetadata', playVideo);
 
-    showAndPlayVideo();
+    playVideo();
 
-    // Unlock video playback on user touch/click gesture if autoplay policy paused it
+    // Unlock video playback on first user touch/click gesture if browser held autoplay
     const unlockPlayback = () => {
-        showAndPlayVideo();
+        playVideo();
         document.removeEventListener('click', unlockPlayback);
         document.removeEventListener('touchstart', unlockPlayback);
     };
