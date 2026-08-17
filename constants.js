@@ -87,3 +87,39 @@ export const LOCAL_STORAGE_KEYS = {
 };
 
 export const NOTIFICATION_SHAPE = 'rounded-full';
+
+export const AVATAR_GRADIENTS = [
+    'linear-gradient(135deg, #6366F1 0%, #A855F7 100%)',   // Indigo -> Purple
+    'linear-gradient(135deg, #EC4899 0%, #F43F5E 100%)',   // Pink -> Rose
+    'linear-gradient(135deg, #3B82F6 0%, #2DD4BF 100%)',   // Blue -> Teal
+    'linear-gradient(135deg, #F59E0B 0%, #EF4444 100%)',   // Amber -> Red
+    'linear-gradient(135deg, #10B981 0%, #06B6D4 100%)',   // Emerald -> Cyan
+    'linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%)',   // Violet -> Pink
+    'linear-gradient(135deg, #F97316 0%, #FBBF24 100%)',   // Orange -> Amber
+    'linear-gradient(135deg, #06B6D4 0%, #3B82F6 100%)',   // Cyan -> Blue
+    'linear-gradient(135deg, #14B8A6 0%, #10B981 100%)',   // Teal -> Emerald
+    'linear-gradient(135deg, #A855F7 0%, #6366F1 100%)',   // Purple -> Indigo
+    'linear-gradient(135deg, #D946EF 0%, #8B5CF6 100%)',   // Fuchsia -> Violet
+    'linear-gradient(135deg, #0284C7 0%, #2563EB 100%)',   // Sky -> Blue
+    'linear-gradient(135deg, #EA580C 0%, #DC2626 100%)',   // Dark Orange -> Crimson
+    'linear-gradient(135deg, #059669 0%, #0D9488 100%)',   // Deep Emerald -> Deep Teal
+    'linear-gradient(135deg, #7C3AED 0%, #4F46E5 100%)',   // Deep Violet -> Deep Indigo
+    'linear-gradient(135deg, #E11D48 0%, #9333EA 100%)'    // Rose -> Purple
+];
+
+export function getUserAvatarGradient(seed) {
+    if (!seed) return AVATAR_GRADIENTS[0];
+    let hash = 0;
+    const str = String(seed);
+    for (let i = 0; i < str.length; i++) {
+        hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
+    }
+    return AVATAR_GRADIENTS[hash % AVATAR_GRADIENTS.length];
+}
+
+export function generateAvatarSVG(seed, initial = 'U', size = 36) {
+    const letter = (initial || 'U').charAt(0).toUpperCase();
+    const grad = getUserAvatarGradient(seed);
+    const fontSize = Math.round(size * 0.48);
+    return `<div style="width:100%;height:100%;background:${grad};border-radius:9999px;display:flex;align-items:center;justify-content:center;color:#ffffff;font-weight:700;font-size:${fontSize}px;user-select:none;box-shadow:0 1px 2px rgba(0,0,0,0.15);">${letter}</div>`;
+}

@@ -492,6 +492,7 @@ body.dark .stat-card-info p {
         body.dark #customize-leave-modal .font-medium { color: #f9fafb; }
         body.dark .leave-overview-item .font-medium { color: #f9fafb; }
         body.dark .leave-overview-item .text-gray-500 { color: #d1d5db; }
+
         /* For the Stats Section */
         #leave-stats-section, #team-section {
             overflow: hidden;

@@ -31,7 +31,9 @@ import {
     BACKUP_PREFIX,
     DEFAULT_TIME_SLOTS,
     LONG_PRESS_DURATION,
-    NOTIFICATION_TIMEOUT
+    NOTIFICATION_TIMEOUT,
+    getUserAvatarGradient,
+    generateAvatarSVG
 } from './constants.js';
 import { createInitialState } from './services/state.js';
 import { Logger } from './services/logger.js';
@@ -282,6 +284,7 @@ function initUI() {
         tbUserDropdown: document.getElementById('tb-user-dropdown'),
         tbMenuContainer: document.getElementById('tb-user-menu-container'),
         tbMenuAvatar: document.getElementById('tb-menu-avatar'),
+        tbMenuName: document.getElementById('tb-menu-user-name'),
         tbMenuEmail: document.getElementById('tb-menu-user-email')
     };
 
@@ -2713,17 +2716,10 @@ function calculateAccrualDetails(leaveType, year, asOfDate = new Date()) {
 }
 
 function getEvaluationDateForCurrentView() {
-    const today = new Date();
-    const currentMonth = state.currentMonth || today;
+    const currentMonth = state.currentMonth || new Date();
     const viewYear = currentMonth.getFullYear();
-    const todayYear = today.getFullYear();
-
-    if (viewYear !== todayYear) {
-        return viewYear < todayYear ? new Date(viewYear, 11, 31, 23, 59, 59) : new Date(viewYear, 0, 1);
-    }
-
     const viewMonth = currentMonth.getMonth();
-    // Evaluate as of the end of the viewed month (e.g. Aug 31) so all leaves in the month are included
+    // Evaluate as of the end of the viewed month in that specific year (e.g. Aug 31, 2026 or May 31, 2027)
     return new Date(viewYear, viewMonth + 1, 0, 23, 59, 59);
 }
 
@@ -7857,27 +7853,76 @@ function updateSyncUI() {
     });
 }
 
+function isUserAdminOrCoAdmin(u) {
+    if (!u) return false;
+    const email = u.email || '';
+    const isOwner = email === 'arunthomashyd@gmail.com';
+    const isSuper = (state.superAdmins && state.superAdmins.includes(email));
+    const isRoleAdmin = state.userRole === 'admin' || state.userRole === 'co-admin' || u.role === 'admin' || u.role === 'co-admin' || u.role === 'super-admin';
+    return isOwner || isSuper || isRoleAdmin;
+}
+
+function isProOrAdminUser(u) {
+    if (!u) return false;
+    const email = u.email || '';
+    if (email === 'arunthomashyd@gmail.com') return true;
+    if (state.superAdmins && state.superAdmins.includes(email)) return true;
+    const role = (u.role || state.userRole);
+    if (role === 'pro' || role === 'co-admin' || role === 'admin' || role === 'super-admin' || u.isPro) return true;
+    return false;
+}
+
+function getEffectiveAvatarSeed(u) {
+    if (!u) return localStorage.getItem('tb_avatar_seed_guest') || 'guest';
+    const uid = u.uid || u.email || 'user';
+    const localOverride = localStorage.getItem('tb_avatar_seed_' + uid);
+    if (localOverride) return localOverride;
+    if (u.customAvatarSeed) return u.customAvatarSeed;
+    return uid;
+}
+
 function setupTbUserMenu(user) {
     if (!DOM.tbUserAvatarBtn || !DOM.tbUserDropdown) return;
 
-    // Set Avatar
+    // Always preserve clean default icon in top navbar
+    DOM.tbUserAvatarBtn.innerHTML = `<svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>`;
+
     // Set Avatar and Email / Display Name
     if (user) {
-        const nameOrEmail = user.displayName || user.email || 'User';
-        const letter = nameOrEmail.charAt(0).toUpperCase();
-        DOM.tbMenuAvatar.innerText = letter;
+        const seed = user.uid || user.email || 'user';
+        const displayName = user.displayName || (user.email ? user.email.split('@')[0] : 'User');
+        const email = user.email || '';
+        const initial = (displayName || email || 'U').charAt(0).toUpperCase();
 
-        const displayLabel = user.displayName ? user.displayName : formatDisplayEmail(user.email, 28);
-        DOM.tbMenuEmail.innerText = displayLabel;
-        DOM.tbMenuEmail.title = user.email || user.displayName || 'User';
+        // Update Dropdown Avatar with simple colorful initial gradient
+        if (DOM.tbMenuAvatar) {
+            DOM.tbMenuAvatar.innerHTML = generateAvatarSVG(seed, initial, 36);
+        }
+
+        if (DOM.tbMenuName) {
+            DOM.tbMenuName.innerText = displayName;
+            DOM.tbMenuName.title = displayName;
+        }
+
+        if (DOM.tbMenuEmail) {
+            DOM.tbMenuEmail.innerText = email;
+            DOM.tbMenuEmail.title = email;
+        }
 
         // Inject Real-time Controls if User is Logged In (For APP_NAME)
         injectRealTimeControls('trackerbuddy');
         // Inject Real-time Controls if User is Logged In (For TOG_APP_NAME)
         injectRealTimeControls('tog');
     } else {
-        DOM.tbMenuAvatar.innerHTML = '<i class="fas fa-user"></i>';
-        DOM.tbMenuEmail.innerText = 'Guest';
+        if (DOM.tbMenuAvatar) {
+            DOM.tbMenuAvatar.innerHTML = '<i class="fas fa-user"></i>';
+            DOM.tbMenuAvatar.onclick = null;
+        }
+        if (DOM.tbMenuName) DOM.tbMenuName.innerText = 'Guest';
+        if (DOM.tbMenuEmail) {
+            DOM.tbMenuEmail.innerText = '';
+            DOM.tbMenuEmail.title = '';
+        }
 
         // Remove Real-time Controls if present (Guest Mode)
         const tbWrapper = document.getElementById('real-time-toggle-container-tb-wrapper');
