@@ -7915,13 +7915,12 @@ function setupTbUserMenu(user) {
         injectRealTimeControls('tog');
     } else {
         if (DOM.tbMenuAvatar) {
-            DOM.tbMenuAvatar.innerHTML = '<i class="fas fa-user"></i>';
-            DOM.tbMenuAvatar.onclick = null;
+            DOM.tbMenuAvatar.innerHTML = generateAvatarSVG('guest', 'G', 36);
         }
         if (DOM.tbMenuName) DOM.tbMenuName.innerText = 'Guest';
         if (DOM.tbMenuEmail) {
-            DOM.tbMenuEmail.innerText = '';
-            DOM.tbMenuEmail.title = '';
+            DOM.tbMenuEmail.innerText = 'Local Guest Mode';
+            DOM.tbMenuEmail.title = 'Guest Session';
         }
 
         // Remove Real-time Controls if present (Guest Mode)
