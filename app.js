@@ -2713,17 +2713,10 @@ function calculateAccrualDetails(leaveType, year, asOfDate = new Date()) {
 }
 
 function getEvaluationDateForCurrentView() {
-    const today = new Date();
-    const currentMonth = state.currentMonth || today;
+    const currentMonth = state.currentMonth || new Date();
     const viewYear = currentMonth.getFullYear();
-    const todayYear = today.getFullYear();
-
-    if (viewYear !== todayYear) {
-        return viewYear < todayYear ? new Date(viewYear, 11, 31, 23, 59, 59) : new Date(viewYear, 0, 1);
-    }
-
     const viewMonth = currentMonth.getMonth();
-    // Evaluate as of the end of the viewed month (e.g. Aug 31) so all leaves in the month are included
+    // Evaluate as of the end of the viewed month in that specific year (e.g. Aug 31, 2026 or May 31, 2027)
     return new Date(viewYear, viewMonth + 1, 0, 23, 59, 59);
 }
 
