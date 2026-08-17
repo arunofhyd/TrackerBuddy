@@ -594,6 +594,35 @@ function renderHeader(user) {
                 : email));
         DOM.userEmail.innerText = labelText;
         DOM.userEmail.title = email;
+
+        const togEmailInfoEl = document.getElementById('tog-menu-user-email-info');
+        const togEmailTooltipEl = document.getElementById('tog-menu-user-email-tooltip');
+        const togEmailTooltipBox = document.getElementById('tog-menu-user-email-tooltip-box');
+        const togEmailInfoBtn = document.getElementById('tog-menu-user-email-info-btn');
+
+        if (displayUser && displayUser.email) {
+            if (togEmailTooltipEl) togEmailTooltipEl.textContent = displayUser.email;
+            if (togEmailInfoEl) togEmailInfoEl.classList.remove('hidden');
+        } else if (togEmailInfoEl) {
+            togEmailInfoEl.classList.add('hidden');
+        }
+
+        if (togEmailInfoBtn && !togEmailInfoBtn.dataset.bound) {
+            togEmailInfoBtn.dataset.bound = 'true';
+            togEmailInfoBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (togEmailTooltipBox) {
+                    const isVisible = togEmailTooltipBox.classList.contains('opacity-100');
+                    if (isVisible) {
+                        togEmailTooltipBox.classList.remove('opacity-100', 'pointer-events-auto');
+                        togEmailTooltipBox.classList.add('opacity-0', 'pointer-events-none');
+                    } else {
+                        togEmailTooltipBox.classList.remove('opacity-0', 'pointer-events-none');
+                        togEmailTooltipBox.classList.add('opacity-100', 'pointer-events-auto');
+                    }
+                }
+            });
+        }
     }
 
     // Update Menu Avatar content (Blue circle with initial or Guest icon)

@@ -7864,6 +7864,35 @@ function setupTbUserMenu(user) {
         DOM.tbMenuEmail.innerText = displayLabel;
         DOM.tbMenuEmail.title = user.email || user.displayName || 'User';
 
+        const emailInfoEl = document.getElementById('tb-menu-user-email-info');
+        const emailTooltipEl = document.getElementById('tb-menu-user-email-tooltip');
+        const emailTooltipBox = document.getElementById('tb-menu-user-email-tooltip-box');
+        const emailInfoBtn = document.getElementById('tb-menu-user-email-info-btn');
+
+        if (user.email) {
+            if (emailTooltipEl) emailTooltipEl.textContent = user.email;
+            if (emailInfoEl) emailInfoEl.classList.remove('hidden');
+        } else if (emailInfoEl) {
+            emailInfoEl.classList.add('hidden');
+        }
+
+        if (emailInfoBtn && !emailInfoBtn.dataset.bound) {
+            emailInfoBtn.dataset.bound = 'true';
+            emailInfoBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (emailTooltipBox) {
+                    const isVisible = emailTooltipBox.classList.contains('opacity-100');
+                    if (isVisible) {
+                        emailTooltipBox.classList.remove('opacity-100', 'pointer-events-auto');
+                        emailTooltipBox.classList.add('opacity-0', 'pointer-events-none');
+                    } else {
+                        emailTooltipBox.classList.remove('opacity-0', 'pointer-events-none');
+                        emailTooltipBox.classList.add('opacity-100', 'pointer-events-auto');
+                    }
+                }
+            });
+        }
+
         // Inject Real-time Controls if User is Logged In (For APP_NAME)
         injectRealTimeControls('trackerbuddy');
         // Inject Real-time Controls if User is Logged In (For TOG_APP_NAME)
@@ -7871,6 +7900,9 @@ function setupTbUserMenu(user) {
     } else {
         DOM.tbMenuAvatar.innerHTML = '<i class="fas fa-user"></i>';
         DOM.tbMenuEmail.innerText = 'Guest';
+
+        const emailInfoEl = document.getElementById('tb-menu-user-email-info');
+        if (emailInfoEl) emailInfoEl.classList.add('hidden');
 
         // Remove Real-time Controls if present (Guest Mode)
         const tbWrapper = document.getElementById('real-time-toggle-container-tb-wrapper');
