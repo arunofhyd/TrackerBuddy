@@ -2754,7 +2754,7 @@ function updateAccrualPreview() {
     const rate = parseFloat(DOM.accrualMonthlyRateInput?.value) || 0;
     const total = parseFloat((start + (12 * rate)).toFixed(2));
     if (DOM.accrualProjectedText) {
-        DOM.accrualProjectedText.textContent = `Projected annual total: ${total} days`;
+        DOM.accrualProjectedText.textContent = i18n.t('tracker.projectedAnnualTotal', { days: total }) || `Projected annual total: ${total} days`;
     }
 }
 
@@ -3351,7 +3351,13 @@ function openLeaveOverviewModal(leaveTypeId) {
     const accrualInfo = calculateAccrualDetails(effectiveConfig, year, asOfDate);
     if (accrualInfo.isAccrual && DOM.overviewAccrualSubtitle) {
         const monthName = state.currentMonth.toLocaleDateString(i18n.currentLang || 'en-US', { month: 'long' });
-        DOM.overviewAccrualSubtitle.textContent = `Accrues +${accrualInfo.monthlyRate} day(s) on the ${accrualInfo.accrualDay}th of each month • ${accrualInfo.accruedDays} days accrued as of ${monthName}`;
+        const dayOrdinal = accrualInfo.accrualDay + (['th', 'st', 'nd', 'rd'][(accrualInfo.accrualDay % 100 > 10 && accrualInfo.accrualDay % 100 < 14) ? 0 : (accrualInfo.accrualDay % 10 < 4 ? accrualInfo.accrualDay % 10 : 0)] || 'th');
+        DOM.overviewAccrualSubtitle.textContent = i18n.t('tracker.accrualOverviewSubtitle', {
+            rate: accrualInfo.monthlyRate,
+            day: dayOrdinal,
+            accrued: accrualInfo.accruedDays,
+            month: monthName
+        }) || `Accrues +${accrualInfo.monthlyRate} day(s) on the ${dayOrdinal} of each month • ${accrualInfo.accruedDays} days accrued as of ${monthName}`;
         DOM.overviewAccrualSubtitle.classList.remove('hidden');
     } else if (DOM.overviewAccrualSubtitle) {
         DOM.overviewAccrualSubtitle.classList.add('hidden');
