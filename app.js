@@ -3292,11 +3292,23 @@ function calculateLeaveBalances() {
         leaveCounts[lt.id] = 0;
     });
 
-    Object.values(currentActivities).forEach(dayData => {
+    const asOfYear = asOfDate.getFullYear();
+    const asOfMonth = String(asOfDate.getMonth() + 1).padStart(2, '0');
+    const asOfDay = String(asOfDate.getDate()).padStart(2, '0');
+    const cutoffDateStr = `${asOfYear}-${asOfMonth}-${asOfDay}`;
+
+    Object.keys(currentActivities).forEach(dateKey => {
+        const dayData = currentActivities[dateKey];
         if (dayData.leave) {
-            const leaveValue = dayData.leave.dayType === LEAVE_DAY_TYPES.HALF ? 0.5 : 1;
-            if (leaveCounts.hasOwnProperty(dayData.leave.typeId)) {
-                leaveCounts[dayData.leave.typeId] += leaveValue;
+            const ltConfig = visibleLeaveTypes.find(lt => lt.id === dayData.leave.typeId);
+            const effectiveConfig = getEffectiveLeaveTypeConfig(ltConfig, year);
+            const accrualInfo = calculateAccrualDetails(effectiveConfig, year, asOfDate);
+
+            if (!accrualInfo.isAccrual || dateKey <= cutoffDateStr) {
+                const leaveValue = dayData.leave.dayType === LEAVE_DAY_TYPES.HALF ? 0.5 : 1;
+                if (leaveCounts.hasOwnProperty(dayData.leave.typeId)) {
+                    leaveCounts[dayData.leave.typeId] += leaveValue;
+                }
             }
         }
     });
@@ -3474,6 +3486,11 @@ function renderLeaveStats() {
     const currentActivities = state.currentYearData.activities || {};
 
     const asOfDate = getEvaluationDateForCurrentView();
+    const asOfYear = asOfDate.getFullYear();
+    const asOfMonth = String(asOfDate.getMonth() + 1).padStart(2, '0');
+    const asOfDay = String(asOfDate.getDate()).padStart(2, '0');
+    const cutoffDateStr = `${asOfYear}-${asOfMonth}-${asOfDay}`;
+
     const stats = visibleLeaveTypes.map((lt, index) => {
         const effectiveConfig = getEffectiveLeaveTypeConfig(lt, year);
         const accrualInfo = calculateAccrualDetails(effectiveConfig, year, asOfDate);
@@ -3481,9 +3498,12 @@ function renderLeaveStats() {
         const totalAvailableDays = accrualInfo.isAccrual ? accrualInfo.accruedDays : totalDays;
 
         let usedCount = 0;
-        Object.values(currentActivities).forEach(dayData => {
+        Object.keys(currentActivities).forEach(dateKey => {
+            const dayData = currentActivities[dateKey];
             if (dayData.leave && dayData.leave.typeId === lt.id) {
-                usedCount += (dayData.leave.dayType === LEAVE_DAY_TYPES.HALF ? 0.5 : 1);
+                if (!accrualInfo.isAccrual || dateKey <= cutoffDateStr) {
+                    usedCount += (dayData.leave.dayType === LEAVE_DAY_TYPES.HALF ? 0.5 : 1);
+                }
             }
         });
 
