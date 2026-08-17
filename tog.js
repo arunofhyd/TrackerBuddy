@@ -1,5 +1,5 @@
 import { doc, onSnapshot, setDoc, updateDoc, deleteField } from './services/firebase.js';
-import { LOCAL_STORAGE_KEYS, TOG_BACKUP_PREFIX, COLLECTIONS, HALF_DAY_CAPPING_MAX_HOURS } from './constants.js';
+import { LOCAL_STORAGE_KEYS, TOG_BACKUP_PREFIX, COLLECTIONS, HALF_DAY_CAPPING_MAX_HOURS, getUserAvatarGradient } from './constants.js';
 
 let state = {
     viewDate: new Date(),
@@ -580,11 +580,11 @@ function subscribeToData(userId) {
 }
 
 function renderHeader(user) {
-    // Fallback if user is null (Guest) or if user object is incomplete
-    // If user argument is missing, try to use state.auth.currentUser directly
     const effectiveUser = user || (state.auth && state.auth.currentUser);
-    const effectiveName = displayName || (effectiveUser && effectiveUser.email ? effectiveUser.email.split('@')[0] : (effectiveUser ? "User" : "Guest"));
-    const effectiveEmail = (effectiveUser && effectiveUser.email) ? effectiveUser.email : "";
+    const displayUser = effectiveUser || null;
+    const email = (effectiveUser && effectiveUser.email) ? effectiveUser.email : "";
+    const displayName = effectiveUser ? effectiveUser.displayName : null;
+    const effectiveName = displayName || (email ? email.split('@')[0] : (effectiveUser ? "User" : "Guest"));
 
     if (DOM.userName) {
         DOM.userName.innerText = effectiveName;
@@ -592,17 +592,30 @@ function renderHeader(user) {
     }
 
     if (DOM.userEmail) {
-        DOM.userEmail.innerText = effectiveEmail;
-        DOM.userEmail.title = effectiveEmail;
+        DOM.userEmail.innerText = email;
+        DOM.userEmail.title = email;
     }
 
-    // Update Menu Avatar content (Blue circle with initial or Guest icon)
-    if (DOM.menuAvatar) {
-        if (displayUser && (displayName || displayUser.email)) {
-            const initialStr = displayName || displayUser.email;
-            DOM.menuAvatar.innerText = initialStr.charAt(0).toUpperCase();
-        } else {
+    // Update Avatar in Navbar Button & Dropdown Menu
+    if (displayUser) {
+        const initialStr = displayName || email || 'U';
+        const letter = initialStr.charAt(0).toUpperCase();
+        const gradient = getUserAvatarGradient(displayUser.uid || email || initialStr);
+
+        if (DOM.avatarBtn) {
+            DOM.avatarBtn.innerHTML = `<span class="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-white font-bold text-xs sm:text-sm shadow-sm select-none" style="background: ${gradient};">${letter}</span>`;
+        }
+        if (DOM.menuAvatar) {
+            DOM.menuAvatar.innerText = letter;
+            DOM.menuAvatar.style.background = gradient;
+        }
+    } else {
+        if (DOM.avatarBtn) {
+            DOM.avatarBtn.innerHTML = `<svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>`;
+        }
+        if (DOM.menuAvatar) {
             DOM.menuAvatar.innerHTML = '<i class="fas fa-user"></i>';
+            DOM.menuAvatar.style.background = '';
         }
     }
 }

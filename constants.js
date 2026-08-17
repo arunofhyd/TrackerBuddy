@@ -87,3 +87,44 @@ export const LOCAL_STORAGE_KEYS = {
 };
 
 export const NOTIFICATION_SHAPE = 'rounded-full';
+
+export const AVATAR_GRADIENTS = [
+    'linear-gradient(135deg, #6366F1 0%, #A855F7 100%)',   // Indigo -> Purple
+    'linear-gradient(135deg, #EC4899 0%, #F43F5E 100%)',   // Pink -> Rose
+    'linear-gradient(135deg, #3B82F6 0%, #2DD4BF 100%)',   // Blue -> Teal
+    'linear-gradient(135deg, #F59E0B 0%, #EF4444 100%)',   // Amber -> Red
+    'linear-gradient(135deg, #10B981 0%, #06B6D4 100%)',   // Emerald -> Cyan
+    'linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%)',   // Violet -> Pink
+    'linear-gradient(135deg, #F97316 0%, #FBBF24 100%)',   // Orange -> Amber
+    'linear-gradient(135deg, #06B6D4 0%, #3B82F6 100%)',   // Cyan -> Blue
+    'linear-gradient(135deg, #14B8A6 0%, #10B981 100%)',   // Teal -> Emerald
+    'linear-gradient(135deg, #A855F7 0%, #6366F1 100%)',   // Purple -> Indigo
+    'linear-gradient(135deg, #D946EF 0%, #8B5CF6 100%)',   // Fuchsia -> Violet
+    'linear-gradient(135deg, #0284C7 0%, #2563EB 100%)',   // Sky -> Blue
+    'linear-gradient(135deg, #EA580C 0%, #DC2626 100%)',   // Dark Orange -> Crimson
+    'linear-gradient(135deg, #059669 0%, #0D9488 100%)',   // Deep Emerald -> Deep Teal
+    'linear-gradient(135deg, #7C3AED 0%, #4F46E5 100%)',   // Deep Violet -> Deep Indigo
+    'linear-gradient(135deg, #E11D48 0%, #9333EA 100%)'    // Rose -> Purple
+];
+
+export function getUserAvatarGradient(seed) {
+    if (!seed) return 'linear-gradient(135deg, #3B82F6 0%, #2DD4BF 100%)';
+    let hash = 0;
+    const str = String(seed);
+    for (let i = 0; i < str.length; i++) {
+        hash = (hash << 5) - hash + str.charCodeAt(i);
+        hash |= 0;
+    }
+    
+    // Generate unique, vibrant HSL color pairs from the hash
+    const absHash = Math.abs(hash);
+    const hue1 = absHash % 360;
+    const hue2 = (hue1 + 35 + ((absHash >> 3) % 45)) % 360;
+    const sat1 = 75 + ((absHash >> 6) % 15); // 75% - 90% saturation
+    const light1 = 45 + ((absHash >> 9) % 12); // 45% - 57% lightness (high contrast with white text)
+    const sat2 = 80 + ((absHash >> 12) % 15);
+    const light2 = 48 + ((absHash >> 15) % 12);
+    const angle = 125 + ((absHash >> 18) % 45); // 125deg - 170deg angle
+
+    return `linear-gradient(${angle}deg, hsl(${hue1}, ${sat1}%, ${light1}%) 0%, hsl(${hue2}, ${sat2}%, ${light2}%) 100%)`;
+}

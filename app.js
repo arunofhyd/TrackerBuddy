@@ -31,7 +31,8 @@ import {
     BACKUP_PREFIX,
     DEFAULT_TIME_SLOTS,
     LONG_PRESS_DURATION,
-    NOTIFICATION_TIMEOUT
+    NOTIFICATION_TIMEOUT,
+    getUserAvatarGradient
 } from './constants.js';
 import { createInitialState } from './services/state.js';
 import { Logger } from './services/logger.js';
@@ -7858,7 +7859,16 @@ function setupTbUserMenu(user) {
     if (user) {
         const nameOrEmail = user.displayName || user.email || 'User';
         const letter = nameOrEmail.charAt(0).toUpperCase();
-        if (DOM.tbMenuAvatar) DOM.tbMenuAvatar.innerText = letter;
+        const gradient = getUserAvatarGradient(user.email || user.uid || nameOrEmail);
+
+        // Update Navbar Avatar Button with Initial Letter & Unique Signature Gradient
+        DOM.tbUserAvatarBtn.innerHTML = `<span class="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-white font-bold text-xs sm:text-sm shadow-sm select-none" style="background: ${gradient};">${letter}</span>`;
+
+        // Update Dropdown Avatar with Matching Letter & Gradient
+        if (DOM.tbMenuAvatar) {
+            DOM.tbMenuAvatar.innerText = letter;
+            DOM.tbMenuAvatar.style.background = gradient;
+        }
 
         const displayName = user.displayName || (user.email ? user.email.split('@')[0] : 'User');
         const email = user.email || '';
@@ -7878,7 +7888,11 @@ function setupTbUserMenu(user) {
         // Inject Real-time Controls if User is Logged In (For TOG_APP_NAME)
         injectRealTimeControls('tog');
     } else {
-        if (DOM.tbMenuAvatar) DOM.tbMenuAvatar.innerHTML = '<i class="fas fa-user"></i>';
+        DOM.tbUserAvatarBtn.innerHTML = `<svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>`;
+        if (DOM.tbMenuAvatar) {
+            DOM.tbMenuAvatar.innerHTML = '<i class="fas fa-user"></i>';
+            DOM.tbMenuAvatar.style.background = '';
+        }
         if (DOM.tbMenuName) DOM.tbMenuName.innerText = 'Guest';
         if (DOM.tbMenuEmail) {
             DOM.tbMenuEmail.innerText = '';
