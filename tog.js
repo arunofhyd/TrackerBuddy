@@ -594,15 +594,6 @@ function renderHeader(user) {
     if (DOM.userEmail) {
         DOM.userEmail.innerText = effectiveEmail;
         DOM.userEmail.title = effectiveEmail;
-
-        if (!DOM.userEmail.dataset.bound) {
-            DOM.userEmail.dataset.bound = 'true';
-            DOM.userEmail.addEventListener('click', (e) => {
-                e.stopPropagation();
-                DOM.userEmail.classList.toggle('truncate');
-                DOM.userEmail.classList.toggle('break-all');
-            });
-        }
     }
 
     // Update Menu Avatar content (Blue circle with initial or Guest icon)

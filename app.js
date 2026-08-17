@@ -7871,14 +7871,6 @@ function setupTbUserMenu(user) {
         if (DOM.tbMenuEmail) {
             DOM.tbMenuEmail.innerText = email;
             DOM.tbMenuEmail.title = email;
-            if (!DOM.tbMenuEmail.dataset.bound) {
-                DOM.tbMenuEmail.dataset.bound = 'true';
-                DOM.tbMenuEmail.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    DOM.tbMenuEmail.classList.toggle('truncate');
-                    DOM.tbMenuEmail.classList.toggle('break-all');
-                });
-            }
         }
 
         // Inject Real-time Controls if User is Logged In (For APP_NAME)
