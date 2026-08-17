@@ -94,6 +94,7 @@ function cacheDOM() {
     DOM.dropdown = document.getElementById('tog-user-dropdown');
     DOM.menuContainer = document.getElementById('tog-user-menu-container');
     DOM.menuAvatar = document.getElementById('tog-menu-avatar');
+    DOM.userName = document.getElementById('tog-menu-user-name');
     DOM.userEmail = document.getElementById('tog-menu-user-email');
 
     DOM.backupBtn = document.getElementById('tog-backup-btn');
@@ -582,45 +583,24 @@ function renderHeader(user) {
     // Fallback if user is null (Guest) or if user object is incomplete
     // If user argument is missing, try to use state.auth.currentUser directly
     const effectiveUser = user || (state.auth && state.auth.currentUser);
-    const email = effectiveUser ? (effectiveUser.email || "Guest") : "Guest";
-    const displayName = effectiveUser ? effectiveUser.displayName : null;
-    const displayUser = effectiveUser || null;
+    const effectiveName = displayName || (effectiveUser && effectiveUser.email ? effectiveUser.email.split('@')[0] : (effectiveUser ? "User" : "Guest"));
+    const effectiveEmail = (effectiveUser && effectiveUser.email) ? effectiveUser.email : "";
+
+    if (DOM.userName) {
+        DOM.userName.innerText = effectiveName;
+        DOM.userName.title = effectiveName;
+    }
 
     if (DOM.userEmail) {
-        const labelText = displayName ? displayName : ((typeof formatDisplayEmail === 'function') 
-            ? formatDisplayEmail(email, 28) 
-            : (typeof window !== 'undefined' && window.formatDisplayEmail 
-                ? window.formatDisplayEmail(email, 28) 
-                : email));
-        DOM.userEmail.innerText = labelText;
-        DOM.userEmail.title = email;
+        DOM.userEmail.innerText = effectiveEmail;
+        DOM.userEmail.title = effectiveEmail;
 
-        const togEmailInfoEl = document.getElementById('tog-menu-user-email-info');
-        const togEmailTooltipEl = document.getElementById('tog-menu-user-email-tooltip');
-        const togEmailTooltipBox = document.getElementById('tog-menu-user-email-tooltip-box');
-        const togEmailInfoBtn = document.getElementById('tog-menu-user-email-info-btn');
-
-        if (displayUser && displayUser.email) {
-            if (togEmailTooltipEl) togEmailTooltipEl.textContent = displayUser.email;
-            if (togEmailInfoEl) togEmailInfoEl.classList.remove('hidden');
-        } else if (togEmailInfoEl) {
-            togEmailInfoEl.classList.add('hidden');
-        }
-
-        if (togEmailInfoBtn && !togEmailInfoBtn.dataset.bound) {
-            togEmailInfoBtn.dataset.bound = 'true';
-            togEmailInfoBtn.addEventListener('click', (e) => {
+        if (!DOM.userEmail.dataset.bound) {
+            DOM.userEmail.dataset.bound = 'true';
+            DOM.userEmail.addEventListener('click', (e) => {
                 e.stopPropagation();
-                if (togEmailTooltipBox) {
-                    const isVisible = togEmailTooltipBox.classList.contains('opacity-100');
-                    if (isVisible) {
-                        togEmailTooltipBox.classList.remove('opacity-100', 'pointer-events-auto');
-                        togEmailTooltipBox.classList.add('opacity-0', 'pointer-events-none');
-                    } else {
-                        togEmailTooltipBox.classList.remove('opacity-0', 'pointer-events-none');
-                        togEmailTooltipBox.classList.add('opacity-100', 'pointer-events-auto');
-                    }
-                }
+                DOM.userEmail.classList.toggle('truncate');
+                DOM.userEmail.classList.toggle('break-all');
             });
         }
     }

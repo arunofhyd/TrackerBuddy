@@ -282,6 +282,7 @@ function initUI() {
         tbUserDropdown: document.getElementById('tb-user-dropdown'),
         tbMenuContainer: document.getElementById('tb-user-menu-container'),
         tbMenuAvatar: document.getElementById('tb-menu-avatar'),
+        tbMenuName: document.getElementById('tb-menu-user-name'),
         tbMenuEmail: document.getElementById('tb-menu-user-email')
     };
 
@@ -7853,44 +7854,31 @@ function updateSyncUI() {
 function setupTbUserMenu(user) {
     if (!DOM.tbUserAvatarBtn || !DOM.tbUserDropdown) return;
 
-    // Set Avatar
     // Set Avatar and Email / Display Name
     if (user) {
         const nameOrEmail = user.displayName || user.email || 'User';
         const letter = nameOrEmail.charAt(0).toUpperCase();
-        DOM.tbMenuAvatar.innerText = letter;
+        if (DOM.tbMenuAvatar) DOM.tbMenuAvatar.innerText = letter;
 
-        const displayLabel = user.displayName ? user.displayName : formatDisplayEmail(user.email, 28);
-        DOM.tbMenuEmail.innerText = displayLabel;
-        DOM.tbMenuEmail.title = user.email || user.displayName || 'User';
+        const displayName = user.displayName || (user.email ? user.email.split('@')[0] : 'User');
+        const email = user.email || '';
 
-        const emailInfoEl = document.getElementById('tb-menu-user-email-info');
-        const emailTooltipEl = document.getElementById('tb-menu-user-email-tooltip');
-        const emailTooltipBox = document.getElementById('tb-menu-user-email-tooltip-box');
-        const emailInfoBtn = document.getElementById('tb-menu-user-email-info-btn');
-
-        if (user.email) {
-            if (emailTooltipEl) emailTooltipEl.textContent = user.email;
-            if (emailInfoEl) emailInfoEl.classList.remove('hidden');
-        } else if (emailInfoEl) {
-            emailInfoEl.classList.add('hidden');
+        if (DOM.tbMenuName) {
+            DOM.tbMenuName.innerText = displayName;
+            DOM.tbMenuName.title = displayName;
         }
 
-        if (emailInfoBtn && !emailInfoBtn.dataset.bound) {
-            emailInfoBtn.dataset.bound = 'true';
-            emailInfoBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                if (emailTooltipBox) {
-                    const isVisible = emailTooltipBox.classList.contains('opacity-100');
-                    if (isVisible) {
-                        emailTooltipBox.classList.remove('opacity-100', 'pointer-events-auto');
-                        emailTooltipBox.classList.add('opacity-0', 'pointer-events-none');
-                    } else {
-                        emailTooltipBox.classList.remove('opacity-0', 'pointer-events-none');
-                        emailTooltipBox.classList.add('opacity-100', 'pointer-events-auto');
-                    }
-                }
-            });
+        if (DOM.tbMenuEmail) {
+            DOM.tbMenuEmail.innerText = email;
+            DOM.tbMenuEmail.title = email;
+            if (!DOM.tbMenuEmail.dataset.bound) {
+                DOM.tbMenuEmail.dataset.bound = 'true';
+                DOM.tbMenuEmail.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    DOM.tbMenuEmail.classList.toggle('truncate');
+                    DOM.tbMenuEmail.classList.toggle('break-all');
+                });
+            }
         }
 
         // Inject Real-time Controls if User is Logged In (For APP_NAME)
@@ -7898,11 +7886,12 @@ function setupTbUserMenu(user) {
         // Inject Real-time Controls if User is Logged In (For TOG_APP_NAME)
         injectRealTimeControls('tog');
     } else {
-        DOM.tbMenuAvatar.innerHTML = '<i class="fas fa-user"></i>';
-        DOM.tbMenuEmail.innerText = 'Guest';
-
-        const emailInfoEl = document.getElementById('tb-menu-user-email-info');
-        if (emailInfoEl) emailInfoEl.classList.add('hidden');
+        if (DOM.tbMenuAvatar) DOM.tbMenuAvatar.innerHTML = '<i class="fas fa-user"></i>';
+        if (DOM.tbMenuName) DOM.tbMenuName.innerText = 'Guest';
+        if (DOM.tbMenuEmail) {
+            DOM.tbMenuEmail.innerText = '';
+            DOM.tbMenuEmail.title = '';
+        }
 
         // Remove Real-time Controls if present (Guest Mode)
         const tbWrapper = document.getElementById('real-time-toggle-container-tb-wrapper');
