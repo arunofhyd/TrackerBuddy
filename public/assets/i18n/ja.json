@@ -94,7 +94,10 @@
     "msgResetEmailFailed": "リセットメールの送信に失敗しました: {error}",
     "msgGoogleFailed": "Googleサインインに失敗しました: {error}",
     "msgSignOutFailed": "サインアウトに失敗しました: {error}",
-    "confirmSignOut": "本当にサインアウトしますか？"
+    "confirmSignOut": "本当にサインアウトしますか？",
+    "guest": "ゲスト",
+    "localGuestMode": "ローカルゲストモード",
+    "guestSession": "ゲストセッション"
   },
   "dashboard": {
     "userIdPrefix": "ユーザーID: ",

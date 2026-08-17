@@ -94,7 +94,10 @@
     "msgResetEmailFailed": "Erro ao enviar email: {error}",
     "msgGoogleFailed": "Erro Google: {error}",
     "msgSignOutFailed": "Erro ao sair: {error}",
-    "confirmSignOut": "Quer mesmo sair?"
+    "confirmSignOut": "Quer mesmo sair?",
+    "guest": "Convidado",
+    "localGuestMode": "Modo visitante local",
+    "guestSession": "Sessão de convidado"
   },
   "dashboard": {
     "userIdPrefix": "ID: ",

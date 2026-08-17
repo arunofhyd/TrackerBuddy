@@ -94,7 +94,10 @@
     "msgResetEmailFailed": "Fehler beim Senden der Zurücksetzungs-E-Mail: {error}",
     "msgGoogleFailed": "Google Anmeldung fehlgeschlagen: {error}",
     "msgSignOutFailed": "Abmeldung fehlgeschlagen: {error}",
-    "confirmSignOut": "Möchtest du dich wirklich abmelden?"
+    "confirmSignOut": "Möchtest du dich wirklich abmelden?",
+    "guest": "Gast",
+    "localGuestMode": "Lokaler Gastmodus",
+    "guestSession": "Gastsitzung"
   },
   "dashboard": {
     "userIdPrefix": "Benutzer-ID: ",

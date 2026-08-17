@@ -94,7 +94,10 @@
     "msgResetEmailFailed": "Gagal hantar: {error}",
     "msgGoogleFailed": "Ralat Google: {error}",
     "msgSignOutFailed": "Gagal keluar: {error}",
-    "confirmSignOut": "Anda mahu log keluar?"
+    "confirmSignOut": "Anda mahu log keluar?",
+    "guest": "tetamu",
+    "localGuestMode": "Mod Tetamu Tempatan",
+    "guestSession": "Sesi Tetamu"
   },
   "dashboard": {
     "userIdPrefix": "ID: ",

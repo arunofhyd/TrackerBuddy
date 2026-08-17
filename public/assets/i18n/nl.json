@@ -94,7 +94,10 @@
     "msgResetEmailFailed": "Verzenden reset e-mail mislukt: {error}",
     "msgGoogleFailed": "Google Inloggen mislukt: {error}",
     "msgSignOutFailed": "Uitloggen mislukt: {error}",
-    "confirmSignOut": "Weet je zeker dat je wilt uitloggen?"
+    "confirmSignOut": "Weet je zeker dat je wilt uitloggen?",
+    "guest": "Gast",
+    "localGuestMode": "Lokale gastmodus",
+    "guestSession": "Gast sessie"
   },
   "dashboard": {
     "userIdPrefix": "Gebruikers-ID: ",

@@ -94,7 +94,10 @@
     "msgResetEmailFailed": "Errore invio: {error}",
     "msgGoogleFailed": "Errore Google: {error}",
     "msgSignOutFailed": "Errore logout: {error}",
-    "confirmSignOut": "Vuoi uscire?"
+    "confirmSignOut": "Vuoi uscire?",
+    "guest": "Ospite",
+    "localGuestMode": "Modalità ospite locale",
+    "guestSession": "Sessione ospite"
   },
   "dashboard": {
     "userIdPrefix": "ID: ",

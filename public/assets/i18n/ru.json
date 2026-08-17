@@ -94,7 +94,10 @@
     "msgResetEmailFailed": "Ошибка отправки: {error}",
     "msgGoogleFailed": "Ошибка Google: {error}",
     "msgSignOutFailed": "Ошибка выхода: {error}",
-    "confirmSignOut": "Выйти из аккаунта?"
+    "confirmSignOut": "Выйти из аккаунта?",
+    "guest": "Гость",
+    "localGuestMode": "Локальный гостевой режим",
+    "guestSession": "Гостевая сессия"
   },
   "dashboard": {
     "userIdPrefix": "ID: ",

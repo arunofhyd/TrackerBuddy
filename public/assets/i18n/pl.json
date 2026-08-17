@@ -94,7 +94,10 @@
     "msgResetEmailFailed": "Nie udało się wysłać e-maila resetującego: {error}",
     "msgGoogleFailed": "Logowanie Google nie powiodło się: {error}",
     "msgSignOutFailed": "Wylogowanie nie powiodło się: {error}",
-    "confirmSignOut": "Czy na pewno chcesz się wylogować?"
+    "confirmSignOut": "Czy na pewno chcesz się wylogować?",
+    "guest": "Gość",
+    "localGuestMode": "Lokalny tryb gościa",
+    "guestSession": "Sesja gościnna"
   },
   "dashboard": {
     "userIdPrefix": "ID użytkownika: ",

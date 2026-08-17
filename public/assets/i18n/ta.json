@@ -94,7 +94,10 @@
     "msgResetEmailFailed": "மீட்டமைப்பு மின்னஞ்சல் அனுப்ப முடியவில்லை: {error}",
     "msgGoogleFailed": "Google உள்நுழைவு தோல்வி: {error}",
     "msgSignOutFailed": "வெளியேறுதல் தோல்வி: {error}",
-    "confirmSignOut": "நிச்சயமாக வெளியேற விரும்புகிறீர்களா?"
+    "confirmSignOut": "நிச்சயமாக வெளியேற விரும்புகிறீர்களா?",
+    "guest": "விருந்தினர்",
+    "localGuestMode": "உள்ளூர் விருந்தினர் பயன்முறை",
+    "guestSession": "விருந்தினர் அமர்வு"
   },
   "dashboard": {
     "userIdPrefix": "பயனர் ஐடி: ",

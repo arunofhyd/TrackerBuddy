@@ -94,7 +94,10 @@
     "msgResetEmailFailed": "రీసెట్ ఇమెయిల్ పంపడంలో విఫలమైంది: {error}",
     "msgGoogleFailed": "Google సైన్ ఇన్ విఫలమైంది: {error}",
     "msgSignOutFailed": "సైన్ అవుట్ విఫలమైంది: {error}",
-    "confirmSignOut": "మీరు ఖచ్చితంగా సైన్ అవుట్ చేయాలనుకుంటున్నారా?"
+    "confirmSignOut": "మీరు ఖచ్చితంగా సైన్ అవుట్ చేయాలనుకుంటున్నారా?",
+    "guest": "అతిథి",
+    "localGuestMode": "స్థానిక అతిథి మోడ్",
+    "guestSession": "అతిథి సెషన్"
   },
   "dashboard": {
     "userIdPrefix": "యూజర్ ID: ",

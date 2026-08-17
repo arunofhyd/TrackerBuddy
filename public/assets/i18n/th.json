@@ -94,7 +94,10 @@
     "msgResetEmailFailed": "ส่งไม่ไป: {error}",
     "msgGoogleFailed": "Google error: {error}",
     "msgSignOutFailed": "ออกไม่ได้: {error}",
-    "confirmSignOut": "จะออกจากระบบเหรอ?"
+    "confirmSignOut": "จะออกจากระบบเหรอ?",
+    "guest": "แขก",
+    "localGuestMode": "โหมดผู้เยี่ยมชมท้องถิ่น",
+    "guestSession": "เซสชันผู้เยี่ยมชม"
   },
   "dashboard": {
     "userIdPrefix": "ID: ",

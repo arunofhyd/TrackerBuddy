@@ -7917,10 +7917,10 @@ function setupTbUserMenu(user) {
         if (DOM.tbMenuAvatar) {
             DOM.tbMenuAvatar.innerHTML = generateAvatarSVG('guest', 'G', 36);
         }
-        if (DOM.tbMenuName) DOM.tbMenuName.innerText = 'Guest';
+        if (DOM.tbMenuName) DOM.tbMenuName.innerText = i18n.t('auth.guest') || 'Guest';
         if (DOM.tbMenuEmail) {
-            DOM.tbMenuEmail.innerText = 'Local Guest Mode';
-            DOM.tbMenuEmail.title = 'Guest Session';
+            DOM.tbMenuEmail.innerText = i18n.t('auth.localGuestMode') || 'Local Guest Mode';
+            DOM.tbMenuEmail.title = i18n.t('auth.guestSession') || 'Guest Session';
         }
 
         // Remove Real-time Controls if present (Guest Mode)

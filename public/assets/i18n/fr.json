@@ -94,7 +94,10 @@
     "msgResetEmailFailed": "Échec de l'envoi de l'e-mail de réinitialisation : {error}",
     "msgGoogleFailed": "La connexion Google a échoué : {error}",
     "msgSignOutFailed": "La déconnexion a échoué : {error}",
-    "confirmSignOut": "Êtes-vous sûr de vouloir vous déconnecter ?"
+    "confirmSignOut": "Êtes-vous sûr de vouloir vous déconnecter ?",
+    "guest": "Invité",
+    "localGuestMode": "Mode Invité Local",
+    "guestSession": "Séance d'invité"
   },
   "dashboard": {
     "userIdPrefix": "ID utilisateur : ",

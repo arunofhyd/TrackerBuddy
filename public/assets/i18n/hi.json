@@ -94,7 +94,10 @@
     "msgResetEmailFailed": "रीसेट ईमेल भेजने में विफल: {error}",
     "msgGoogleFailed": "Google साइन इन विफल: {error}",
     "msgSignOutFailed": "साइन आउट विफल: {error}",
-    "confirmSignOut": "क्या आप वास्तव में साइन आउट करना चाहते हैं?"
+    "confirmSignOut": "क्या आप वास्तव में साइन आउट करना चाहते हैं?",
+    "guest": "अतिथि",
+    "localGuestMode": "स्थानीय अतिथि मोड",
+    "guestSession": "अतिथि सत्र"
   },
   "dashboard": {
     "userIdPrefix": "उपयोगकर्ता आईडी: ",

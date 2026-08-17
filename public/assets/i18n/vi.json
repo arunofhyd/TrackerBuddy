@@ -94,7 +94,10 @@
     "msgResetEmailFailed": "Gửi thất bại: {error}",
     "msgGoogleFailed": "Lỗi Google: {error}",
     "msgSignOutFailed": "Lỗi đăng xuất: {error}",
-    "confirmSignOut": "Bạn muốn đăng xuất?"
+    "confirmSignOut": "Bạn muốn đăng xuất?",
+    "guest": "Khách mời",
+    "localGuestMode": "Chế độ khách địa phương",
+    "guestSession": "Phiên khách"
   },
   "dashboard": {
     "userIdPrefix": "ID: ",

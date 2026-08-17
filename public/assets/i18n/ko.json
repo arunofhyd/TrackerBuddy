@@ -94,7 +94,10 @@
     "msgResetEmailFailed": "재설정 이메일 전송 실패: {error}",
     "msgGoogleFailed": "Google 로그인 실패: {error}",
     "msgSignOutFailed": "로그아웃 실패: {error}",
-    "confirmSignOut": "정말로 로그아웃하시겠습니까?"
+    "confirmSignOut": "정말로 로그아웃하시겠습니까?",
+    "guest": "손님",
+    "localGuestMode": "로컬 게스트 모드",
+    "guestSession": "게스트 세션"
   },
   "dashboard": {
     "userIdPrefix": "사용자 ID: ",

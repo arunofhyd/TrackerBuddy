@@ -94,7 +94,10 @@
     "msgResetEmailFailed": "Gagal mengirim email pengaturan ulang: {error}",
     "msgGoogleFailed": "Gagal Masuk Google: {error}",
     "msgSignOutFailed": "Gagal keluar: {error}",
-    "confirmSignOut": "Anda yakin ingin keluar?"
+    "confirmSignOut": "Anda yakin ingin keluar?",
+    "guest": "Tamu",
+    "localGuestMode": "Mode Tamu Lokal",
+    "guestSession": "Sesi Tamu"
   },
   "dashboard": {
     "userIdPrefix": "ID Pengguna: ",

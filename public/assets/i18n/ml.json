@@ -94,7 +94,10 @@
     "msgResetEmailFailed": "അയയ്ക്കാൻ കഴിഞ്ഞില്ല: {error}",
     "msgGoogleFailed": "Google പിശക്: {error}",
     "msgSignOutFailed": "ലോഗൗട്ട് പരാജയപ്പെട്ടു: {error}",
-    "confirmSignOut": "ലോഗൗട്ട് ചെയ്യണോ?"
+    "confirmSignOut": "ലോഗൗട്ട് ചെയ്യണോ?",
+    "guest": "അതിഥി",
+    "localGuestMode": "പ്രാദേശിക അതിഥി മോഡ്",
+    "guestSession": "അതിഥി സെഷൻ"
   },
   "dashboard": {
     "userIdPrefix": "ID: ",

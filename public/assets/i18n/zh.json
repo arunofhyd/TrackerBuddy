@@ -94,7 +94,10 @@
     "msgResetEmailFailed": "发送失败：{error}",
     "msgGoogleFailed": "Google 登录失败：{error}",
     "msgSignOutFailed": "退出失败：{error}",
-    "confirmSignOut": "确定要退出登录吗？"
+    "confirmSignOut": "确定要退出登录吗？",
+    "guest": "客人",
+    "localGuestMode": "本地访客模式",
+    "guestSession": "嘉宾专场"
   },
   "dashboard": {
     "userIdPrefix": "ID: ",

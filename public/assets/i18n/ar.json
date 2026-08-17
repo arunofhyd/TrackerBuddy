@@ -94,7 +94,10 @@
     "msgResetEmailFailed": "فشل إرسال بريد إعادة التعيين: {error}",
     "msgGoogleFailed": "فشل تسجيل الدخول بـ Google: {error}",
     "msgSignOutFailed": "فشل تسجيل الخروج: {error}",
-    "confirmSignOut": "هل أنت متأكد أنك تريد تسجيل الخروج؟"
+    "confirmSignOut": "هل أنت متأكد أنك تريد تسجيل الخروج؟",
+    "guest": "ضيف",
+    "localGuestMode": "وضع الضيف المحلي",
+    "guestSession": "جلسة ضيف"
   },
   "dashboard": {
     "userIdPrefix": "المعرف: ",
