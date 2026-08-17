@@ -223,7 +223,7 @@
                 <div id="tog-user-dropdown" class="absolute top-full end-0 mt-2 w-72 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xl transform ltr:origin-top-right rtl:origin-top-left transition-all duration-200 opacity-0 scale-95 pointer-events-none z-50">
                     <div class="p-2 space-y-1">
                         <div class="px-3.5 py-3 border-b border-slate-100 dark:border-slate-800 mb-1 flex items-center gap-3">
-                            <div id="tog-menu-avatar" class="w-9 h-9 rounded-full flex items-center justify-center bg-gradient-to-br from-blue-500 to-indigo-600 text-white font-bold text-sm flex-shrink-0 shadow-sm">U</div>
+                            <div id="tog-menu-avatar" class="w-9 h-9 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0 shadow-sm cursor-pointer hover:scale-105 active:scale-95 transition-all overflow-hidden" title="View & Download Unique ID Avatar">U</div>
                             <div class="flex-1 min-w-0">
                                 <p id="tog-menu-user-name" class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 truncate leading-tight">Guest</p>
                                 <p id="tog-menu-user-email" class="text-[11px] text-slate-500 dark:text-slate-400 truncate leading-tight mt-0.5" title="User email"></p>
@@ -388,7 +388,7 @@
                 <div id="tb-user-dropdown" class="absolute top-full end-0 mt-2 w-72 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xl transform ltr:origin-top-right rtl:origin-top-left transition-all duration-200 opacity-0 scale-95 pointer-events-none z-50">
                     <div class="p-2 space-y-1">
                         <div class="px-3.5 py-3 border-b border-slate-100 dark:border-slate-800 mb-1 flex items-center gap-3">
-                            <div id="tb-menu-avatar" class="w-9 h-9 rounded-full flex items-center justify-center bg-gradient-to-br from-blue-500 to-indigo-600 text-white font-bold text-sm flex-shrink-0 shadow-sm">U</div>
+                            <div id="tb-menu-avatar" class="w-9 h-9 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0 shadow-sm cursor-pointer hover:scale-105 active:scale-95 transition-all overflow-hidden" title="View & Download Unique ID Avatar">U</div>
                             <div class="flex-1 min-w-0">
                                 <p id="tb-menu-user-name" class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 truncate leading-tight">Guest</p>
                                 <p id="tb-menu-user-email" class="text-[11px] text-slate-500 dark:text-slate-400 truncate leading-tight mt-0.5" title="User email"></p>
@@ -941,6 +941,49 @@
         <div class="flex flex-col-reverse sm:flex-row sm:justify-end mt-6 gap-3">
             <button id="cancel-edit-name-btn" class="px-5 py-2 btn-secondary rounded-full active:scale-95 transition-all duration-200" data-i18n="common.cancel">Cancel</button>
             <button id="save-edit-name-btn" class="px-5 py-2 btn-primary rounded-full active:scale-95 transition-all duration-200" data-i18n="common.saveChanges">Save Changes</button>
+        </div>
+    </div>
+</div>
+<!-- Unique Identity Avatar Modal -->
+<div id="user-id-avatar-modal" class="smooth-modal fixed inset-0 flex items-center justify-center p-4 z-50 modal-backdrop hidden">
+    <div class="modal-container rounded-2xl shadow-2xl p-6 w-full max-w-sm text-center relative overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+        <button id="close-user-id-avatar-modal-btn" class="absolute top-4 end-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 w-8 h-8 rounded-full flex items-center justify-center transition-colors">
+            <i class="fas fa-times text-lg"></i>
+        </button>
+
+        <div class="mb-4">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400 border border-blue-200 dark:border-blue-800">
+                <i class="fas fa-fingerprint"></i> Unique Identity Avatar
+            </span>
+        </div>
+
+        <div class="flex justify-center mb-5">
+            <div id="enlarged-avatar-preview-container" class="relative group">
+                <div id="enlarged-avatar-glow" class="absolute -inset-2 rounded-full opacity-60 blur-lg transition duration-500 group-hover:opacity-100"></div>
+                <div id="enlarged-avatar-wrapper" class="relative w-36 h-36 sm:w-40 sm:h-40 rounded-full shadow-2xl overflow-hidden border-4 border-white dark:border-slate-800 flex items-center justify-center mx-auto">
+                </div>
+            </div>
+        </div>
+
+        <h3 id="id-modal-user-name" class="text-lg font-bold text-slate-900 dark:text-slate-100 truncate"></h3>
+        <p id="id-modal-user-email" class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5"></p>
+
+        <div class="mt-4 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 flex items-center justify-between gap-2">
+            <div class="min-w-0 text-left">
+                <span class="text-[10px] uppercase font-bold text-slate-400 dark:text-slate-500 tracking-wider block">Unique User ID</span>
+                <p id="id-modal-user-id" class="text-xs font-mono font-medium text-slate-700 dark:text-slate-300 truncate">UID</p>
+            </div>
+            <button id="copy-user-id-btn" class="p-1.5 px-2.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors flex items-center gap-1 flex-shrink-0" title="Copy UID">
+                <i class="far fa-copy text-xs"></i>
+                <span id="copy-user-id-text">Copy</span>
+            </button>
+        </div>
+
+        <div class="mt-6 flex flex-col gap-2">
+            <button id="download-avatar-png-btn" class="w-full py-2.5 px-4 btn-primary rounded-xl font-semibold text-sm shadow-md hover:shadow-lg flex items-center justify-center gap-2 active:scale-95 transition-all">
+                <i class="fas fa-download"></i>
+                <span>Download High-Res Avatar (PNG)</span>
+            </button>
         </div>
     </div>
 </div>

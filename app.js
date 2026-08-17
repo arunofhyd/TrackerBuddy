@@ -32,7 +32,11 @@ import {
     DEFAULT_TIME_SLOTS,
     LONG_PRESS_DURATION,
     NOTIFICATION_TIMEOUT,
-    getUserAvatarGradient
+    getUserAvatarGradient,
+    generateAvatarSpecs,
+    generateAvatarSVG,
+    drawAvatarToCanvas,
+    downloadAvatarImage
 } from './constants.js';
 import { createInitialState } from './services/state.js';
 import { Logger } from './services/logger.js';
@@ -7852,26 +7856,93 @@ function updateSyncUI() {
     });
 }
 
+function openUserIdAvatarModal(user) {
+    const modal = document.getElementById('user-id-avatar-modal');
+    if (!modal) return;
+
+    const effectiveUser = user || (state.auth && state.auth.currentUser);
+    const seed = effectiveUser ? (effectiveUser.uid || effectiveUser.email || 'user') : 'guest';
+    const displayName = effectiveUser ? (effectiveUser.displayName || (effectiveUser.email ? effectiveUser.email.split('@')[0] : 'User')) : 'Guest';
+    const email = effectiveUser ? (effectiveUser.email || '') : '';
+    const uid = effectiveUser ? (effectiveUser.uid || 'Anonymous Guest') : 'Guest Mode';
+    const initial = (displayName || email || 'U').charAt(0).toUpperCase();
+
+    const nameEl = document.getElementById('id-modal-user-name');
+    const emailEl = document.getElementById('id-modal-user-email');
+    const uidEl = document.getElementById('id-modal-user-id');
+    const wrapper = document.getElementById('enlarged-avatar-wrapper');
+    const glow = document.getElementById('enlarged-avatar-glow');
+    const closeBtn = document.getElementById('close-user-id-avatar-modal-btn');
+    const copyBtn = document.getElementById('copy-user-id-btn');
+    const copyText = document.getElementById('copy-user-id-text');
+    const downloadBtn = document.getElementById('download-avatar-png-btn');
+
+    if (nameEl) nameEl.textContent = displayName;
+    if (emailEl) emailEl.textContent = email;
+    if (uidEl) uidEl.textContent = uid;
+
+    const specs = generateAvatarSpecs(seed, initial);
+    if (wrapper) {
+        wrapper.innerHTML = generateAvatarSVG(seed, initial, 160);
+    }
+    if (glow) {
+        glow.style.background = specs.gradient;
+    }
+
+    modal.classList.remove('hidden');
+
+    const closeModal = () => {
+        modal.classList.add('hidden');
+    };
+
+    if (closeBtn) closeBtn.onclick = closeModal;
+    modal.onclick = (e) => {
+        if (e.target === modal) closeModal();
+    };
+
+    if (copyBtn) {
+        copyBtn.onclick = async () => {
+            try {
+                await navigator.clipboard.writeText(uid);
+                if (copyText) copyText.textContent = 'Copied!';
+                setTimeout(() => {
+                    if (copyText) copyText.textContent = 'Copy';
+                }, 2000);
+            } catch (err) {
+                // Fallback
+            }
+        };
+    }
+
+    if (downloadBtn) {
+        downloadBtn.onclick = () => {
+            downloadAvatarImage(seed, initial, 'TrackerBuddy_ID_Avatar');
+        };
+    }
+}
+window.openUserIdAvatarModal = openUserIdAvatarModal;
+
 function setupTbUserMenu(user) {
     if (!DOM.tbUserAvatarBtn || !DOM.tbUserDropdown) return;
 
+    // Always preserve clean default icon in top navbar
+    DOM.tbUserAvatarBtn.innerHTML = `<svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>`;
+
     // Set Avatar and Email / Display Name
     if (user) {
-        const nameOrEmail = user.displayName || user.email || 'User';
-        const letter = nameOrEmail.charAt(0).toUpperCase();
-        const gradient = getUserAvatarGradient(user.email || user.uid || nameOrEmail);
-
-        // Update Navbar Avatar Button with Initial Letter & Unique Signature Gradient
-        DOM.tbUserAvatarBtn.innerHTML = `<span class="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-white font-bold text-xs sm:text-sm shadow-sm select-none" style="background: ${gradient};">${letter}</span>`;
-
-        // Update Dropdown Avatar with Matching Letter & Gradient
-        if (DOM.tbMenuAvatar) {
-            DOM.tbMenuAvatar.innerText = letter;
-            DOM.tbMenuAvatar.style.background = gradient;
-        }
-
+        const seed = user.uid || user.email || user.displayName || 'user';
         const displayName = user.displayName || (user.email ? user.email.split('@')[0] : 'User');
         const email = user.email || '';
+        const initial = (displayName || email || 'U').charAt(0).toUpperCase();
+
+        // Update Dropdown Avatar with procedural SVG avatar (patterns + gradient + letter)
+        if (DOM.tbMenuAvatar) {
+            DOM.tbMenuAvatar.innerHTML = generateAvatarSVG(seed, initial, 36);
+            DOM.tbMenuAvatar.onclick = (e) => {
+                e.stopPropagation();
+                openUserIdAvatarModal(user);
+            };
+        }
 
         if (DOM.tbMenuName) {
             DOM.tbMenuName.innerText = displayName;
@@ -7888,10 +7959,9 @@ function setupTbUserMenu(user) {
         // Inject Real-time Controls if User is Logged In (For TOG_APP_NAME)
         injectRealTimeControls('tog');
     } else {
-        DOM.tbUserAvatarBtn.innerHTML = `<svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>`;
         if (DOM.tbMenuAvatar) {
             DOM.tbMenuAvatar.innerHTML = '<i class="fas fa-user"></i>';
-            DOM.tbMenuAvatar.style.background = '';
+            DOM.tbMenuAvatar.onclick = null;
         }
         if (DOM.tbMenuName) DOM.tbMenuName.innerText = 'Guest';
         if (DOM.tbMenuEmail) {
