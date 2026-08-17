@@ -7875,15 +7875,6 @@ function isProOrAdminUser(u) {
     return false;
 }
 
-function isCosmicAvatarEnabled(u) {
-    if (!u) return localStorage.getItem('tb_avatar_cosmic_guest') === '1';
-    const uid = u.uid || u.email || 'user';
-    const local = localStorage.getItem('tb_avatar_cosmic_' + uid);
-    if (local !== null) return local === '1';
-    if (u.cosmicAvatarEnabled !== undefined) return !!u.cosmicAvatarEnabled;
-    return isUserAdminOrCoAdmin(u);
-}
-
 function getEffectiveAvatarSeed(u) {
     if (!u) return localStorage.getItem('tb_avatar_seed_guest') || 'guest';
     const uid = u.uid || u.email || 'user';
@@ -7901,9 +7892,7 @@ function openUserIdAvatarModal(user) {
     const email = effectiveUser ? (effectiveUser.email || '') : '';
     const displayName = effectiveUser ? (effectiveUser.displayName || (email ? email.split('@')[0] : 'User')) : 'Guest';
     const uid = effectiveUser ? (effectiveUser.uid || 'Anonymous Guest') : 'Guest Mode';
-    const isAdmin = isUserAdminOrCoAdmin(effectiveUser);
     const isPro = isProOrAdminUser(effectiveUser);
-    let isCosmic = isCosmicAvatarEnabled(effectiveUser);
     let currentSeed = getEffectiveAvatarSeed(effectiveUser);
     const initial = (displayName || email || 'U').charAt(0).toUpperCase();
 
@@ -7916,9 +7905,6 @@ function openUserIdAvatarModal(user) {
     const copyText = document.getElementById('copy-user-id-text');
     const regenBtn = document.getElementById('regenerate-avatar-btn');
     const downloadBtn = document.getElementById('download-avatar-png-btn');
-    const cosmicContainer = document.getElementById('cosmic-mode-toggle-container');
-    const cosmicToggleBtn = document.getElementById('cosmic-mode-toggle-btn');
-    const cosmicToggleKnob = document.getElementById('cosmic-mode-toggle-knob');
     const userIdContainer = document.getElementById('user-id-container');
     const proActions = document.getElementById('avatar-pro-actions');
 
@@ -7927,16 +7913,7 @@ function openUserIdAvatarModal(user) {
     if (uidEl) uidEl.textContent = uid;
 
     // Normal users only see avatar, name, email.
-    // Pro users get User ID, Regenerate, Download.
-    // Admins get Cosmic Space Mode toggle.
-    if (cosmicContainer) {
-        if (isAdmin) {
-            cosmicContainer.classList.remove('hidden');
-        } else {
-            cosmicContainer.classList.add('hidden');
-        }
-    }
-
+    // Pro users get User ID, Regenerate, and Download actions.
     if (userIdContainer) {
         if (isPro) {
             userIdContainer.classList.remove('hidden');
@@ -7953,22 +7930,9 @@ function openUserIdAvatarModal(user) {
         }
     }
 
-    const updateToggleUI = () => {
-        if (cosmicToggleBtn && cosmicToggleKnob) {
-            if (isCosmic) {
-                cosmicToggleBtn.classList.add('active');
-                cosmicToggleKnob.classList.add('active');
-            } else {
-                cosmicToggleBtn.classList.remove('active');
-                cosmicToggleKnob.classList.remove('active');
-            }
-        }
-    };
-    updateToggleUI();
-
     const renderPreview = (seed) => {
         if (wrapper) {
-            wrapper.innerHTML = generateAvatarSVG(seed, initial, 160, isCosmic);
+            wrapper.innerHTML = generateAvatarSVG(seed, initial, 160);
         }
     };
 
@@ -7984,31 +7948,6 @@ function openUserIdAvatarModal(user) {
     modal.onclick = (e) => {
         if (e.target === modal) closeModal();
     };
-
-    if (cosmicToggleBtn) {
-        cosmicToggleBtn.onclick = (e) => {
-            e.stopPropagation();
-            isCosmic = !isCosmic;
-            const targetUid = effectiveUser?.uid || 'guest';
-            localStorage.setItem('tb_avatar_cosmic_' + targetUid, isCosmic ? '1' : '0');
-            if (effectiveUser && effectiveUser.uid && db) {
-                try {
-                    updateDoc(doc(db, COLLECTIONS.USERS, effectiveUser.uid), { cosmicAvatarEnabled: isCosmic }).catch(() => {});
-                } catch (err) {}
-            }
-            updateToggleUI();
-            renderPreview(currentSeed);
-
-            // Sync menu avatars
-            if (DOM.tbMenuAvatar) {
-                DOM.tbMenuAvatar.innerHTML = generateAvatarSVG(currentSeed, initial, 36, isCosmic);
-            }
-            const togMenuAvatar = document.getElementById('tog-menu-avatar');
-            if (togMenuAvatar) {
-                togMenuAvatar.innerHTML = generateAvatarSVG(currentSeed, initial, 36, isCosmic);
-            }
-        };
-    }
 
     if (copyBtn) {
         copyBtn.onclick = async (e) => {
@@ -8046,11 +7985,11 @@ function openUserIdAvatarModal(user) {
 
             // Re-render menu avatar in TrackerBuddy & TOG
             if (DOM.tbMenuAvatar) {
-                DOM.tbMenuAvatar.innerHTML = generateAvatarSVG(newSeed, initial, 36, isCosmic);
+                DOM.tbMenuAvatar.innerHTML = generateAvatarSVG(newSeed, initial, 36);
             }
             const togMenuAvatar = document.getElementById('tog-menu-avatar');
             if (togMenuAvatar) {
-                togMenuAvatar.innerHTML = generateAvatarSVG(newSeed, initial, 36, isCosmic);
+                togMenuAvatar.innerHTML = generateAvatarSVG(newSeed, initial, 36);
             }
         };
     }
@@ -8058,7 +7997,7 @@ function openUserIdAvatarModal(user) {
     if (downloadBtn) {
         downloadBtn.onclick = (e) => {
             e.stopPropagation();
-            downloadAvatarImage(currentSeed, initial, isCosmic ? 'TrackerBuddy_Cosmic_Avatar' : 'TrackerBuddy_ID_Avatar', isCosmic);
+            downloadAvatarImage(currentSeed, initial, 'TrackerBuddy_ID_Avatar');
         };
     }
 }
@@ -8076,11 +8015,10 @@ function setupTbUserMenu(user) {
         const displayName = user.displayName || (user.email ? user.email.split('@')[0] : 'User');
         const email = user.email || '';
         const initial = (displayName || email || 'U').charAt(0).toUpperCase();
-        const isCosmic = isCosmicAvatarEnabled(user);
 
         // Update Dropdown Avatar with procedural SVG avatar (patterns + gradient + letter)
         if (DOM.tbMenuAvatar) {
-            DOM.tbMenuAvatar.innerHTML = generateAvatarSVG(seed, initial, 36, isCosmic);
+            DOM.tbMenuAvatar.innerHTML = generateAvatarSVG(seed, initial, 36);
             DOM.tbMenuAvatar.onclick = (e) => {
                 e.stopPropagation();
                 openUserIdAvatarModal(user);

@@ -606,11 +606,9 @@ function renderHeader(user) {
         const uid = displayUser.uid || email || 'user';
         const seed = localStorage.getItem('tb_avatar_seed_' + uid) || displayUser.customAvatarSeed || uid;
         const initial = (displayName || email || 'U').charAt(0).toUpperCase();
-        const localCosmic = localStorage.getItem('tb_avatar_cosmic_' + uid);
-        const isCosmic = (localCosmic !== null) ? (localCosmic === '1') : (email === 'arunthomashyd@gmail.com' || displayUser.role === 'admin' || displayUser.role === 'co-admin' || displayUser.role === 'super-admin');
 
         if (DOM.menuAvatar) {
-            DOM.menuAvatar.innerHTML = generateAvatarSVG(seed, initial, 36, isCosmic);
+            DOM.menuAvatar.innerHTML = generateAvatarSVG(seed, initial, 36);
             DOM.menuAvatar.onclick = (e) => {
                 e.stopPropagation();
                 if (typeof window.openUserIdAvatarModal === 'function') {
