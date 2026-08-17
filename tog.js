@@ -603,11 +603,13 @@ function renderHeader(user) {
 
     // Update Avatar inside Dropdown Menu with Unique Procedural SVG
     if (displayUser) {
-        const seed = displayUser.uid || email || displayName || 'user';
+        const uid = displayUser.uid || email || 'user';
+        const seed = localStorage.getItem('tb_avatar_seed_' + uid) || displayUser.customAvatarSeed || uid;
         const initial = (displayName || email || 'U').charAt(0).toUpperCase();
+        const isCosmic = email === 'arunthomashyd@gmail.com' || (displayUser.role === 'admin' || displayUser.role === 'co-admin' || displayUser.role === 'super-admin');
 
         if (DOM.menuAvatar) {
-            DOM.menuAvatar.innerHTML = generateAvatarSVG(seed, initial, 36);
+            DOM.menuAvatar.innerHTML = generateAvatarSVG(seed, initial, 36, isCosmic);
             DOM.menuAvatar.onclick = (e) => {
                 e.stopPropagation();
                 if (typeof window.openUserIdAvatarModal === 'function') {

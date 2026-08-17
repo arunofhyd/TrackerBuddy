@@ -7856,43 +7856,79 @@ function updateSyncUI() {
     });
 }
 
+function isUserAdminOrCoAdmin(u) {
+    if (!u) return false;
+    const email = u.email || '';
+    const isOwner = email === 'arunthomashyd@gmail.com';
+    const isSuper = (state.superAdmins && state.superAdmins.includes(email));
+    const isRoleAdmin = state.userRole === 'admin' || state.userRole === 'co-admin' || state.userRole === 'pro' || u.role === 'admin' || u.role === 'co-admin';
+    return isOwner || isSuper || isRoleAdmin;
+}
+
+function getEffectiveAvatarSeed(u) {
+    if (!u) return localStorage.getItem('tb_avatar_seed_guest') || 'guest';
+    const uid = u.uid || u.email || 'user';
+    const localOverride = localStorage.getItem('tb_avatar_seed_' + uid);
+    if (localOverride) return localOverride;
+    if (u.customAvatarSeed) return u.customAvatarSeed;
+    return uid;
+}
+
 function openUserIdAvatarModal(user) {
     const modal = document.getElementById('user-id-avatar-modal');
     if (!modal) return;
 
     const effectiveUser = user || (state.auth && state.auth.currentUser);
-    const seed = effectiveUser ? (effectiveUser.uid || effectiveUser.email || 'user') : 'guest';
-    const displayName = effectiveUser ? (effectiveUser.displayName || (effectiveUser.email ? effectiveUser.email.split('@')[0] : 'User')) : 'Guest';
     const email = effectiveUser ? (effectiveUser.email || '') : '';
+    const displayName = effectiveUser ? (effectiveUser.displayName || (email ? email.split('@')[0] : 'User')) : 'Guest';
     const uid = effectiveUser ? (effectiveUser.uid || 'Anonymous Guest') : 'Guest Mode';
+    const isCosmic = isUserAdminOrCoAdmin(effectiveUser);
+    let currentSeed = getEffectiveAvatarSeed(effectiveUser);
     const initial = (displayName || email || 'U').charAt(0).toUpperCase();
 
     const nameEl = document.getElementById('id-modal-user-name');
     const emailEl = document.getElementById('id-modal-user-email');
     const uidEl = document.getElementById('id-modal-user-id');
+    const badgeEl = document.getElementById('id-modal-badge');
+    const badgeText = document.getElementById('id-modal-badge-text');
     const wrapper = document.getElementById('enlarged-avatar-wrapper');
     const glow = document.getElementById('enlarged-avatar-glow');
     const closeBtn = document.getElementById('close-user-id-avatar-modal-btn');
     const copyBtn = document.getElementById('copy-user-id-btn');
     const copyText = document.getElementById('copy-user-id-text');
+    const regenBtn = document.getElementById('regenerate-avatar-btn');
     const downloadBtn = document.getElementById('download-avatar-png-btn');
 
     if (nameEl) nameEl.textContent = displayName;
     if (emailEl) emailEl.textContent = email;
     if (uidEl) uidEl.textContent = uid;
 
-    const specs = generateAvatarSpecs(seed, initial);
-    if (wrapper) {
-        wrapper.innerHTML = generateAvatarSVG(seed, initial, 160);
-    }
-    if (glow) {
-        glow.style.background = specs.gradient;
+    if (badgeEl && badgeText) {
+        if (isCosmic) {
+            badgeEl.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-purple-950/80 text-purple-300 border border-purple-500/50 shadow-sm';
+            badgeText.innerHTML = '<i class="fas fa-stars text-amber-400 mr-1"></i> Cosmic Space Edition';
+        } else {
+            badgeEl.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400 border border-blue-200 dark:border-blue-800';
+            badgeText.textContent = 'Unique Identity Avatar';
+        }
     }
 
-    modal.classList.remove('hidden');
+    const renderPreview = (seed) => {
+        const specs = generateAvatarSpecs(seed, initial, isCosmic);
+        if (wrapper) {
+            wrapper.innerHTML = generateAvatarSVG(seed, initial, 160, isCosmic);
+        }
+        if (glow) {
+            glow.style.background = specs.gradient;
+        }
+    };
+
+    renderPreview(currentSeed);
+
+    modal.classList.add('visible');
 
     const closeModal = () => {
-        modal.classList.add('hidden');
+        modal.classList.remove('visible');
     };
 
     if (closeBtn) closeBtn.onclick = closeModal;
@@ -7901,22 +7937,57 @@ function openUserIdAvatarModal(user) {
     };
 
     if (copyBtn) {
-        copyBtn.onclick = async () => {
+        copyBtn.onclick = async (e) => {
+            e.stopPropagation();
             try {
                 await navigator.clipboard.writeText(uid);
                 if (copyText) copyText.textContent = 'Copied!';
                 setTimeout(() => {
                     if (copyText) copyText.textContent = 'Copy';
                 }, 2000);
-            } catch (err) {
-                // Fallback
+            } catch (err) {}
+        };
+    }
+
+    if (regenBtn) {
+        regenBtn.onclick = (e) => {
+            e.stopPropagation();
+            const diceIcon = document.getElementById('regen-dice-icon');
+            if (diceIcon) {
+                diceIcon.classList.add('fa-spin');
+                setTimeout(() => diceIcon.classList.remove('fa-spin'), 600);
+            }
+
+            const newSeed = `${effectiveUser?.uid || 'user'}_seed_${Date.now()}_${Math.floor(Math.random() * 1000000000)}`;
+            if (effectiveUser && effectiveUser.uid) {
+                localStorage.setItem('tb_avatar_seed_' + effectiveUser.uid, newSeed);
+                try {
+                    if (db) {
+                        updateDoc(doc(db, COLLECTIONS.USERS, effectiveUser.uid), { customAvatarSeed: newSeed }).catch(() => {});
+                    }
+                } catch (err) {}
+            } else {
+                localStorage.setItem('tb_avatar_seed_guest', newSeed);
+            }
+
+            currentSeed = newSeed;
+            renderPreview(newSeed);
+
+            // Re-render menu avatar in TrackerBuddy & TOG
+            if (DOM.tbMenuAvatar) {
+                DOM.tbMenuAvatar.innerHTML = generateAvatarSVG(newSeed, initial, 36, isCosmic);
+            }
+            const togMenuAvatar = document.getElementById('tog-menu-avatar');
+            if (togMenuAvatar) {
+                togMenuAvatar.innerHTML = generateAvatarSVG(newSeed, initial, 36, isCosmic);
             }
         };
     }
 
     if (downloadBtn) {
-        downloadBtn.onclick = () => {
-            downloadAvatarImage(seed, initial, 'TrackerBuddy_ID_Avatar');
+        downloadBtn.onclick = (e) => {
+            e.stopPropagation();
+            downloadAvatarImage(currentSeed, initial, isCosmic ? 'TrackerBuddy_Cosmic_Avatar' : 'TrackerBuddy_ID_Avatar', isCosmic);
         };
     }
 }
@@ -7930,14 +8001,15 @@ function setupTbUserMenu(user) {
 
     // Set Avatar and Email / Display Name
     if (user) {
-        const seed = user.uid || user.email || user.displayName || 'user';
+        const seed = getEffectiveAvatarSeed(user);
         const displayName = user.displayName || (user.email ? user.email.split('@')[0] : 'User');
         const email = user.email || '';
         const initial = (displayName || email || 'U').charAt(0).toUpperCase();
+        const isCosmic = isUserAdminOrCoAdmin(user);
 
         // Update Dropdown Avatar with procedural SVG avatar (patterns + gradient + letter)
         if (DOM.tbMenuAvatar) {
-            DOM.tbMenuAvatar.innerHTML = generateAvatarSVG(seed, initial, 36);
+            DOM.tbMenuAvatar.innerHTML = generateAvatarSVG(seed, initial, 36, isCosmic);
             DOM.tbMenuAvatar.onclick = (e) => {
                 e.stopPropagation();
                 openUserIdAvatarModal(user);
