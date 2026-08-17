@@ -611,7 +611,13 @@ function renderHeader(user) {
         }
     } else {
         if (DOM.menuAvatar) {
-            DOM.menuAvatar.innerHTML = '<i class="fas fa-user"></i>';
+            DOM.menuAvatar.innerHTML = generateAvatarSVG('guest', 'G', 36);
+        }
+        if (DOM.userName) {
+            DOM.userName.innerText = 'Guest';
+        }
+        if (DOM.userEmail) {
+            DOM.userEmail.innerText = 'Local Guest Mode';
         }
     }
 }
