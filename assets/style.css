@@ -492,6 +492,79 @@ body.dark .stat-card-info p {
         body.dark #customize-leave-modal .font-medium { color: #f9fafb; }
         body.dark .leave-overview-item .font-medium { color: #f9fafb; }
         body.dark .leave-overview-item .text-gray-500 { color: #d1d5db; }
+        /* User ID Avatar Modal Specific Styles */
+        #user-id-avatar-modal #enlarged-avatar-wrapper {
+            transform: none !important;
+            transition: none !important;
+            filter: none !important;
+            will-change: auto !important;
+            backface-visibility: visible !important;
+        }
+        #user-id-avatar-modal #enlarged-avatar-wrapper:hover {
+            transform: none !important;
+            filter: none !important;
+        }
+        #user-id-avatar-modal .avatar-info-card {
+            background-color: #f9fafb !important;
+            border: 1px solid #e5e7eb !important;
+        }
+        #user-id-avatar-modal .avatar-info-card .card-title {
+            color: #111827 !important;
+        }
+        #user-id-avatar-modal .avatar-info-card .card-subtitle {
+            color: #6b7280 !important;
+        }
+        #user-id-avatar-modal .avatar-info-card .card-value {
+            color: #374151 !important;
+        }
+        #user-id-avatar-modal #id-modal-user-name {
+            color: #111827;
+        }
+        #user-id-avatar-modal #id-modal-user-email {
+            color: #6b7280;
+        }
+        #user-id-avatar-modal .cosmic-toggle-track {
+            background-color: #cbd5e1;
+            transition: background-color 0.2s ease;
+        }
+        #user-id-avatar-modal .cosmic-toggle-track.active {
+            background-color: #4f46e5;
+        }
+        #user-id-avatar-modal .cosmic-toggle-knob {
+            background-color: #ffffff;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+            transition: transform 0.2s ease;
+            transform: translateX(0);
+        }
+        #user-id-avatar-modal .cosmic-toggle-knob.active {
+            transform: translateX(1.25rem);
+        }
+
+        body.dark #user-id-avatar-modal .avatar-info-card {
+            background-color: #111827 !important;
+            border-color: #374151 !important;
+        }
+        body.dark #user-id-avatar-modal .avatar-info-card .card-title {
+            color: #f9fafb !important;
+        }
+        body.dark #user-id-avatar-modal .avatar-info-card .card-subtitle {
+            color: #9ca3af !important;
+        }
+        body.dark #user-id-avatar-modal .avatar-info-card .card-value {
+            color: #e5e7eb !important;
+        }
+        body.dark #user-id-avatar-modal #id-modal-user-name {
+            color: #f9fafb !important;
+        }
+        body.dark #user-id-avatar-modal #id-modal-user-email {
+            color: #9ca3af !important;
+        }
+        body.dark #user-id-avatar-modal .cosmic-toggle-track {
+            background-color: #374151;
+        }
+        body.dark #user-id-avatar-modal .cosmic-toggle-track.active {
+            background-color: #6366f1;
+        }
         /* For the Stats Section */
         #leave-stats-section, #team-section {
             overflow: hidden;

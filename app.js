@@ -7861,8 +7861,18 @@ function isUserAdminOrCoAdmin(u) {
     const email = u.email || '';
     const isOwner = email === 'arunthomashyd@gmail.com';
     const isSuper = (state.superAdmins && state.superAdmins.includes(email));
-    const isRoleAdmin = state.userRole === 'admin' || state.userRole === 'co-admin' || state.userRole === 'pro' || u.role === 'admin' || u.role === 'co-admin';
+    const isRoleAdmin = state.userRole === 'admin' || state.userRole === 'co-admin' || u.role === 'admin' || u.role === 'co-admin' || u.role === 'super-admin';
     return isOwner || isSuper || isRoleAdmin;
+}
+
+function isProOrAdminUser(u) {
+    if (!u) return false;
+    const email = u.email || '';
+    if (email === 'arunthomashyd@gmail.com') return true;
+    if (state.superAdmins && state.superAdmins.includes(email)) return true;
+    const role = (u.role || state.userRole);
+    if (role === 'pro' || role === 'co-admin' || role === 'admin' || role === 'super-admin' || u.isPro) return true;
+    return false;
 }
 
 function isCosmicAvatarEnabled(u) {
@@ -7892,6 +7902,7 @@ function openUserIdAvatarModal(user) {
     const displayName = effectiveUser ? (effectiveUser.displayName || (email ? email.split('@')[0] : 'User')) : 'Guest';
     const uid = effectiveUser ? (effectiveUser.uid || 'Anonymous Guest') : 'Guest Mode';
     const isAdmin = isUserAdminOrCoAdmin(effectiveUser);
+    const isPro = isProOrAdminUser(effectiveUser);
     let isCosmic = isCosmicAvatarEnabled(effectiveUser);
     let currentSeed = getEffectiveAvatarSeed(effectiveUser);
     const initial = (displayName || email || 'U').charAt(0).toUpperCase();
@@ -7908,12 +7919,16 @@ function openUserIdAvatarModal(user) {
     const cosmicContainer = document.getElementById('cosmic-mode-toggle-container');
     const cosmicToggleBtn = document.getElementById('cosmic-mode-toggle-btn');
     const cosmicToggleKnob = document.getElementById('cosmic-mode-toggle-knob');
+    const userIdContainer = document.getElementById('user-id-container');
+    const proActions = document.getElementById('avatar-pro-actions');
 
     if (nameEl) nameEl.textContent = displayName;
     if (emailEl) emailEl.textContent = email;
     if (uidEl) uidEl.textContent = uid;
 
-    // Show/hide cosmic toggle for Admins
+    // Normal users only see avatar, name, email.
+    // Pro users get User ID, Regenerate, Download.
+    // Admins get Cosmic Space Mode toggle.
     if (cosmicContainer) {
         if (isAdmin) {
             cosmicContainer.classList.remove('hidden');
@@ -7922,14 +7937,30 @@ function openUserIdAvatarModal(user) {
         }
     }
 
+    if (userIdContainer) {
+        if (isPro) {
+            userIdContainer.classList.remove('hidden');
+        } else {
+            userIdContainer.classList.add('hidden');
+        }
+    }
+
+    if (proActions) {
+        if (isPro) {
+            proActions.classList.remove('hidden');
+        } else {
+            proActions.classList.add('hidden');
+        }
+    }
+
     const updateToggleUI = () => {
         if (cosmicToggleBtn && cosmicToggleKnob) {
             if (isCosmic) {
-                cosmicToggleBtn.className = 'relative inline-flex h-5 w-10 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-indigo-600';
-                cosmicToggleKnob.className = 'pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-5';
+                cosmicToggleBtn.classList.add('active');
+                cosmicToggleKnob.classList.add('active');
             } else {
-                cosmicToggleBtn.className = 'relative inline-flex h-5 w-10 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-gray-300 dark:bg-gray-600';
-                cosmicToggleKnob.className = 'pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-0';
+                cosmicToggleBtn.classList.remove('active');
+                cosmicToggleKnob.classList.remove('active');
             }
         }
     };
