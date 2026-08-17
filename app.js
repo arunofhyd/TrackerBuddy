@@ -3318,6 +3318,17 @@ function calculateLeaveBalances() {
     return balances;
 }
 
+function getOrdinalSuffix(day) {
+    const d = parseInt(day, 10);
+    if (isNaN(d)) return `${day}`;
+    const j = d % 10;
+    const k = d % 100;
+    if (j === 1 && k !== 11) return `${d}st`;
+    if (j === 2 && k !== 12) return `${d}nd`;
+    if (j === 3 && k !== 13) return `${d}rd`;
+    return `${d}th`;
+}
+
 function openLeaveOverviewModal(leaveTypeId) {
     setState({ overviewLeaveTypeId: leaveTypeId });
     const year = state.currentMonth.getFullYear();
@@ -3351,7 +3362,7 @@ function openLeaveOverviewModal(leaveTypeId) {
     const accrualInfo = calculateAccrualDetails(effectiveConfig, year, asOfDate);
     if (accrualInfo.isAccrual && DOM.overviewAccrualSubtitle) {
         const monthName = state.currentMonth.toLocaleDateString(i18n.currentLang || 'en-US', { month: 'long' });
-        const dayOrdinal = accrualInfo.accrualDay + (['th', 'st', 'nd', 'rd'][(accrualInfo.accrualDay % 100 > 10 && accrualInfo.accrualDay % 100 < 14) ? 0 : (accrualInfo.accrualDay % 10 < 4 ? accrualInfo.accrualDay % 10 : 0)] || 'th');
+        const dayOrdinal = getOrdinalSuffix(accrualInfo.accrualDay);
         DOM.overviewAccrualSubtitle.textContent = i18n.t('tracker.accrualOverviewSubtitle', {
             rate: accrualInfo.monthlyRate,
             day: dayOrdinal,
