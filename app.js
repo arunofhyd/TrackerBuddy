@@ -3350,7 +3350,8 @@ function openLeaveOverviewModal(leaveTypeId) {
     const effectiveConfig = getEffectiveLeaveTypeConfig(leaveType, year);
     const accrualInfo = calculateAccrualDetails(effectiveConfig, year, asOfDate);
     if (accrualInfo.isAccrual && DOM.overviewAccrualSubtitle) {
-        DOM.overviewAccrualSubtitle.textContent = `Accrues +${accrualInfo.monthlyRate} day(s) on the ${accrualInfo.accrualDay}th of each month • ${accrualInfo.accruedDays} days accrued as of this month`;
+        const monthName = state.currentMonth.toLocaleDateString(i18n.currentLang || 'en-US', { month: 'long' });
+        DOM.overviewAccrualSubtitle.textContent = `Accrues +${accrualInfo.monthlyRate} day(s) on the ${accrualInfo.accrualDay}th of each month • ${accrualInfo.accruedDays} days accrued as of ${monthName}`;
         DOM.overviewAccrualSubtitle.classList.remove('hidden');
     } else if (DOM.overviewAccrualSubtitle) {
         DOM.overviewAccrualSubtitle.classList.add('hidden');
