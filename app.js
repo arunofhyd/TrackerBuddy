@@ -7865,6 +7865,15 @@ function isUserAdminOrCoAdmin(u) {
     return isOwner || isSuper || isRoleAdmin;
 }
 
+function isCosmicAvatarEnabled(u) {
+    if (!u) return localStorage.getItem('tb_avatar_cosmic_guest') === '1';
+    const uid = u.uid || u.email || 'user';
+    const local = localStorage.getItem('tb_avatar_cosmic_' + uid);
+    if (local !== null) return local === '1';
+    if (u.cosmicAvatarEnabled !== undefined) return !!u.cosmicAvatarEnabled;
+    return isUserAdminOrCoAdmin(u);
+}
+
 function getEffectiveAvatarSeed(u) {
     if (!u) return localStorage.getItem('tb_avatar_seed_guest') || 'guest';
     const uid = u.uid || u.email || 'user';
@@ -7882,44 +7891,53 @@ function openUserIdAvatarModal(user) {
     const email = effectiveUser ? (effectiveUser.email || '') : '';
     const displayName = effectiveUser ? (effectiveUser.displayName || (email ? email.split('@')[0] : 'User')) : 'Guest';
     const uid = effectiveUser ? (effectiveUser.uid || 'Anonymous Guest') : 'Guest Mode';
-    const isCosmic = isUserAdminOrCoAdmin(effectiveUser);
+    const isAdmin = isUserAdminOrCoAdmin(effectiveUser);
+    let isCosmic = isCosmicAvatarEnabled(effectiveUser);
     let currentSeed = getEffectiveAvatarSeed(effectiveUser);
     const initial = (displayName || email || 'U').charAt(0).toUpperCase();
 
     const nameEl = document.getElementById('id-modal-user-name');
     const emailEl = document.getElementById('id-modal-user-email');
     const uidEl = document.getElementById('id-modal-user-id');
-    const badgeEl = document.getElementById('id-modal-badge');
-    const badgeText = document.getElementById('id-modal-badge-text');
     const wrapper = document.getElementById('enlarged-avatar-wrapper');
-    const glow = document.getElementById('enlarged-avatar-glow');
     const closeBtn = document.getElementById('close-user-id-avatar-modal-btn');
     const copyBtn = document.getElementById('copy-user-id-btn');
     const copyText = document.getElementById('copy-user-id-text');
     const regenBtn = document.getElementById('regenerate-avatar-btn');
     const downloadBtn = document.getElementById('download-avatar-png-btn');
+    const cosmicContainer = document.getElementById('cosmic-mode-toggle-container');
+    const cosmicToggleBtn = document.getElementById('cosmic-mode-toggle-btn');
+    const cosmicToggleKnob = document.getElementById('cosmic-mode-toggle-knob');
 
     if (nameEl) nameEl.textContent = displayName;
     if (emailEl) emailEl.textContent = email;
     if (uidEl) uidEl.textContent = uid;
 
-    if (badgeEl && badgeText) {
-        if (isCosmic) {
-            badgeEl.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-purple-950/80 text-purple-300 border border-purple-500/50 shadow-sm';
-            badgeText.innerHTML = '<i class="fas fa-stars text-amber-400 mr-1"></i> Cosmic Space Edition';
+    // Show/hide cosmic toggle for Admins
+    if (cosmicContainer) {
+        if (isAdmin) {
+            cosmicContainer.classList.remove('hidden');
         } else {
-            badgeEl.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400 border border-blue-200 dark:border-blue-800';
-            badgeText.textContent = 'Unique Identity Avatar';
+            cosmicContainer.classList.add('hidden');
         }
     }
 
+    const updateToggleUI = () => {
+        if (cosmicToggleBtn && cosmicToggleKnob) {
+            if (isCosmic) {
+                cosmicToggleBtn.className = 'relative inline-flex h-5 w-10 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-indigo-600';
+                cosmicToggleKnob.className = 'pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-5';
+            } else {
+                cosmicToggleBtn.className = 'relative inline-flex h-5 w-10 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-gray-300 dark:bg-gray-600';
+                cosmicToggleKnob.className = 'pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-0';
+            }
+        }
+    };
+    updateToggleUI();
+
     const renderPreview = (seed) => {
-        const specs = generateAvatarSpecs(seed, initial, isCosmic);
         if (wrapper) {
             wrapper.innerHTML = generateAvatarSVG(seed, initial, 160, isCosmic);
-        }
-        if (glow) {
-            glow.style.background = specs.gradient;
         }
     };
 
@@ -7935,6 +7953,31 @@ function openUserIdAvatarModal(user) {
     modal.onclick = (e) => {
         if (e.target === modal) closeModal();
     };
+
+    if (cosmicToggleBtn) {
+        cosmicToggleBtn.onclick = (e) => {
+            e.stopPropagation();
+            isCosmic = !isCosmic;
+            const targetUid = effectiveUser?.uid || 'guest';
+            localStorage.setItem('tb_avatar_cosmic_' + targetUid, isCosmic ? '1' : '0');
+            if (effectiveUser && effectiveUser.uid && db) {
+                try {
+                    updateDoc(doc(db, COLLECTIONS.USERS, effectiveUser.uid), { cosmicAvatarEnabled: isCosmic }).catch(() => {});
+                } catch (err) {}
+            }
+            updateToggleUI();
+            renderPreview(currentSeed);
+
+            // Sync menu avatars
+            if (DOM.tbMenuAvatar) {
+                DOM.tbMenuAvatar.innerHTML = generateAvatarSVG(currentSeed, initial, 36, isCosmic);
+            }
+            const togMenuAvatar = document.getElementById('tog-menu-avatar');
+            if (togMenuAvatar) {
+                togMenuAvatar.innerHTML = generateAvatarSVG(currentSeed, initial, 36, isCosmic);
+            }
+        };
+    }
 
     if (copyBtn) {
         copyBtn.onclick = async (e) => {
@@ -7959,15 +8002,12 @@ function openUserIdAvatarModal(user) {
             }
 
             const newSeed = `${effectiveUser?.uid || 'user'}_seed_${Date.now()}_${Math.floor(Math.random() * 1000000000)}`;
-            if (effectiveUser && effectiveUser.uid) {
-                localStorage.setItem('tb_avatar_seed_' + effectiveUser.uid, newSeed);
+            const targetUid = effectiveUser?.uid || 'guest';
+            localStorage.setItem('tb_avatar_seed_' + targetUid, newSeed);
+            if (effectiveUser && effectiveUser.uid && db) {
                 try {
-                    if (db) {
-                        updateDoc(doc(db, COLLECTIONS.USERS, effectiveUser.uid), { customAvatarSeed: newSeed }).catch(() => {});
-                    }
+                    updateDoc(doc(db, COLLECTIONS.USERS, effectiveUser.uid), { customAvatarSeed: newSeed }).catch(() => {});
                 } catch (err) {}
-            } else {
-                localStorage.setItem('tb_avatar_seed_guest', newSeed);
             }
 
             currentSeed = newSeed;
@@ -8005,7 +8045,7 @@ function setupTbUserMenu(user) {
         const displayName = user.displayName || (user.email ? user.email.split('@')[0] : 'User');
         const email = user.email || '';
         const initial = (displayName || email || 'U').charAt(0).toUpperCase();
-        const isCosmic = isUserAdminOrCoAdmin(user);
+        const isCosmic = isCosmicAvatarEnabled(user);
 
         // Update Dropdown Avatar with procedural SVG avatar (patterns + gradient + letter)
         if (DOM.tbMenuAvatar) {

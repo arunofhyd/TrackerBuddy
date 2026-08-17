@@ -464,15 +464,41 @@ export function drawAvatarToCanvas(canvas, seed, initial = 'U', size = 512, isCo
 }
 
 /**
- * Trigger browser download of PNG file
+ * Trigger browser download of PNG file (Pixel-perfect exact replica of live SVG)
  */
 export function downloadAvatarImage(seed, initial = 'U', fileNamePrefix = 'TrackerBuddy_ID_Avatar', isCosmic = false) {
-    const canvas = document.createElement('canvas');
-    drawAvatarToCanvas(canvas, seed, initial, 512, isCosmic);
-    const link = document.createElement('a');
-    link.download = `${fileNamePrefix}_${String(seed).slice(0, 8)}.png`;
-    link.href = canvas.toDataURL('image/png');
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    const size = 512;
+    const svgString = generateAvatarSVG(seed, initial, size, isCosmic);
+    const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+    const blobUrl = URL.createObjectURL(blob);
+
+    const img = new Image();
+    img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, size, size);
+        ctx.drawImage(img, 0, 0, size, size);
+        URL.revokeObjectURL(blobUrl);
+
+        const link = document.createElement('a');
+        link.download = `${fileNamePrefix}_${String(seed).slice(0, 8)}.png`;
+        link.href = canvas.toDataURL('image/png');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    };
+    img.onerror = () => {
+        URL.revokeObjectURL(blobUrl);
+        const canvas = document.createElement('canvas');
+        drawAvatarToCanvas(canvas, seed, initial, size, isCosmic);
+        const link = document.createElement('a');
+        link.download = `${fileNamePrefix}_${String(seed).slice(0, 8)}.png`;
+        link.href = canvas.toDataURL('image/png');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    };
+    img.src = blobUrl;
 }
