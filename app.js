@@ -33,10 +33,7 @@ import {
     LONG_PRESS_DURATION,
     NOTIFICATION_TIMEOUT,
     getUserAvatarGradient,
-    generateAvatarSpecs,
-    generateAvatarSVG,
-    drawAvatarToCanvas,
-    downloadAvatarImage
+    generateAvatarSVG
 } from './constants.js';
 import { createInitialState } from './services/state.js';
 import { Logger } from './services/logger.js';
@@ -7884,125 +7881,6 @@ function getEffectiveAvatarSeed(u) {
     return uid;
 }
 
-function openUserIdAvatarModal(user) {
-    const modal = document.getElementById('user-id-avatar-modal');
-    if (!modal) return;
-
-    const effectiveUser = user || (state.auth && state.auth.currentUser);
-    const email = effectiveUser ? (effectiveUser.email || '') : '';
-    const displayName = effectiveUser ? (effectiveUser.displayName || (email ? email.split('@')[0] : 'User')) : 'Guest';
-    const uid = effectiveUser ? (effectiveUser.uid || 'Anonymous Guest') : 'Guest Mode';
-    const isPro = isProOrAdminUser(effectiveUser);
-    let currentSeed = getEffectiveAvatarSeed(effectiveUser);
-    const initial = (displayName || email || 'U').charAt(0).toUpperCase();
-
-    const nameEl = document.getElementById('id-modal-user-name');
-    const emailEl = document.getElementById('id-modal-user-email');
-    const uidEl = document.getElementById('id-modal-user-id');
-    const wrapper = document.getElementById('enlarged-avatar-wrapper');
-    const closeBtn = document.getElementById('close-user-id-avatar-modal-btn');
-    const copyBtn = document.getElementById('copy-user-id-btn');
-    const copyText = document.getElementById('copy-user-id-text');
-    const regenBtn = document.getElementById('regenerate-avatar-btn');
-    const downloadBtn = document.getElementById('download-avatar-png-btn');
-    const userIdContainer = document.getElementById('user-id-container');
-    const proActions = document.getElementById('avatar-pro-actions');
-
-    if (nameEl) nameEl.textContent = displayName;
-    if (emailEl) emailEl.textContent = email;
-    if (uidEl) uidEl.textContent = uid;
-
-    // Normal users only see avatar, name, email.
-    // Pro users get User ID, Regenerate, and Download actions.
-    if (userIdContainer) {
-        if (isPro) {
-            userIdContainer.classList.remove('hidden');
-        } else {
-            userIdContainer.classList.add('hidden');
-        }
-    }
-
-    if (proActions) {
-        if (isPro) {
-            proActions.classList.remove('hidden');
-        } else {
-            proActions.classList.add('hidden');
-        }
-    }
-
-    const renderPreview = (seed) => {
-        if (wrapper) {
-            wrapper.innerHTML = generateAvatarSVG(seed, initial, 160);
-        }
-    };
-
-    renderPreview(currentSeed);
-
-    modal.classList.add('visible');
-
-    const closeModal = () => {
-        modal.classList.remove('visible');
-    };
-
-    if (closeBtn) closeBtn.onclick = closeModal;
-    modal.onclick = (e) => {
-        if (e.target === modal) closeModal();
-    };
-
-    if (copyBtn) {
-        copyBtn.onclick = async (e) => {
-            e.stopPropagation();
-            try {
-                await navigator.clipboard.writeText(uid);
-                if (copyText) copyText.textContent = 'Copied!';
-                setTimeout(() => {
-                    if (copyText) copyText.textContent = 'Copy';
-                }, 2000);
-            } catch (err) {}
-        };
-    }
-
-    if (regenBtn) {
-        regenBtn.onclick = (e) => {
-            e.stopPropagation();
-            const diceIcon = document.getElementById('regen-dice-icon');
-            if (diceIcon) {
-                diceIcon.classList.add('fa-spin');
-                setTimeout(() => diceIcon.classList.remove('fa-spin'), 600);
-            }
-
-            const newSeed = `${effectiveUser?.uid || 'user'}_seed_${Date.now()}_${Math.floor(Math.random() * 1000000000)}`;
-            const targetUid = effectiveUser?.uid || 'guest';
-            localStorage.setItem('tb_avatar_seed_' + targetUid, newSeed);
-            if (effectiveUser && effectiveUser.uid && db) {
-                try {
-                    updateDoc(doc(db, COLLECTIONS.USERS, effectiveUser.uid), { customAvatarSeed: newSeed }).catch(() => {});
-                } catch (err) {}
-            }
-
-            currentSeed = newSeed;
-            renderPreview(newSeed);
-
-            // Re-render menu avatar in TrackerBuddy & TOG
-            if (DOM.tbMenuAvatar) {
-                DOM.tbMenuAvatar.innerHTML = generateAvatarSVG(newSeed, initial, 36);
-            }
-            const togMenuAvatar = document.getElementById('tog-menu-avatar');
-            if (togMenuAvatar) {
-                togMenuAvatar.innerHTML = generateAvatarSVG(newSeed, initial, 36);
-            }
-        };
-    }
-
-    if (downloadBtn) {
-        downloadBtn.onclick = (e) => {
-            e.stopPropagation();
-            downloadAvatarImage(currentSeed, initial, 'TrackerBuddy_ID_Avatar');
-        };
-    }
-}
-window.openUserIdAvatarModal = openUserIdAvatarModal;
-
 function setupTbUserMenu(user) {
     if (!DOM.tbUserAvatarBtn || !DOM.tbUserDropdown) return;
 
@@ -8011,18 +7889,14 @@ function setupTbUserMenu(user) {
 
     // Set Avatar and Email / Display Name
     if (user) {
-        const seed = getEffectiveAvatarSeed(user);
+        const seed = user.uid || user.email || 'user';
         const displayName = user.displayName || (user.email ? user.email.split('@')[0] : 'User');
         const email = user.email || '';
         const initial = (displayName || email || 'U').charAt(0).toUpperCase();
 
-        // Update Dropdown Avatar with procedural SVG avatar (patterns + gradient + letter)
+        // Update Dropdown Avatar with simple colorful initial gradient
         if (DOM.tbMenuAvatar) {
             DOM.tbMenuAvatar.innerHTML = generateAvatarSVG(seed, initial, 36);
-            DOM.tbMenuAvatar.onclick = (e) => {
-                e.stopPropagation();
-                openUserIdAvatarModal(user);
-            };
         }
 
         if (DOM.tbMenuName) {

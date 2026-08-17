@@ -944,53 +944,7 @@
         </div>
     </div>
 </div>
-<!-- Unique Identity Avatar Modal -->
-<div id="user-id-avatar-modal" class="smooth-modal fixed inset-0 flex items-center justify-center p-4 z-50 modal-backdrop">
-    <div class="modal-container rounded-xl shadow-2xl p-6 w-full max-w-md">
-        <!-- Modal Header -->
-        <div class="flex justify-between items-center mb-5">
-            <h2 class="text-xl sm:text-2xl font-bold truncate">Profile & Identity</h2>
-            <button id="close-user-id-avatar-modal-btn" class="icon-btn rounded-full active:scale-95 transition-all duration-200" aria-label="Close">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                </svg>
-            </button>
-        </div>
 
-        <!-- Avatar Preview & User Information -->
-        <div class="flex flex-col items-center justify-center mb-5">
-            <div id="enlarged-avatar-wrapper" class="w-28 h-28 sm:w-32 sm:h-32 rounded-full shadow-md overflow-hidden border-2 border-gray-200 dark:border-gray-700 flex items-center justify-center select-none">
-            </div>
-            <h3 id="id-modal-user-name" class="text-lg sm:text-xl font-bold mt-3 truncate max-w-full text-center"></h3>
-            <p id="id-modal-user-email" class="text-xs sm:text-sm mt-0.5 truncate max-w-full text-center"></p>
-        </div>
-
-
-        <!-- Unique User ID Row (Pro Users Only) -->
-        <div id="user-id-container" class="avatar-info-card mb-6 p-3.5 rounded-xl flex items-center justify-between gap-3 hidden">
-            <div class="min-w-0 text-left">
-                <span class="card-subtitle text-[10px] uppercase font-bold tracking-wider block">Unique User ID</span>
-                <p id="id-modal-user-id" class="card-value text-xs font-mono font-medium truncate mt-0.5"></p>
-            </div>
-            <button id="copy-user-id-btn" class="px-3 py-1.5 btn-secondary rounded-full text-xs font-semibold flex items-center gap-1.5 flex-shrink-0 active:scale-95 transition-all duration-200" title="Copy UID">
-                <i class="far fa-copy text-xs"></i>
-                <span id="copy-user-id-text">Copy</span>
-            </button>
-        </div>
-
-        <!-- Action Buttons (Pro Users Only) -->
-        <div id="avatar-pro-actions" class="flex flex-col-reverse sm:flex-row sm:justify-end gap-3 hidden">
-            <button id="regenerate-avatar-btn" class="w-full sm:w-auto px-5 py-2.5 btn-secondary rounded-full font-semibold text-sm flex items-center justify-center gap-2 active:scale-95 transition-all duration-200">
-                <i class="fas fa-dice text-sm" id="regen-dice-icon"></i>
-                <span>Regenerate Avatar</span>
-            </button>
-            <button id="download-avatar-png-btn" class="w-full sm:w-auto px-5 py-2.5 btn-primary rounded-full font-semibold text-sm flex items-center justify-center gap-2 active:scale-95 transition-all duration-200">
-                <i class="fas fa-download text-sm"></i>
-                <span>Download (PNG)</span>
-            </button>
-        </div>
-    </div>
-</div>
 <div id="confirm-kick-modal" class="smooth-modal fixed inset-0 flex items-center justify-center p-4 z-50 modal-backdrop">
     <div class="modal-container rounded-xl shadow-2xl p-6 w-full max-w-md">
         <h2 class="text-2xl font-bold mb-4 text-center" data-i18n="team.removeMember">Remove Member</h2>

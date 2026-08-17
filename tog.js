@@ -601,25 +601,17 @@ function renderHeader(user) {
         DOM.avatarBtn.innerHTML = `<svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>`;
     }
 
-    // Update Avatar inside Dropdown Menu with Unique Procedural SVG
+    // Update Avatar inside Dropdown Menu with colorful initial gradient
     if (displayUser) {
-        const uid = displayUser.uid || email || 'user';
-        const seed = localStorage.getItem('tb_avatar_seed_' + uid) || displayUser.customAvatarSeed || uid;
+        const seed = displayUser.uid || email || 'user';
         const initial = (displayName || email || 'U').charAt(0).toUpperCase();
 
         if (DOM.menuAvatar) {
             DOM.menuAvatar.innerHTML = generateAvatarSVG(seed, initial, 36);
-            DOM.menuAvatar.onclick = (e) => {
-                e.stopPropagation();
-                if (typeof window.openUserIdAvatarModal === 'function') {
-                    window.openUserIdAvatarModal(displayUser);
-                }
-            };
         }
     } else {
         if (DOM.menuAvatar) {
             DOM.menuAvatar.innerHTML = '<i class="fas fa-user"></i>';
-            DOM.menuAvatar.onclick = null;
         }
     }
 }
