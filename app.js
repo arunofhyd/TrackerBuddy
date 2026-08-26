@@ -1583,6 +1583,9 @@ function loadDataFromLocalStorage() {
             return { yearlyData: {}, leaveTypes: [] };
         }
         let data = JSON.parse(storedDataString);
+        if (!data || typeof data !== 'object') {
+            return { yearlyData: {}, leaveTypes: [] };
+        }
         return data;
 
     } catch (error) {
@@ -2123,7 +2126,24 @@ function performLogoutCleanup() {
 
 async function initAuth() {
     await authService.initAuthBackend();
+    
+    let initialAuthResolved = false;
+    
+    // Add a timeout to force guest mode if Firebase auth takes too long (e.g. flaky network)
+    const authTimeout = setTimeout(() => {
+        if (!initialAuthResolved) {
+            Logger.warn("Firebase Auth timed out, falling back to offline mode.");
+            initialAuthResolved = true; // prevent double firing
+            showMessage("Offline mode. Loading local data...", "info");
+            loadOfflineData();
+        }
+    }, 5000);
+
     authService.onAuthChange((user) => {
+        if (initialAuthResolved && !user) return; // Ignore if we already timed out and fell back to guest
+        initialAuthResolved = true;
+        clearTimeout(authTimeout);
+
         // If the user hasn't seen the current version of the Welcome Screen, intercept the flow
         if (!hasSeenWelcomeScreen()) {
             showWelcomeScreen(DOM, switchView, setupSplashTapListener, user);
@@ -7532,6 +7552,23 @@ function restoreLastView(viewToHide) {
     }
 }
 
+function switchToTogMode(viewToHide = DOM.appView) {
+    localStorage.setItem(LOCAL_STORAGE_KEYS.LAST_VIEW_MODE, 'tog');
+    if (state.userId && state.isOnlineMode) {
+        saveDataToFirestore(null, { lastViewMode: 'tog' }).catch(console.error);
+    }
+    try {
+        initTog(state.userId, db, authService.getAuthInstance(), i18n);
+    } catch (e) {
+        Logger.error("Error in initTog:", e);
+    }
+    switchView(DOM.togView, viewToHide);
+    if (DOM.navTogBtn) {
+        DOM.navTogBtn.innerHTML = `<i class="fas fa-chart-pie text-base"></i><span class="hidden sm:inline">${APP_NAME}</span>`;
+        DOM.navTogBtn.title = `Switch to ${APP_NAME}`;
+    }
+}
+
 function toggleAppMode() {
     if (DOM.appView.classList.contains('hidden')) {
         switchToTrackerMode();
@@ -7644,19 +7681,6 @@ function switchToTrackerMode(viewToHide = DOM.togView) {
     if (DOM.navTogBtn) {
         DOM.navTogBtn.innerHTML = `<i class="fas fa-clock text-base"></i><span class="hidden sm:inline">${TOG_APP_NAME}</span>`;
         DOM.navTogBtn.title = `Switch to ${TOG_APP_NAME}`;
-    }
-}
-
-function switchToTogMode(viewToHide = DOM.appView) {
-    localStorage.setItem(LOCAL_STORAGE_KEYS.LAST_VIEW_MODE, 'tog');
-    if (state.userId && state.isOnlineMode) {
-        saveDataToFirestore(null, { lastViewMode: 'tog' }).catch(console.error);
-    }
-    initTog(state.userId, db, authService.getAuthInstance(), i18n);
-    switchView(DOM.togView, viewToHide);
-    if (DOM.navTogBtn) {
-        DOM.navTogBtn.innerHTML = `<i class="fas fa-chart-pie text-base"></i><span class="hidden sm:inline">${APP_NAME}</span>`;
-        DOM.navTogBtn.title = `Switch to ${APP_NAME}`;
     }
 }
 
