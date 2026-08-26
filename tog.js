@@ -609,6 +609,7 @@ function subscribeToData(userId) {
             if (state.auth && state.auth.currentUser) {
                 renderHeader({ email: state.auth.currentUser.email, uid: state.auth.currentUser.uid });
             }
+            renderCalendar();
         }
     });
 }
