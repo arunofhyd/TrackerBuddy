@@ -289,21 +289,23 @@
                 </button>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2 md:justify-self-end">
-                <!-- Expected / Day Pill Box -->
-                <div class="flex items-center gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 shadow-2xs">
+            <div class="flex flex-col items-center md:items-end gap-1.5 md:justify-self-end">
+                <!-- Expected / Day -->
+                <div class="flex items-center gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-2.5 py-1 shadow-2xs">
                     <label for="tog-expectedDaily" class="text-[9px] uppercase font-bold text-slate-400 cursor-pointer whitespace-nowrap" data-i18n="tog.expectedPerDay">Expected / Day</label>
-                    <input type="number" id="tog-expectedDaily" class="w-14 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-md px-1.5 py-0.5 text-center text-xs font-mono font-bold focus:ring-1 focus:ring-blue-500 focus:outline-none" value="5.2" step="0.1">
+                    <input type="number" id="tog-expectedDaily" class="w-12 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded px-1 py-0.5 text-center text-xs font-mono font-bold focus:ring-1 focus:ring-blue-500 focus:outline-none" value="5.2" step="0.1">
                 </div>
-                <!-- Monthly Total Pill Box -->
-                <div class="flex items-center gap-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 shadow-2xs">
-                    <span class="text-[9px] uppercase font-bold text-slate-400 whitespace-nowrap" data-i18n="tog.monthlyTotal">Monthly Total</span>
-                    <span id="tog-monthTotal" class="text-sm font-mono font-bold text-slate-900 dark:text-white leading-none">0.0</span>
-                </div>
-                <!-- Monthly Avg Pill Box -->
-                <div class="flex items-center gap-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 shadow-2xs">
-                    <span class="text-[9px] uppercase font-bold text-slate-400 whitespace-nowrap" data-i18n="tog.monthlyAvg">Monthly Avg</span>
-                    <div id="tog-monthAvg" class="text-sm font-mono font-bold leading-none flex items-baseline gap-1">0.0</div>
+                <!-- Monthly Metrics (Total & Avg in one line) -->
+                <div class="flex items-center gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 shadow-2xs">
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-[9px] uppercase font-bold text-slate-400 whitespace-nowrap" data-i18n="tog.monthlyTotal">Monthly Total</span>
+                        <span id="tog-monthTotal" class="text-sm font-mono font-bold text-slate-900 dark:text-white leading-none">0.0</span>
+                    </div>
+                    <div class="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-700"></div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-[9px] uppercase font-bold text-slate-400 whitespace-nowrap" data-i18n="tog.monthlyAvg">Monthly Avg</span>
+                        <div id="tog-monthAvg" class="text-sm font-mono font-bold leading-none flex items-baseline gap-1">0.0</div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -705,7 +707,7 @@
                         <div class="tog-demo-leave-half rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-1.5 flex flex-col justify-between h-14 relative overflow-hidden">
                             <div class="flex items-center justify-between text-[8px] font-bold text-slate-400 relative z-[2] w-full">
                                 <span class="text-left">16</span>
-                                <span class="text-[6.5px] px-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-mono font-bold">5.20 total</span>
+                                <span class="text-[6.5px] px-1 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 font-mono font-bold">5.20 total</span>
                             </div>
                             <div class="font-mono font-bold text-xs sm:text-sm text-left text-slate-800 dark:text-white relative z-[2]">2.6</div>
                             <div class="rounded px-1.5 py-0.5 bg-yellow-50 dark:bg-yellow-950/40 text-yellow-700 dark:text-yellow-500 font-mono font-bold text-[7.5px] text-left relative z-[2] w-full">0.0</div>
@@ -714,7 +716,7 @@
                         <div class="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-1.5 flex flex-col justify-between h-14 relative overflow-hidden">
                             <div class="flex items-center justify-between text-[8px] font-bold text-slate-400 relative z-[2] w-full">
                                 <span class="text-left">17</span>
-                                <span class="text-[6.5px] px-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-mono font-bold">6.00 total</span>
+                                <span class="text-[6.5px] px-1 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 font-mono font-bold">6.00 total</span>
                             </div>
                             <div class="font-mono font-bold text-xs sm:text-sm text-left text-slate-800 dark:text-white relative z-[2]">5.2</div>
                             <div class="rounded px-1.5 py-0.5 bg-yellow-50 dark:bg-yellow-950/40 text-yellow-700 dark:text-yellow-500 font-mono font-bold text-[7.5px] text-left relative z-[2] w-full">0.8</div>
@@ -786,7 +788,7 @@
                     <div class="tog-demo-leave-half rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-1.5 flex flex-col justify-between h-14 relative overflow-hidden">
                         <div class="flex items-center justify-between text-[8px] font-bold text-slate-400 relative z-[2] w-full">
                             <span class="text-left">16</span>
-                            <span class="text-[6.5px] px-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-mono font-bold">5.20 total</span>
+                            <span class="text-[6.5px] px-1 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 font-mono font-bold">5.20 total</span>
                         </div>
                         <div class="font-mono font-bold text-xs sm:text-sm text-left text-slate-800 dark:text-white relative z-[2]">2.6</div>
                         <div class="rounded px-1.5 py-0.5 bg-yellow-50 dark:bg-yellow-950/40 text-yellow-700 dark:text-yellow-500 font-mono font-bold text-[7.5px] text-left relative z-[2] w-full">0.0</div>
@@ -795,7 +797,7 @@
                     <div class="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-1.5 flex flex-col justify-between h-14 relative overflow-hidden">
                         <div class="flex items-center justify-between text-[8px] font-bold text-slate-400 relative z-[2] w-full">
                             <span class="text-left">17</span>
-                            <span class="text-[6.5px] px-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-mono font-bold">6.00 total</span>
+                            <span class="text-[6.5px] px-1 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 font-mono font-bold">6.00 total</span>
                         </div>
                         <div class="font-mono font-bold text-xs sm:text-sm text-left text-slate-800 dark:text-white relative z-[2]">5.2</div>
                         <div class="rounded px-1.5 py-0.5 bg-yellow-50 dark:bg-yellow-950/40 text-yellow-700 dark:text-yellow-500 font-mono font-bold text-[7.5px] text-left relative z-[2] w-full">0.8</div>
