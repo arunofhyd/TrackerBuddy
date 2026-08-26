@@ -964,8 +964,11 @@ body.dark .role-badge.pending {
 
 #tog-view .day-header { position: relative; padding: 6px 8px 2px 8px; display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; }
 #tog-view .day-body { flex: 1; display: flex; align-items: center; padding: 2px 8px; position: relative; }
-#tog-view .day-footer { position: relative; height: 26px; display: flex; align-items: center; margin: 0 6px 6px 6px; border-radius: 6px; padding: 0 6px; background-color: rgba(254, 240, 138, 0.45); } /* soft amber pill */
-body.dark #tog-view .day-footer { background-color: rgba(69, 26, 3, 0.55); }
+#tog-view .day-card .day-footer { position: relative; height: 26px; display: flex; align-items: center; margin: 0 6px 6px 6px; border-radius: 6px; padding: 0 6px; background-color: rgba(254, 240, 138, 0.45); } /* soft amber pill */
+body.dark #tog-view .day-card .day-footer { background-color: rgba(69, 26, 3, 0.55); }
+
+#tog-view .stats-card .day-footer { position: relative; height: 26px; display: flex; align-items: center; justify-content: space-between; margin: 0 6px 6px 6px; border-radius: 6px; padding: 0 8px; background-color: rgba(219, 234, 254, 0.75); } /* soft light blue pill */
+body.dark #tog-view .stats-card .day-footer { background-color: rgba(30, 58, 138, 0.35); }
 
 /* Month Label Hover Effect */
 #tog-monthLabel:hover { cursor: pointer; color: #3b82f6; transition: color 0.2s ease-in-out; }
