@@ -7325,15 +7325,26 @@ async function init() {
 
     setupModalAccessibility(); // A11y: role/aria-modal, focus management, Escape-to-close
 
-    // Register Service Worker
+    // Register Service Worker (skip in local development to avoid stale caching)
     if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('/service-worker.js')
-            .then(registration => {
-                Logger.info('ServiceWorker registration successful with scope: ', registration.scope);
-            })
-            .catch(err => {
-                Logger.info('ServiceWorker registration failed: ', err);
+        if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+            navigator.serviceWorker.getRegistrations().then(registrations => {
+                for (const registration of registrations) {
+                    registration.unregister();
+                }
             });
+            if (typeof caches !== 'undefined') {
+                caches.keys().then(keys => keys.forEach(k => caches.delete(k)));
+            }
+        } else {
+            navigator.serviceWorker.register('/service-worker.js')
+                .then(registration => {
+                    Logger.info('ServiceWorker registration successful with scope: ', registration.scope);
+                })
+                .catch(err => {
+                    Logger.info('ServiceWorker registration failed: ', err);
+                });
+        }
     }
 }
 

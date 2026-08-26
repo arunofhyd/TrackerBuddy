@@ -933,12 +933,18 @@ export function renderCalendar(preserveFocus = false) {
                 // Restored structure exactly from prompt source
                 card.innerHTML = `
                     <div class="day-header flex items-center justify-between px-1.5 pt-1">
-                        <span class="${dayText}">${currentLoopDate.getDate()}</span>
-                        ${showTopTotalBadge ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-200/80 dark:border-amber-700/50 shadow-xs" title="Total used: ${dailySum.toFixed(2)}h">${dailySum.toFixed(2)}h ${translatedTotalLabel}</span>` : ''}
-                        <button onclick="window.tog_insertValue('${dateKey}', 'main')" class="icon-btn text-slate-300 hover:text-blue-600 hover:bg-slate-100 dark:hover:bg-slate-800" title="Insert Memory">
-                            <!-- lucide arrow-down-to-line replacement -->
-                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down-to-line w-3 h-3"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
-                        </button>
+                        <div class="flex-1 flex items-center justify-start min-w-0">
+                            <span class="${dayText}">${currentLoopDate.getDate()}</span>
+                        </div>
+                        <div class="flex-shrink-0 flex items-center justify-center">
+                            ${showTopTotalBadge ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-200/80 dark:border-amber-700/50 shadow-xs whitespace-nowrap" title="Total used: ${dailySum.toFixed(2)}">${dailySum.toFixed(2)} ${translatedTotalLabel}</span>` : ''}
+                        </div>
+                        <div class="flex-1 flex items-center justify-end min-w-0">
+                            <button onclick="window.tog_insertValue('${dateKey}', 'main')" class="icon-btn text-slate-300 hover:text-blue-600 hover:bg-slate-100 dark:hover:bg-slate-800" title="Insert Memory">
+                                <!-- lucide arrow-down-to-line replacement -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down-to-line w-3 h-3"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
+                            </button>
+                        </div>
                     </div>
                     <div class="day-body">
                         <input type="number" step="0.1"
@@ -946,17 +952,15 @@ export function renderCalendar(preserveFocus = false) {
                             class="input-field bg-transparent border-none font-mono font-bold text-center text-xl w-full text-slate-900 dark:text-white"
                             value="${val}" onchange="window.tog_handleInputChange('${dateKey}', this.value)">
                     </div>
-                    <div class="day-footer ${footerBg}">
-                        <div class="flex items-center w-full px-1">
-                            <button onclick="window.tog_insertValue('${bonusKey}', 'bonus')" class="icon-btn text-yellow-500 hover:text-yellow-700 hover:bg-yellow-100 dark:hover:bg-yellow-900/50 me-1" title="Insert Memory">
-                                <!-- lucide arrow-down-to-line replacement -->
-                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down-to-line w-3 h-3"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
-                            </button>
-                            <input type="number" step="0.1"
-                                data-key="${dateKey}" data-type="bonus"
-                                class="input-field bg-transparent border-none font-mono font-bold text-center text-xs w-full text-yellow-700 dark:text-yellow-500 placeholder-yellow-200 dark:placeholder-yellow-700 tog-bonus-input"
-                                value="${bonusVal}" placeholder="-" onchange="window.tog_handleInputChange('${bonusKey}', this.value)">
-                        </div>
+                    <div class="day-footer relative ${footerBg} flex items-center justify-center w-full">
+                        <button onclick="window.tog_insertValue('${bonusKey}', 'bonus')" class="icon-btn text-yellow-500 hover:text-yellow-700 hover:bg-yellow-100 dark:hover:bg-yellow-900/50 absolute left-1 top-1/2 -translate-y-1/2 z-10" title="Insert Memory">
+                            <!-- lucide arrow-down-to-line replacement -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down-to-line w-3 h-3"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
+                        </button>
+                        <input type="number" step="0.1"
+                            data-key="${dateKey}" data-type="bonus"
+                            class="input-field bg-transparent border-none font-mono font-bold text-center text-xs w-full text-yellow-700 dark:text-yellow-500 placeholder-yellow-200 dark:placeholder-yellow-700 tog-bonus-input"
+                            value="${bonusVal}" placeholder="-" onchange="window.tog_handleInputChange('${bonusKey}', this.value)">
                     </div>
                 `;
                 weekNodes.push(card);
