@@ -1024,12 +1024,12 @@ export function renderCalendar(preserveFocus = false) {
         statCard.innerHTML = `
             <div class="day-header flex items-center justify-between px-2 pt-1.5 min-h-[22px]">
                 <span class="text-[9px] uppercase font-bold tracking-wider text-slate-400 dark:text-slate-500">${state.i18n?.t('tog.wkAvg') || "Wk Avg"}</span>
-                ${weekDiffString ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-bold ${weekDiff >= 0 ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-700/50' : 'bg-red-100 text-red-800 dark:bg-red-950/70 dark:text-red-300 border border-red-200/80 dark:border-red-700/50'} shadow-xs font-mono whitespace-nowrap">${weekDiffString.trim()}</span>` : ''}
             </div>
-            <div class="day-body relative flex items-center px-2 py-0.5">
+            <div class="day-body relative flex items-center justify-between px-2 py-0.5">
                 <div class="font-mono font-bold text-left text-xl leading-none ${weekStatusColorClass}">
                     ${weekAvg.toFixed(2)}
                 </div>
+                ${weekDiffString ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-bold ${weekDiff >= 0 ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-700/50' : 'bg-red-100 text-red-800 dark:bg-red-950/70 dark:text-red-300 border border-red-200/80 dark:border-red-700/50'} shadow-xs font-mono whitespace-nowrap" title="Week ${weekDiff >= 0 ? 'Surplus' : 'Deficit'}">${weekDiffString.trim()}</span>` : ''}
             </div>
             <div class="day-footer relative flex items-center justify-between">
                 <span class="text-[9px] uppercase font-bold text-blue-700 dark:text-blue-300 tracking-wider">${state.i18n?.t('tog.total') || "Total"}</span>
