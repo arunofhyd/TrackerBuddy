@@ -231,8 +231,22 @@
                 background-color: rgba(0, 0, 0, 0.5);
             }
         }
-        .activity-text-editable, .time-editable { min-height: 24px; outline: none; padding-bottom: 2px; cursor: text; border-bottom: 1px dashed #d1d5db; }
-        .activity-text-editable:focus, .time-editable:focus { border-bottom: 1px solid #3b82f6; background-color: #f0f8ff; }
+        .activity-text-editable, .time-editable {
+            min-height: 28px;
+            outline: none;
+            padding: 3px 6px;
+            border-radius: 6px;
+            cursor: text;
+            border-bottom: none;
+            transition: background-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .activity-text-editable:hover, .time-editable:hover {
+            background-color: rgba(0, 0, 0, 0.04);
+        }
+        .activity-text-editable:focus, .time-editable:focus {
+            background-color: #ffffff;
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
+        }
         .confirm-action { background-color: #fef2f2 !important; border-color: #ef4444 !important; color: #ef4444 !important; }
         /* --- Day Type Toggle Styles --- */
         .day-type-toggle {
@@ -444,7 +458,8 @@ body.dark .stat-card-info p {
         body.dark .day-note { color: #9ca3af; }
         body.dark .icon-btn { color: #9ca3af; }
         body.dark .icon-btn:hover { background-color: #374151; border-color: #6b7280; }
-        body.dark .activity-text-editable:focus, body.dark .time-editable:focus { background-color: #374151; }
+        body.dark .activity-text-editable:hover, body.dark .time-editable:hover { background-color: rgba(255, 255, 255, 0.06); }
+        body.dark .activity-text-editable:focus, body.dark .time-editable:focus { background-color: #1f2937; box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.6); }
         body.dark .hover\:bg-gray-100:hover { background-color: #1f2937; }
         body.dark footer a { color: #9ca3af; }
         body.dark footer a:hover { color: #f9fafb; }
@@ -454,9 +469,8 @@ body.dark .stat-card-info p {
         body.dark thead th { color: #f9fafb; }
         body.dark #google-signin-btn { color: #f9fafb; background-color: #1f2937; }
         body.dark #google-signin-btn:hover { background-color: #374151; }
-        .divide-y > :not([hidden]) ~ :not([hidden]) { border-color: #e5e7eb; }
-        body.dark .divide-y > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-        body.dark .activity-text-editable { border-bottom-color: #4b5563; }
+        .divide-y > :not([hidden]) ~ :not([hidden]) { border-color: #f1f5f9; }
+        body.dark .divide-y > :not([hidden]) ~ :not([hidden]) { border-color: #1e293b; }
         body.dark ::selection { background-color: #3b82f6; color: #ffffff; }
         body.dark .confirm-action { background-color: #3f1a1a !important; border-color: #ef4444 !important; color: #fca5a5 !important; }
         body.dark #reset-data-btn { border-color: #ef4444; }
