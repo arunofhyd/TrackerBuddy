@@ -6868,14 +6868,14 @@ function renderAdminUserList(users, searchQuery = '') {
     if (!searchContainer) {
         searchContainer = document.createElement('div');
         searchContainer.id = 'admin-search-container';
-        searchContainer.className = 'mb-4 sticky top-0 z-10 pt-1 pb-2 px-1 -mx-1'; // Added bg for sticky
+        searchContainer.className = 'mb-4 sticky top-0 z-10 pt-1 pb-2 px-1 -mx-1';
         searchContainer.innerHTML = `
-            <div class="relative mx-2">
-                <div class="absolute inset-y-0 left-0 flex items-center pointer-events-none" style="padding-left: 1rem;">
-                    <i class="fas fa-search text-gray-400"></i>
+            <div class="relative mx-1">
+                <div class="absolute inset-y-0 left-0 flex items-center pointer-events-none pl-4">
+                    <i class="fas fa-search text-gray-400 text-sm"></i>
                 </div>
-                <input type="text" id="admin-user-search" placeholder="${i18n.t('pro.searchUserPlaceholder') || 'Search loaded users...'}" style="padding-left: 3.5rem; padding-right: 1rem;"
-                    class="block w-full py-2 border border-gray-300 dark:border-gray-600 rounded-xl leading-5 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-500 focus:outline-none focus:placeholder-gray-400 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition duration-150 ease-in-out">
+                <input type="text" id="admin-user-search" placeholder="${i18n.t('pro.searchUserPlaceholder') || 'Search loaded users...'}" style="padding-left: 2.75rem; padding-right: 1rem;"
+                    class="block w-full py-2.5 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500/40 border-none sm:text-sm transition-all duration-200">
             </div>
         `;
         // Insert it into the modal body, before the list wrapper.
@@ -6905,13 +6905,13 @@ function renderAdminUserList(users, searchQuery = '') {
 
     if (isEmail && !exactMatch) {
         const grantCard = document.createElement('div');
-        grantCard.className = 'bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4 mb-4 flex justify-between items-center';
+        grantCard.className = 'bg-blue-50/80 dark:bg-blue-950/30 rounded-2xl p-4 mb-3 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3';
         grantCard.innerHTML = `
             <div>
-                <p class="font-medium text-blue-800 dark:text-blue-300">${i18n.t('pro.userNotFound')}</p>
-                <p class="text-sm text-blue-600 dark:text-blue-400">${i18n.t('pro.grantAccessTo', {email: sanitizeHTML(searchQuery)})}</p>
+                <p class="font-semibold text-blue-900 dark:text-blue-200 text-sm">${i18n.t('pro.userNotFound')}</p>
+                <p class="text-xs text-blue-600 dark:text-blue-400 mt-0.5">${i18n.t('pro.grantAccessTo', {email: sanitizeHTML(searchQuery)})}</p>
             </div>
-            <button id="grant-pro-btn" class="px-4 py-2 bg-[#0071e3] text-white rounded-full hover:bg-[#0077ed] transition-colors text-sm font-medium active:scale-95 duration-200">${i18n.t('pro.grantAccess')}</button>
+            <button id="grant-pro-btn" class="px-4 py-2 bg-[#0071e3] hover:bg-[#0077ed] text-white rounded-full transition-all text-xs font-bold active:scale-95 shadow-sm">${i18n.t('pro.grantAccess')}</button>
         `;
         DOM.adminUserList.appendChild(grantCard);
 
@@ -6919,7 +6919,6 @@ function renderAdminUserList(users, searchQuery = '') {
             const btn = e.target;
             setButtonLoadingState(btn, true);
             await grantProByEmail(searchQuery);
-            // setButtonLoadingState handled by refresh, but just in case
         });
     }
 
@@ -6942,7 +6941,7 @@ function renderAdminUserList(users, searchQuery = '') {
     filteredUsers.forEach(user => {
         const isSuperAdmin = state.superAdmins.includes(user.email);
         const item = document.createElement('div');
-        item.className = 'admin-user-item flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm gap-4';
+        item.className = 'admin-user-item flex flex-col sm:flex-row items-start sm:items-center justify-between p-3.5 bg-gray-50/80 dark:bg-gray-800/50 hover:bg-gray-100/90 dark:hover:bg-gray-800/90 rounded-2xl transition-all duration-200 gap-3';
 
         let roleBadgeClass = user.role === 'co-admin' ? 'co-admin' : (user.role === 'pro' ? 'pro' : 'standard');
         const isPending = user.status === 'pending';
@@ -7019,48 +7018,48 @@ function renderAdminUserList(users, searchQuery = '') {
 
         item.innerHTML = `
             <div class="flex items-center w-full sm:w-auto flex-grow min-w-0 me-0 sm:me-2 ${isPending ? 'opacity-70' : ''}">
-                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white font-bold me-3 flex-shrink-0">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white font-bold me-3 flex-shrink-0 shadow-sm">
                     ${(user.displayName || user.email || '?').charAt(0).toUpperCase()}
                 </div>
                 <div class="min-w-0 flex-grow">
                     <p class="font-semibold text-gray-800 dark:text-gray-100 text-sm truncate">${sanitizeHTML(user.displayName || 'No Name')}</p>
-                    <p class="text-gray-500 truncate" style="font-size: 10px;">${sanitizeHTML(user.email)}</p>
+                    <p class="text-gray-500 dark:text-gray-400 truncate text-[11px]">${sanitizeHTML(user.email)}</p>
                     <div class="mt-1 flex items-center gap-2">
                         ${roleBadgeHTML}
                     </div>
                 </div>
             </div>
 
-            <!-- Date Stack (Tiny) -->
-            <div class="flex flex-row sm:flex-col justify-between sm:items-end w-full sm:w-auto sm:min-w-[80px] mt-2 sm:mt-0" style="font-size: 10px;">
+            <!-- Date Stack (Clean Minimal) -->
+            <div class="flex flex-row sm:flex-col justify-between sm:items-end w-full sm:w-auto sm:min-w-[90px] mt-1 sm:mt-0 text-[11px]">
                 <div class="text-gray-400">
-                    <span class="font-medium text-gray-500">${i18n.t('pro.joined')}</span> ${memberSince}
+                    <span class="font-medium text-gray-500 dark:text-gray-400">${i18n.t('pro.joined')}</span> ${memberSince}
                 </div>
-                <div class="text-gray-400 ms-4 sm:ms-0 sm:mt-1 text-right sm:text-right">
-                     <span class="font-medium text-gray-500">${i18n.t('pro.lastSeen')}</span> ${lastSeenDate}
+                <div class="text-gray-400 ms-4 sm:ms-0 sm:mt-0.5 text-right">
+                     <span class="font-medium text-gray-500 dark:text-gray-400">${i18n.t('pro.lastSeen')}</span> ${lastSeenDate}
                 </div>
                 ${proSinceDate ? `
-                <div class="text-gray-400 ms-4 sm:ms-0 sm:mt-1 text-right">
+                <div class="text-gray-400 ms-4 sm:ms-0 sm:mt-0.5 text-right">
                     <span class="font-medium text-blue-500">${i18n.t('pro.label')}</span> ${proSinceDate}
-                    ${proExpiryText ? `<div class="text-gray-300" style="font-size: 9px;">${proExpiryText}</div>` : ''}
+                    ${proExpiryText ? `<div class="text-gray-400 text-[10px]">${proExpiryText}</div>` : ''}
                 </div>` : ''}
             </div>
 
             ${!isSuperAdmin ? `
-            <div class="flex items-center gap-2 w-full sm:w-auto mt-3 sm:mt-0">
-                <div class="flex flex-col sm:flex-col gap-2 w-full sm:w-auto">
-                    <button class="toggle-role-btn flex-1 sm:flex-none px-3 py-1 text-xs font-medium rounded-full border transition-colors active:scale-95 duration-200 justify-center ${user.role === 'pro' ? 'bg-blue-100 text-blue-700 border-blue-200 hover:bg-blue-200' : 'bg-white text-gray-600 border-gray-300 hover:bg-gray-50'}"
+            <div class="flex items-center gap-2 w-full sm:w-auto mt-2 sm:mt-0">
+                <div class="flex flex-wrap sm:flex-row gap-1.5 w-full sm:w-auto">
+                    <button class="toggle-role-btn flex-1 sm:flex-none px-3 py-1.5 text-xs font-semibold rounded-full transition-all active:scale-95 duration-200 justify-center ${user.role === 'pro' ? 'bg-blue-100 text-blue-700 hover:bg-blue-200 dark:bg-blue-900/50 dark:text-blue-300' : 'bg-gray-200/80 text-gray-700 hover:bg-gray-300 dark:bg-gray-700/60 dark:text-gray-200 dark:hover:bg-gray-700'}"
                             data-uid="${user.uid}" data-email="${user.email}" data-pending="${isPending}" data-role="pro" data-current="${user.role === 'pro'}" data-expired="${isExpired}">
                         ${proButtonText}
                     </button>
-                    <button class="toggle-role-btn flex-1 sm:flex-none px-3 py-1 text-xs font-medium rounded-full border transition-colors active:scale-95 duration-200 justify-center ${user.role === 'co-admin' ? 'bg-pink-100 text-pink-700 border-pink-200 hover:bg-pink-200' : 'bg-white text-gray-600 border-gray-300 hover:bg-gray-50'}"
+                    <button class="toggle-role-btn flex-1 sm:flex-none px-3 py-1.5 text-xs font-semibold rounded-full transition-all active:scale-95 duration-200 justify-center ${user.role === 'co-admin' ? 'bg-pink-100 text-pink-700 hover:bg-pink-200 dark:bg-pink-900/50 dark:text-pink-300' : 'bg-gray-200/80 text-gray-700 hover:bg-gray-300 dark:bg-gray-700/60 dark:text-gray-200 dark:hover:bg-gray-700'}"
                             data-uid="${user.uid}" data-role="co-admin" data-current="${user.role === 'co-admin'}" ${isPending ? 'disabled style="opacity: 0.5; cursor: not-allowed;"' : ''}>
                         ${user.role === 'co-admin' ? i18n.t('pro.revokeCoAdmin') : i18n.t('pro.makeCoAdmin')}
                     </button>
                     ${state.superAdmins.includes(authService.getCurrentUser()?.email) ? `
-                    <button class="delete-user-data-btn flex-1 sm:flex-none px-3 py-1 text-xs font-medium rounded-full border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-red-50 hover:text-red-600 hover:border-red-300 dark:hover:bg-red-950/30 transition-colors active:scale-95 duration-200 justify-center flex items-center gap-1.5"
+                    <button class="delete-user-data-btn flex-1 sm:flex-none px-3 py-1.5 text-xs font-semibold rounded-full bg-red-50 text-red-600 hover:bg-red-100 dark:bg-red-950/30 dark:text-red-400 dark:hover:bg-red-900/40 transition-all active:scale-95 duration-200 justify-center flex items-center gap-1"
                             data-uid="${user.uid}" data-email="${user.email}" data-pending="${isPending}">
-                        <i class="fas fa-trash-alt text-xs text-red-500"></i> Delete
+                        <i class="fas fa-trash-alt text-[10px]"></i> Delete
                     </button>
                     ` : ''}
                 </div>
