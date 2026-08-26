@@ -289,20 +289,21 @@
                 </button>
             </div>
 
-            <div class="flex gap-4 items-center bg-slate-50 dark:bg-slate-800/50 px-4 py-2 rounded-lg border border-slate-100 dark:border-slate-800 md:justify-self-end">
-                <div class="text-center md:text-right flex flex-col items-center md:items-end gap-1">
-                    <label for="tog-expectedDaily" class="block text-[9px] uppercase font-bold text-slate-400 cursor-pointer" data-i18n="tog.expectedPerDay">Expected / Day</label>
-                    <input type="number" id="tog-expectedDaily" class="w-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded px-1 py-0.5 text-center text-sm font-bold focus:ring-1 focus:ring-blue-500 focus:outline-none" value="5.2" step="0.1">
+            <div class="flex flex-wrap items-center gap-2 md:justify-self-end">
+                <!-- Expected / Day Pill Box -->
+                <div class="flex items-center gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 shadow-2xs">
+                    <label for="tog-expectedDaily" class="text-[9px] uppercase font-bold text-slate-400 cursor-pointer whitespace-nowrap" data-i18n="tog.expectedPerDay">Expected / Day</label>
+                    <input type="number" id="tog-expectedDaily" class="w-14 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-md px-1.5 py-0.5 text-center text-xs font-mono font-bold focus:ring-1 focus:ring-blue-500 focus:outline-none" value="5.2" step="0.1">
                 </div>
-                <div class="w-px h-8 bg-slate-200 dark:bg-slate-700"></div>
-                <div class="text-center md:text-right">
-                    <span class="block text-[9px] uppercase font-bold text-slate-400" data-i18n="tog.monthlyTotal">Monthly Total</span>
-                    <span id="tog-monthTotal" class="text-lg font-bold text-slate-900 dark:text-white leading-none">0.0</span>
+                <!-- Monthly Total Pill Box -->
+                <div class="flex items-center gap-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 shadow-2xs">
+                    <span class="text-[9px] uppercase font-bold text-slate-400 whitespace-nowrap" data-i18n="tog.monthlyTotal">Monthly Total</span>
+                    <span id="tog-monthTotal" class="text-sm font-mono font-bold text-slate-900 dark:text-white leading-none">0.0</span>
                 </div>
-                <div class="w-px h-8 bg-slate-200 dark:bg-slate-700"></div>
-                <div class="text-center md:text-right">
-                    <span class="block text-[9px] uppercase font-bold text-slate-400" data-i18n="tog.monthlyAvg">Monthly Avg</span>
-                    <div id="tog-monthAvg" class="text-lg font-bold leading-none flex items-baseline justify-center md:justify-end gap-1">0.0</div>
+                <!-- Monthly Avg Pill Box -->
+                <div class="flex items-center gap-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 shadow-2xs">
+                    <span class="text-[9px] uppercase font-bold text-slate-400 whitespace-nowrap" data-i18n="tog.monthlyAvg">Monthly Avg</span>
+                    <div id="tog-monthAvg" class="text-sm font-mono font-bold leading-none flex items-baseline gap-1">0.0</div>
                 </div>
             </div>
         </div>

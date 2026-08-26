@@ -1015,20 +1015,20 @@ export function renderCalendar(preserveFocus = false) {
         }
 
         const statCard = document.createElement('div');
-        statCard.className = "stats-card min-h-[100px] bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 flex flex-col justify-center items-center py-2";
+        statCard.className = "stats-card min-h-[100px] bg-slate-50/80 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden flex flex-col justify-between";
         statCard.innerHTML = `
-            <div class="flex flex-col gap-2 text-center w-full">
-                <div class="flex flex-col items-center">
-                    <span class="text-[9px] uppercase font-bold text-slate-400 block">${state.i18n?.t('tog.wkAvg') || "Wk Avg"}</span>
-                    <div class="${weekStatusColorClass} leading-none flex items-baseline justify-center gap-0.5 mt-0.5">
-                        <span class="text-base font-mono font-bold">${weekAvg.toFixed(2)}</span>
-                        ${weekDiffString ? `<span class="text-[10px] font-bold opacity-80 font-mono">${weekDiffString}</span>` : ''}
-                    </div>
+            <div class="day-header flex items-center justify-between px-2 pt-1.5 min-h-[22px]">
+                <span class="text-[9px] uppercase font-bold tracking-wider text-slate-400 dark:text-slate-500">${state.i18n?.t('tog.wkAvg') || "Wk Avg"}</span>
+                ${weekDiffString ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-bold ${weekDiff >= 0 ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-700/50' : 'bg-red-100 text-red-800 dark:bg-red-950/70 dark:text-red-300 border border-red-200/80 dark:border-red-700/50'} shadow-xs font-mono whitespace-nowrap">${weekDiffString.trim()}</span>` : ''}
+            </div>
+            <div class="day-body relative flex items-center px-2 py-0.5">
+                <div class="font-mono font-bold text-left text-xl leading-none ${weekStatusColorClass}">
+                    ${weekAvg.toFixed(2)}
                 </div>
-                <div class="border-t border-slate-200 dark:border-slate-700 pt-1 w-full">
-                    <span class="text-[9px] uppercase font-bold text-slate-400 block">${state.i18n?.t('tog.total') || "Total"}</span>
-                    <span class="text-sm font-mono font-bold text-slate-700 dark:text-slate-300">${weekTotal.toFixed(2)}</span>
-                </div>
+            </div>
+            <div class="day-footer relative flex items-center justify-between px-2 py-0.5 rounded-md mx-1.5 mb-1.5 bg-slate-200/60 dark:bg-slate-800/80">
+                <span class="text-[9px] uppercase font-bold text-slate-500 dark:text-slate-400">${state.i18n?.t('tog.total') || "Total"}</span>
+                <span class="text-xs font-mono font-bold text-slate-800 dark:text-slate-200">${weekTotal.toFixed(2)}</span>
             </div>
         `;
         DOM.calendarGrid.appendChild(statCard);
@@ -1041,7 +1041,7 @@ export function renderCalendar(preserveFocus = false) {
 
     if(DOM.monthTotal) {
         DOM.monthTotal.innerText = monthTotal.toFixed(2);
-        DOM.monthTotal.className = "text-lg font-bold text-slate-900 dark:text-white leading-none";
+        DOM.monthTotal.className = "text-base font-mono font-bold text-slate-900 dark:text-white leading-none";
     }
 
     if(DOM.monthAvg) {
@@ -1057,9 +1057,9 @@ export function renderCalendar(preserveFocus = false) {
         }
 
         DOM.monthAvg.innerHTML = `
-            <div class="flex items-baseline justify-center md:justify-end gap-1 ${monthStatusColorClass}">
-                <span class="text-xl font-bold leading-none">${monthAvg.toFixed(2)}</span>
-                ${monthDiffString ? `<span class="text-xs font-bold opacity-80">${monthDiffString}</span>` : ''}
+            <div class="flex items-baseline gap-1 ${monthStatusColorClass}">
+                <span class="text-base font-mono font-bold leading-none">${monthAvg.toFixed(2)}</span>
+                ${monthDiffString ? `<span class="text-[11px] font-mono font-bold opacity-80">${monthDiffString}</span>` : ''}
             </div>
         `;
         DOM.monthAvg.className = "w-full";
