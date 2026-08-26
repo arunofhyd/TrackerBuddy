@@ -923,9 +923,9 @@ function renderDailyActivities() {
                 const isLast = index === dailyActivitiesArray.length - 1;
 
                 return html`
-                <tr class="hover:bg-gray-100 transition-colors duration-150" data-time="${activity.time}">
-                    <td class="py-2 px-2 sm:py-3 sm:px-4 whitespace-nowrap text-sm text-gray-900 cursor-text time-editable" data-time="${activity.time}" contenteditable="true">${activity.time}</td>
-                    <td class="py-2 px-2 sm:py-3 sm:px-4 text-sm text-gray-900">
+                <tr class="hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors duration-150" data-time="${activity.time}">
+                    <td class="py-2 px-2 sm:py-3 sm:px-4 whitespace-nowrap text-sm text-gray-900 dark:text-gray-100 cursor-text time-editable" data-time="${activity.time}" contenteditable="true">${activity.time}</td>
+                    <td class="py-2 px-2 sm:py-3 sm:px-4 text-sm text-gray-900 dark:text-gray-100">
                         <div class="activity-text-editable" data-time="${activity.time}" contenteditable="true" .innerHTML="${formatTextForDisplay(activity.text, state.searchQuery)}"></div>
                     </td>
                     <td class="py-2 px-2 sm:py-3 sm:px-4 text-sm flex gap-1 justify-center items-center">
