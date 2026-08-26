@@ -54,11 +54,12 @@ export function initTog(userId, db, auth, i18n) {
 
     applyToggleState();
 
+    // Always render header and calendar immediately with local/cached data
+    renderHeader(auth?.currentUser || null);
+    renderCalendar();
+
     if (userId && db) {
         subscribeToData(userId);
-    } else {
-        renderHeader(null); // Ensure guest avatar
-        renderCalendar();
     }
 
     checkAndShowTogOnboarding();
@@ -363,7 +364,8 @@ function bindEvents() {
 }
 
 export function refreshTogUI() {
-    renderHeader();
+    cacheDOM();
+    renderHeader(state.auth?.currentUser || null);
     renderCalendar(true);
 }
 
@@ -371,7 +373,8 @@ export function updateLeaveData(yearlyData, leaveTypes) {
     state.trackerYearlyData = yearlyData || {};
     state.trackerLeaveTypes = leaveTypes || [];
     applyHalfDayCappingToAll();
-    if (state.showTrackerData) {
+    cacheDOM();
+    if (state.showTrackerData && DOM.calendarGrid) {
         renderCalendar(true);
     }
 }

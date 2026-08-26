@@ -7562,7 +7562,9 @@ function switchToTogMode(viewToHide = DOM.appView) {
     } catch (e) {
         Logger.error("Error in initTog:", e);
     }
-    switchView(DOM.togView, viewToHide);
+    switchView(DOM.togView, viewToHide, () => {
+        refreshTogUI();
+    });
     if (DOM.navTogBtn) {
         DOM.navTogBtn.innerHTML = `<i class="fas fa-chart-pie text-base"></i><span class="hidden sm:inline">${APP_NAME}</span>`;
         DOM.navTogBtn.title = `Switch to ${APP_NAME}`;
