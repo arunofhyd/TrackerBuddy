@@ -975,34 +975,136 @@ body.dark #tog-view .day-footer { background-color: #2e2005; }
     animation: tbPulseGlow 1.8s infinite !important;
 }
 
-/* Animated Leave Demo inside Overlay Modal */
-@keyframes demoOverlayToggle {
-    0%, 15% {
-        opacity: 0.25;
-        transform: scale(0.97);
-    }
-    35%, 80% {
-        opacity: 1;
+/* Animated Leave Demo inside Overlay Modals */
+@keyframes demoLogoPulse {
+    0%, 28% {
         transform: scale(1);
+        box-shadow: none;
     }
-    95%, 100% {
-        opacity: 0.25;
-        transform: scale(0.97);
+    32% {
+        transform: scale(0.85);
+    }
+    36% {
+        transform: scale(1.15);
+        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.6);
+    }
+    40%, 78% {
+        transform: scale(1);
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.4);
+    }
+    82% {
+        transform: scale(0.88);
+    }
+    86%, 100% {
+        transform: scale(1);
+        box-shadow: none;
     }
 }
 
-.tog-demo-leave-full {
-    background-color: rgba(16, 185, 129, 0.25) !important;
-    animation: demoOverlayToggle 4s infinite ease-in-out;
+@keyframes demoLegendToggle {
+    0%, 32% {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.85);
+    }
+    40%, 78% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    84%, 100% {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.85);
+    }
 }
 
-.tog-demo-leave-half {
-    background-image: linear-gradient(to bottom right, rgba(59, 130, 246, 0.35) 50%, transparent 50%) !important;
-    animation: demoOverlayToggle 4s infinite ease-in-out;
+@keyframes demoFullLeaveToggle {
+    0%, 32% {
+        background-color: transparent !important;
+        border-color: #e2e8f0 !important;
+    }
+    40%, 78% {
+        background-color: rgba(16, 185, 129, 0.25) !important;
+        border-color: rgba(16, 185, 129, 0.6) !important;
+    }
+    84%, 100% {
+        background-color: transparent !important;
+        border-color: #e2e8f0 !important;
+    }
+}
+
+@keyframes demoFullLeaveToggleDark {
+    0%, 32% {
+        background-color: transparent !important;
+        border-color: #1e293b !important;
+    }
+    40%, 78% {
+        background-color: rgba(16, 185, 129, 0.25) !important;
+        border-color: rgba(16, 185, 129, 0.6) !important;
+    }
+    84%, 100% {
+        background-color: transparent !important;
+        border-color: #1e293b !important;
+    }
+}
+
+@keyframes demoHalfLeaveToggle {
+    0%, 32% {
+        background-image: none !important;
+        background-color: transparent !important;
+        border-color: #e2e8f0 !important;
+    }
+    40%, 78% {
+        background-image: linear-gradient(to bottom right, rgba(59, 130, 246, 0.35) 50%, transparent 50%) !important;
+        border-color: rgba(59, 130, 246, 0.6) !important;
+    }
+    84%, 100% {
+        background-image: none !important;
+        background-color: transparent !important;
+        border-color: #e2e8f0 !important;
+    }
+}
+
+@keyframes demoHalfLeaveToggleDark {
+    0%, 32% {
+        background-image: none !important;
+        background-color: transparent !important;
+        border-color: #1e293b !important;
+    }
+    40%, 78% {
+        background-image: linear-gradient(to bottom right, rgba(59, 130, 246, 0.35) 50%, transparent 50%) !important;
+        border-color: rgba(59, 130, 246, 0.6) !important;
+    }
+    84%, 100% {
+        background-image: none !important;
+        background-color: transparent !important;
+        border-color: #1e293b !important;
+    }
+}
+
+.tog-demo-logo-btn {
+    animation: demoLogoPulse 5s infinite cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .tog-demo-legend {
-    animation: demoOverlayToggle 4s infinite ease-in-out;
+    animation: demoLegendToggle 5s infinite cubic-bezier(0.4, 0, 0.2, 1);
+    transform-origin: top right;
+}
+
+.tog-demo-leave-full {
+    animation: demoFullLeaveToggle 5s infinite ease-in-out;
+}
+body.dark .tog-demo-leave-full {
+    animation: demoFullLeaveToggleDark 5s infinite ease-in-out;
+}
+
+.tog-demo-leave-half {
+    animation: demoHalfLeaveToggle 5s infinite ease-in-out;
+}
+body.dark .tog-demo-leave-half {
+    animation: demoHalfLeaveToggleDark 5s infinite ease-in-out;
+}
+
+.tog-demo-half-pill {
+    animation: demoLegendToggle 5s infinite cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Leave Legend Container */
