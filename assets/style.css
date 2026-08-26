@@ -977,53 +977,53 @@ body.dark #tog-view .day-footer { background-color: #2e2005; }
 
 /* Animated Leave Demo inside Overlay Modals */
 @keyframes demoLogoPulse {
-    0%, 28% {
+    0%, 12% {
         transform: scale(1);
         box-shadow: none;
     }
-    32% {
+    15% {
         transform: scale(0.85);
     }
-    36% {
+    18% {
         transform: scale(1.15);
         box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.6);
     }
-    40%, 78% {
+    21%, 82% {
         transform: scale(1);
         box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.4);
     }
-    82% {
+    85% {
         transform: scale(0.88);
     }
-    86%, 100% {
+    88%, 100% {
         transform: scale(1);
         box-shadow: none;
     }
 }
 
 @keyframes demoLegendToggle {
-    0%, 32% {
+    0%, 14% {
         opacity: 0;
         transform: translateY(-8px) scale(0.85);
     }
-    40%, 78% {
+    20%, 82% {
         opacity: 1;
         transform: translateY(0) scale(1);
     }
-    84%, 100% {
+    88%, 100% {
         opacity: 0;
         transform: translateY(-8px) scale(0.85);
     }
 }
 
 @keyframes demoOverlayFade {
-    0%, 32% {
+    0%, 14% {
         opacity: 0;
     }
-    40%, 78% {
+    20%, 82% {
         opacity: 1;
     }
-    84%, 100% {
+    88%, 100% {
         opacity: 0;
     }
 }
@@ -1035,10 +1035,6 @@ body.dark #tog-view .day-footer { background-color: #2e2005; }
 .tog-demo-legend {
     animation: demoLegendToggle 5s infinite cubic-bezier(0.4, 0, 0.2, 1);
     transform-origin: top right;
-}
-
-.tog-demo-half-pill {
-    animation: demoLegendToggle 5s infinite cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .tog-demo-leave-full::before {

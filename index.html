@@ -678,41 +678,55 @@
                         </div>
                         <!-- Mini Legend Pills -->
                         <div class="flex items-center gap-1 tog-demo-legend">
-                            <span class="px-1.5 py-0.5 rounded-full text-[8px] font-bold text-white bg-blue-500 shadow-xs">Vacation</span>
-                            <span class="px-1.5 py-0.5 rounded-full text-[8px] font-bold text-white bg-emerald-500 shadow-xs">Sick Leave</span>
+                            <span class="px-1.5 py-0.5 rounded-full text-[8px] font-bold text-white bg-emerald-500 shadow-xs">Vacation</span>
+                            <span class="px-1.5 py-0.5 rounded-full text-[8px] font-bold text-white bg-blue-500 shadow-xs">Sick Leave</span>
                         </div>
                     </div>
                     <!-- Mini Calendar Cells Demo Grid -->
                     <div class="grid grid-cols-4 gap-1.5">
                         <!-- Cell 1: Normal -->
                         <div class="rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-1 flex flex-col justify-between h-14 relative overflow-hidden">
-                            <div class="text-[8px] font-bold text-slate-400 text-left relative z-[2]">14</div>
-                            <div class="font-mono font-bold text-xs text-slate-800 dark:text-white relative z-[2]">5.2</div>
-                            <div class="text-[7px] bg-yellow-50 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-500 font-mono font-bold rounded px-0.5 relative z-[2]">-</div>
+                            <div class="flex items-center justify-between text-[8px] font-bold text-slate-400 relative z-[2] w-full">
+                                <span class="flex-1 text-left">14</span>
+                                <div class="flex-shrink-0 flex justify-center min-w-0"></div>
+                                <span class="flex-1"></span>
+                            </div>
+                            <div class="font-mono font-bold text-xs text-center text-slate-800 dark:text-white relative z-[2]">5.2</div>
+                            <div class="text-[7.5px] text-center bg-yellow-50 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-500 font-mono font-bold rounded px-0.5 relative z-[2] w-full">-</div>
                         </div>
                         <!-- Cell 2: Full Leave (Green) -->
                         <div class="tog-demo-leave-full rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-1 flex flex-col justify-between h-14 relative overflow-hidden">
-                            <div class="text-[8px] font-bold text-slate-400 text-left relative z-[2]">15</div>
-                            <div class="font-mono font-bold text-xs text-slate-800 dark:text-white relative z-[2]">8.0</div>
-                            <div class="text-[7px] bg-yellow-50 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-500 font-mono font-bold rounded px-0.5 relative z-[2]">-</div>
+                            <div class="flex items-center justify-between text-[8px] font-bold text-slate-400 relative z-[2] w-full">
+                                <span class="flex-1 text-left">15</span>
+                                <div class="flex-shrink-0 flex justify-center min-w-0"></div>
+                                <span class="flex-1"></span>
+                            </div>
+                            <div class="font-mono font-bold text-xs text-center text-slate-800 dark:text-white relative z-[2]">8.0</div>
+                            <div class="text-[7.5px] text-center bg-yellow-50 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-500 font-mono font-bold rounded px-0.5 relative z-[2] w-full">-</div>
                         </div>
                         <!-- Cell 3: Half Leave (Blue split) -->
                         <div class="tog-demo-leave-half rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-1 flex flex-col justify-between h-14 relative overflow-hidden">
-                            <div class="flex justify-between items-center text-[8px] font-bold text-slate-400 relative z-[2]">
-                                <span>16</span>
-                                <span class="tog-demo-half-pill text-[7px] px-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-mono">5.20 total</span>
+                            <div class="flex items-center justify-between text-[8px] font-bold text-slate-400 relative z-[2] w-full">
+                                <span class="flex-1 text-left">16</span>
+                                <div class="flex-shrink-0 flex justify-center">
+                                    <span class="text-[6.5px] px-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-mono font-bold">5.20 total</span>
+                                </div>
+                                <span class="flex-1"></span>
                             </div>
-                            <div class="font-mono font-bold text-xs text-slate-800 dark:text-white relative z-[2]">2.6</div>
-                            <div class="text-[7px] bg-yellow-50 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-500 font-mono font-bold rounded px-0.5 relative z-[2]">0.0</div>
+                            <div class="font-mono font-bold text-xs text-center text-slate-800 dark:text-white relative z-[2]">2.6</div>
+                            <div class="text-[7.5px] text-center bg-yellow-50 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-500 font-mono font-bold rounded px-0.5 relative z-[2] w-full">0.0</div>
                         </div>
                         <!-- Cell 4: Bonus Injected -->
                         <div class="rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-1 flex flex-col justify-between h-14 relative overflow-hidden">
-                            <div class="flex justify-between items-center text-[8px] font-bold text-slate-400 relative z-[2]">
-                                <span>17</span>
-                                <span class="text-[7px] px-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-mono">6.00 total</span>
+                            <div class="flex items-center justify-between text-[8px] font-bold text-slate-400 relative z-[2] w-full">
+                                <span class="flex-1 text-left">17</span>
+                                <div class="flex-shrink-0 flex justify-center">
+                                    <span class="text-[6.5px] px-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-mono font-bold">6.00 total</span>
+                                </div>
+                                <span class="flex-1"></span>
                             </div>
-                            <div class="font-mono font-bold text-xs text-slate-800 dark:text-white relative z-[2]">5.2</div>
-                            <div class="text-[7px] bg-yellow-50 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-500 font-mono font-bold rounded px-0.5 relative z-[2]">0.8</div>
+                            <div class="font-mono font-bold text-xs text-center text-slate-800 dark:text-white relative z-[2]">5.2</div>
+                            <div class="text-[7.5px] text-center bg-yellow-50 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-500 font-mono font-bold rounded px-0.5 relative z-[2] w-full">0.8</div>
                         </div>
                     </div>
                 </div>
@@ -755,41 +769,55 @@
                     </div>
                     <!-- Mini Legend Pills -->
                     <div class="flex items-center gap-1 tog-demo-legend">
-                        <span class="px-1.5 py-0.5 rounded-full text-[8px] font-bold text-white bg-blue-500 shadow-xs">Vacation</span>
-                        <span class="px-1.5 py-0.5 rounded-full text-[8px] font-bold text-white bg-emerald-500 shadow-xs">Sick Leave</span>
+                        <span class="px-1.5 py-0.5 rounded-full text-[8px] font-bold text-white bg-emerald-500 shadow-xs">Vacation</span>
+                        <span class="px-1.5 py-0.5 rounded-full text-[8px] font-bold text-white bg-blue-500 shadow-xs">Sick Leave</span>
                     </div>
                 </div>
                 <!-- Mini Calendar Cells Demo Grid -->
                 <div class="grid grid-cols-4 gap-1.5">
                     <!-- Cell 1: Normal -->
                     <div class="rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-1 flex flex-col justify-between h-14 relative overflow-hidden">
-                        <div class="text-[8px] font-bold text-slate-400 text-left relative z-[2]">14</div>
-                        <div class="font-mono font-bold text-xs text-slate-800 dark:text-white relative z-[2]">5.2</div>
-                        <div class="text-[7px] bg-yellow-50 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-500 font-mono font-bold rounded px-0.5 relative z-[2]">-</div>
+                        <div class="flex items-center justify-between text-[8px] font-bold text-slate-400 relative z-[2] w-full">
+                            <span class="flex-1 text-left">14</span>
+                            <div class="flex-shrink-0 flex justify-center min-w-0"></div>
+                            <span class="flex-1"></span>
+                        </div>
+                        <div class="font-mono font-bold text-xs text-center text-slate-800 dark:text-white relative z-[2]">5.2</div>
+                        <div class="text-[7.5px] text-center bg-yellow-50 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-500 font-mono font-bold rounded px-0.5 relative z-[2] w-full">-</div>
                     </div>
                     <!-- Cell 2: Full Leave (Green) -->
                     <div class="tog-demo-leave-full rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-1 flex flex-col justify-between h-14 relative overflow-hidden">
-                        <div class="text-[8px] font-bold text-slate-400 text-left relative z-[2]">15</div>
-                        <div class="font-mono font-bold text-xs text-slate-800 dark:text-white relative z-[2]">8.0</div>
-                        <div class="text-[7px] bg-yellow-50 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-500 font-mono font-bold rounded px-0.5 relative z-[2]">-</div>
+                        <div class="flex items-center justify-between text-[8px] font-bold text-slate-400 relative z-[2] w-full">
+                            <span class="flex-1 text-left">15</span>
+                            <div class="flex-shrink-0 flex justify-center min-w-0"></div>
+                            <span class="flex-1"></span>
+                        </div>
+                        <div class="font-mono font-bold text-xs text-center text-slate-800 dark:text-white relative z-[2]">8.0</div>
+                        <div class="text-[7.5px] text-center bg-yellow-50 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-500 font-mono font-bold rounded px-0.5 relative z-[2] w-full">-</div>
                     </div>
                     <!-- Cell 3: Half Leave (Blue split) -->
                     <div class="tog-demo-leave-half rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-1 flex flex-col justify-between h-14 relative overflow-hidden">
-                        <div class="flex justify-between items-center text-[8px] font-bold text-slate-400 relative z-[2]">
-                            <span>16</span>
-                            <span class="tog-demo-half-pill text-[7px] px-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-mono">5.20 total</span>
+                        <div class="flex items-center justify-between text-[8px] font-bold text-slate-400 relative z-[2] w-full">
+                            <span class="flex-1 text-left">16</span>
+                            <div class="flex-shrink-0 flex justify-center">
+                                <span class="text-[6.5px] px-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-mono font-bold">5.20 total</span>
+                            </div>
+                            <span class="flex-1"></span>
                         </div>
-                        <div class="font-mono font-bold text-xs text-slate-800 dark:text-white relative z-[2]">2.6</div>
-                        <div class="text-[7px] bg-yellow-50 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-500 font-mono font-bold rounded px-0.5 relative z-[2]">0.0</div>
+                        <div class="font-mono font-bold text-xs text-center text-slate-800 dark:text-white relative z-[2]">2.6</div>
+                        <div class="text-[7.5px] text-center bg-yellow-50 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-500 font-mono font-bold rounded px-0.5 relative z-[2] w-full">0.0</div>
                     </div>
                     <!-- Cell 4: Bonus Injected -->
                     <div class="rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-1 flex flex-col justify-between h-14 relative overflow-hidden">
-                        <div class="flex justify-between items-center text-[8px] font-bold text-slate-400 relative z-[2]">
-                            <span>17</span>
-                            <span class="text-[7px] px-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-mono">6.00 total</span>
+                        <div class="flex items-center justify-between text-[8px] font-bold text-slate-400 relative z-[2] w-full">
+                            <span class="flex-1 text-left">17</span>
+                            <div class="flex-shrink-0 flex justify-center">
+                                <span class="text-[6.5px] px-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-mono font-bold">6.00 total</span>
+                            </div>
+                            <span class="flex-1"></span>
                         </div>
-                        <div class="font-mono font-bold text-xs text-slate-800 dark:text-white relative z-[2]">5.2</div>
-                        <div class="text-[7px] bg-yellow-50 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-500 font-mono font-bold rounded px-0.5 relative z-[2]">0.8</div>
+                        <div class="font-mono font-bold text-xs text-center text-slate-800 dark:text-white relative z-[2]">5.2</div>
+                        <div class="text-[7.5px] text-center bg-yellow-50 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-500 font-mono font-bold rounded px-0.5 relative z-[2] w-full">0.8</div>
                     </div>
                 </div>
             </div>
