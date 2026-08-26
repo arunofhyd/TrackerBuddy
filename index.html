@@ -656,13 +656,65 @@
                     <p class="text-sm text-gray-600 dark:text-gray-400" data-i18n="togHelp.bonusDesc">The yellow row beneath each white box is for extra/bonus hours. Use the converters to calculate a value into Memory, then tap the arrow icon to inject it into a cell.</p>
                 </div>
             </div>
-            <div class="flex items-start gap-5">
-                <div class="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center flex-shrink-0 text-purple-600 shadow-sm mt-1">
-                    <i class="fas fa-clock-rotate-left text-xl"></i>
+            <div class="flex flex-col gap-3">
+                <div class="flex items-start gap-5">
+                    <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0 text-blue-600 shadow-sm mt-1 overflow-hidden p-1.5">
+                        <img src="/assets/logo_rounded.webp" class="w-full h-full rounded-full object-cover" alt="TB">
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg mb-1" data-i18n="togHelp.leaveTitle">Viewing Leave Data</h4>
+                        <p class="text-sm text-gray-600 dark:text-gray-400" data-i18n="togHelp.leaveDesc">Press the TrackerBuddy logo button in the center to overlay your leave data (from TrackerBuddy) onto this calendar. Press it again to hide it.</p>
+                    </div>
                 </div>
-                <div>
-                    <h4 class="font-bold text-lg mb-1" data-i18n="togHelp.leaveTitle">Viewing Leave Data</h4>
-                    <p class="text-sm text-gray-600 dark:text-gray-400" data-i18n="togHelp.leaveDesc">Press the TrackerBuddy logo button in the center to overlay your leave data (from TrackerBuddy) onto this calendar. Press it again to hide it.</p>
+                <!-- Animated Visual Demonstration of Leave Overlay -->
+                <div class="w-full bg-slate-50 dark:bg-slate-950/60 rounded-xl p-3 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-inner">
+                    <!-- Mini Header -->
+                    <div class="flex items-center justify-between mb-2 pb-2 border-b border-slate-200/80 dark:border-slate-800">
+                        <div class="flex items-center gap-1.5">
+                            <div class="w-5 h-5 rounded-full flex items-center justify-center bg-blue-500 text-white text-[9px] shadow-sm animate-bounce">
+                                <img src="/assets/logo_rounded.webp" class="w-full h-full rounded-full object-cover" alt="TB">
+                            </div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Leave Overlay</span>
+                        </div>
+                        <!-- Mini Legend Pills -->
+                        <div class="flex items-center gap-1 tog-demo-legend">
+                            <span class="px-1.5 py-0.5 rounded-full text-[8px] font-bold text-white bg-blue-500 shadow-xs">Vacation</span>
+                            <span class="px-1.5 py-0.5 rounded-full text-[8px] font-bold text-white bg-emerald-500 shadow-xs">Sick Leave</span>
+                        </div>
+                    </div>
+                    <!-- Mini Calendar Cells Demo Grid -->
+                    <div class="grid grid-cols-4 gap-1.5">
+                        <!-- Cell 1: Normal -->
+                        <div class="rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-1 flex flex-col justify-between h-14">
+                            <div class="text-[8px] font-bold text-slate-400 text-left">14</div>
+                            <div class="font-mono font-bold text-xs text-slate-800 dark:text-white">5.2</div>
+                            <div class="text-[7px] bg-yellow-50 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-500 font-mono font-bold rounded px-0.5">-</div>
+                        </div>
+                        <!-- Cell 2: Full Leave (Green) -->
+                        <div class="tog-demo-leave-full rounded border border-emerald-300 dark:border-emerald-700/50 p-1 flex flex-col justify-between h-14 relative overflow-hidden">
+                            <div class="text-[8px] font-bold text-emerald-600 dark:text-emerald-400 text-left">15</div>
+                            <div class="font-mono font-bold text-xs text-slate-800 dark:text-white">8.0</div>
+                            <div class="text-[7px] bg-yellow-50 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-500 font-mono font-bold rounded px-0.5">-</div>
+                        </div>
+                        <!-- Cell 3: Half Leave (Blue split) -->
+                        <div class="tog-demo-leave-half rounded border border-blue-300 dark:border-blue-700/50 p-1 flex flex-col justify-between h-14 relative overflow-hidden">
+                            <div class="flex justify-between items-center text-[8px] font-bold text-blue-600 dark:text-blue-400">
+                                <span>16</span>
+                                <span class="text-[7px] px-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-mono">5.20 total</span>
+                            </div>
+                            <div class="font-mono font-bold text-xs text-slate-800 dark:text-white">2.6</div>
+                            <div class="text-[7px] bg-yellow-50 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-500 font-mono font-bold rounded px-0.5">0.0</div>
+                        </div>
+                        <!-- Cell 4: Bonus Injected -->
+                        <div class="rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-1 flex flex-col justify-between h-14">
+                            <div class="flex justify-between items-center text-[8px] font-bold text-slate-400">
+                                <span>17</span>
+                                <span class="text-[7px] px-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-mono">6.00 total</span>
+                            </div>
+                            <div class="font-mono font-bold text-xs text-slate-800 dark:text-white">5.2</div>
+                            <div class="text-[7px] bg-yellow-50 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-500 font-mono font-bold rounded px-0.5">0.8</div>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="flex items-start gap-5">
@@ -683,6 +735,73 @@
                     <p class="text-sm text-gray-600 dark:text-gray-400" data-i18n="togHelp.viewDesc">Use the menu to show/hide the converters, choose which weekdays are visible, and set your expected hours per day for the totals and averages.</p>
                 </div>
             </div>
+        </div>
+    </div>
+</div>
+<!-- TOG Leave Overlay First-Time Info Modal -->
+<div id="tog-overlay-info-modal" class="smooth-modal fixed inset-0 flex items-center justify-center p-4 z-50 modal-backdrop">
+    <div class="modal-container rounded-xl shadow-2xl p-5 sm:p-6 w-full max-w-md">
+        <div class="flex flex-col items-center text-center space-y-4">
+            
+            <!-- Animated Visual Demonstration of Leave Overlay -->
+            <div class="w-full bg-slate-50 dark:bg-slate-950/60 rounded-xl p-3 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-inner">
+                <!-- Mini Header -->
+                <div class="flex items-center justify-between mb-2 pb-2 border-b border-slate-200/80 dark:border-slate-800">
+                    <div class="flex items-center gap-1.5">
+                        <div class="w-5 h-5 rounded-full flex items-center justify-center bg-blue-500 text-white text-[9px] shadow-sm animate-bounce">
+                            <img src="/assets/logo_rounded.webp" class="w-full h-full rounded-full object-cover" alt="TB">
+                        </div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Leave Overlay</span>
+                    </div>
+                    <!-- Mini Legend Pills -->
+                    <div class="flex items-center gap-1 tog-demo-legend">
+                        <span class="px-1.5 py-0.5 rounded-full text-[8px] font-bold text-white bg-blue-500 shadow-xs">Vacation</span>
+                        <span class="px-1.5 py-0.5 rounded-full text-[8px] font-bold text-white bg-emerald-500 shadow-xs">Sick Leave</span>
+                    </div>
+                </div>
+                <!-- Mini Calendar Cells Demo Grid -->
+                <div class="grid grid-cols-4 gap-1.5">
+                    <!-- Cell 1: Normal -->
+                    <div class="rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-1 flex flex-col justify-between h-14">
+                        <div class="text-[8px] font-bold text-slate-400 text-left">14</div>
+                        <div class="font-mono font-bold text-xs text-slate-800 dark:text-white">5.2</div>
+                        <div class="text-[7px] bg-yellow-50 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-500 font-mono font-bold rounded px-0.5">-</div>
+                    </div>
+                    <!-- Cell 2: Full Leave (Green) -->
+                    <div class="tog-demo-leave-full rounded border border-emerald-300 dark:border-emerald-700/50 p-1 flex flex-col justify-between h-14 relative overflow-hidden">
+                        <div class="text-[8px] font-bold text-emerald-600 dark:text-emerald-400 text-left">15</div>
+                        <div class="font-mono font-bold text-xs text-slate-800 dark:text-white">8.0</div>
+                        <div class="text-[7px] bg-yellow-50 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-500 font-mono font-bold rounded px-0.5">-</div>
+                    </div>
+                    <!-- Cell 3: Half Leave (Blue split) -->
+                    <div class="tog-demo-leave-half rounded border border-blue-300 dark:border-blue-700/50 p-1 flex flex-col justify-between h-14 relative overflow-hidden">
+                        <div class="flex justify-between items-center text-[8px] font-bold text-blue-600 dark:text-blue-400">
+                            <span>16</span>
+                            <span class="text-[7px] px-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-mono">5.20 total</span>
+                        </div>
+                        <div class="font-mono font-bold text-xs text-slate-800 dark:text-white">2.6</div>
+                        <div class="text-[7px] bg-yellow-50 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-500 font-mono font-bold rounded px-0.5">0.0</div>
+                    </div>
+                    <!-- Cell 4: Bonus Injected -->
+                    <div class="rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-1 flex flex-col justify-between h-14">
+                        <div class="flex justify-between items-center text-[8px] font-bold text-slate-400">
+                            <span>17</span>
+                            <span class="text-[7px] px-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-mono">6.00 total</span>
+                        </div>
+                        <div class="font-mono font-bold text-xs text-slate-800 dark:text-white">5.2</div>
+                        <div class="text-[7px] bg-yellow-50 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-500 font-mono font-bold rounded px-0.5">0.8</div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-1.5" data-i18n="togHelp.leaveTitle">Viewing Leave Data</h3>
+                <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed" data-i18n="togHelp.leaveDesc">Press the TrackerBuddy logo button in the center to overlay your leave data (from TrackerBuddy) onto this calendar. Press it again to hide it.</p>
+            </div>
+
+            <button id="tog-overlay-info-close-btn" class="w-full btn-primary py-2.5 px-4 rounded-full text-sm font-semibold transition-all duration-200 active:scale-95 shadow-md">
+                <span data-i18n="landing.getStarted">Got It</span>
+            </button>
         </div>
     </div>
 </div>

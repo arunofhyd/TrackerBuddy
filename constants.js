@@ -82,6 +82,7 @@ export const LOCAL_STORAGE_KEYS = {
     HAS_SEEN_LEAVE_HELP: 'tb_has_seen_leave_help',
     HAS_SEEN_PLUS_TOOLTIP: 'tb_has_seen_plus_tooltip',
     HAS_SEEN_TOG_HELP: 'tb_has_seen_tog_help',
+    HAS_SEEN_TOG_OVERLAY_MODAL: 'tb_has_seen_tog_overlay_modal',
     DEFAULT_START_HOUR: 'tb_default_start_hour',
     DEFAULT_END_HOUR: 'tb_default_end_hour'
 };

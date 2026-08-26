@@ -14,7 +14,7 @@ let state = {
     i18n: null,
     trackerYearlyData: {},
     trackerLeaveTypes: [],
-    showTrackerData: false,
+    showTrackerData: true,
     showConverters: true,
     showVisibleDays: true,
     halfDayCapping: true,
@@ -46,6 +46,7 @@ export function initTog(userId, db, auth, i18n) {
             if(state.storedData._showVisibleDays !== undefined) state.showVisibleDays = state.storedData._showVisibleDays;
             if(state.storedData._halfDayCapping !== undefined) state.halfDayCapping = state.storedData._halfDayCapping;
             if(state.storedData._expectedDaily !== undefined) state.expectedDaily = state.storedData._expectedDaily;
+            if(state.storedData._showTrackerData !== undefined) state.showTrackerData = state.storedData._showTrackerData;
         } catch(e) { console.error(e); }
     }
 
@@ -123,6 +124,9 @@ function cacheDOM() {
     DOM.helpBtn = document.getElementById('tog-help-btn');
     DOM.helpModal = document.getElementById('tog-help-modal');
     DOM.closeHelpBtn = document.getElementById('tog-close-help-btn');
+
+    DOM.overlayInfoModal = document.getElementById('tog-overlay-info-modal');
+    DOM.closeOverlayInfoBtn = document.getElementById('tog-overlay-info-close-btn');
 }
 
 let convertedJSON = null;
@@ -339,6 +343,16 @@ function bindEvents() {
         }
     });
 
+    // First-time overlay info modal listeners
+    DOM.closeOverlayInfoBtn?.addEventListener('click', () => {
+        DOM.overlayInfoModal?.classList.remove('visible');
+    });
+    DOM.overlayInfoModal?.addEventListener('click', (e) => {
+        if (e.target === DOM.overlayInfoModal) {
+            DOM.overlayInfoModal.classList.remove('visible');
+        }
+    });
+
     document.getElementById('tog-logout-btn')?.addEventListener('click', () => {
         if(window.appSignOut) window.appSignOut();
     });
@@ -380,6 +394,7 @@ function applyToggleState() {
             DOM.halfDayCappingIcon.classList.add('fa-toggle-off', 'text-gray-400');
         }
     }
+    updateTrackerOverlayUI();
 }
 
 function toggleConverters() {
@@ -441,15 +456,13 @@ function toggleHalfDayCapping() {
     closeDropdown();
 }
 
-function toggleTrackerOverlay() {
-    state.showTrackerData = !state.showTrackerData;
-
+function updateTrackerOverlayUI() {
     if (DOM.trackerLogoBtn) {
+        DOM.trackerLogoBtn.style.boxShadow = 'none';
         if (state.showTrackerData) {
-            // Blue shadow (Blue 500 is #3b82f6), increased prominence
-            DOM.trackerLogoBtn.style.boxShadow = '0 0 17px 7px rgba(59, 130, 246, 0.5)';
+            DOM.trackerLogoBtn.classList.add('active');
         } else {
-            DOM.trackerLogoBtn.style.boxShadow = 'none';
+            DOM.trackerLogoBtn.classList.remove('active');
         }
     }
 
@@ -461,8 +474,28 @@ function toggleTrackerOverlay() {
             DOM.leaveLegendContainer.classList.remove('visible');
         }
     }
+}
 
+function checkAndShowTogOverlayModal() {
+    const hasSeen = localStorage.getItem(LOCAL_STORAGE_KEYS.HAS_SEEN_TOG_OVERLAY_MODAL);
+    if (!hasSeen) {
+        // If main help modal is currently open, close it first or show overlay modal cleanly
+        if (DOM.helpModal?.classList.contains('visible')) {
+            DOM.helpModal.classList.remove('visible');
+        }
+        if (DOM.overlayInfoModal) {
+            DOM.overlayInfoModal.classList.add('visible');
+        }
+        localStorage.setItem(LOCAL_STORAGE_KEYS.HAS_SEEN_TOG_OVERLAY_MODAL, 'true');
+    }
+}
+
+function toggleTrackerOverlay() {
+    state.showTrackerData = !state.showTrackerData;
+    saveData('_showTrackerData', state.showTrackerData);
+    updateTrackerOverlayUI();
     renderCalendar(true);
+    checkAndShowTogOverlayModal();
 }
 
 function renderLeaveLegend() {
@@ -547,6 +580,7 @@ function subscribeToData(userId) {
             if(state.storedData._showConverters !== undefined) state.showConverters = state.storedData._showConverters;
             if(state.storedData._showVisibleDays !== undefined) state.showVisibleDays = state.storedData._showVisibleDays;
             if(state.storedData._halfDayCapping !== undefined) state.halfDayCapping = state.storedData._halfDayCapping;
+            if(state.storedData._showTrackerData !== undefined) state.showTrackerData = state.storedData._showTrackerData;
             if(state.storedData._expectedDaily !== undefined) {
                 state.expectedDaily = state.storedData._expectedDaily;
                 if (DOM.expectedDaily) DOM.expectedDaily.value = state.expectedDaily;

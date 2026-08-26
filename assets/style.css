@@ -970,6 +970,41 @@ body.dark #tog-view .day-footer { background-color: #2e2005; }
 /* Month Label Hover Effect */
 #tog-monthLabel:hover { cursor: pointer; color: #3b82f6; transition: color 0.2s ease-in-out; }
 
+/* TrackerBuddy Logo Overlay Active Pulse Glow */
+#tog-tracker-logo-btn.active {
+    animation: tbPulseGlow 1.8s infinite !important;
+}
+
+/* Animated Leave Demo inside Overlay Modal */
+@keyframes demoOverlayToggle {
+    0%, 15% {
+        opacity: 0.25;
+        transform: scale(0.97);
+    }
+    35%, 80% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    95%, 100% {
+        opacity: 0.25;
+        transform: scale(0.97);
+    }
+}
+
+.tog-demo-leave-full {
+    background-color: rgba(16, 185, 129, 0.25) !important;
+    animation: demoOverlayToggle 4s infinite ease-in-out;
+}
+
+.tog-demo-leave-half {
+    background-image: linear-gradient(to bottom right, rgba(59, 130, 246, 0.35) 50%, transparent 50%) !important;
+    animation: demoOverlayToggle 4s infinite ease-in-out;
+}
+
+.tog-demo-legend {
+    animation: demoOverlayToggle 4s infinite ease-in-out;
+}
+
 /* Leave Legend Container */
 #tog-leave-legend-container {
     opacity: 0;
