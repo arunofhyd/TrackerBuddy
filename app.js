@@ -7047,19 +7047,19 @@ function renderAdminUserList(users, searchQuery = '') {
 
             ${!isSuperAdmin ? `
             <div class="flex items-center gap-2 w-full sm:w-auto mt-2 sm:mt-0">
-                <div class="flex flex-row flex-wrap sm:flex-row gap-2 w-full sm:w-auto justify-end">
-                    <button class="toggle-role-btn px-3 py-1 text-xs font-medium rounded-full border transition-colors active:scale-95 duration-200 justify-center ${user.role === 'pro' ? 'bg-blue-100 text-blue-700 border-blue-200 hover:bg-blue-200 dark:bg-blue-900/50 dark:text-blue-300 dark:border-blue-700' : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700'}"
+                <div class="flex flex-col gap-1.5 w-full sm:w-auto min-w-[120px] justify-center items-stretch">
+                    <button class="toggle-role-btn px-3 py-1 text-[11px] sm:text-xs font-semibold rounded-full border transition-all active:scale-95 duration-200 justify-center text-center whitespace-nowrap ${user.role === 'pro' ? 'bg-blue-100 text-blue-700 border-blue-200 hover:bg-blue-200 dark:bg-blue-900/50 dark:text-blue-300 dark:border-blue-700' : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700'}"
                             data-uid="${user.uid}" data-email="${user.email}" data-pending="${isPending}" data-role="pro" data-current="${user.role === 'pro'}" data-expired="${isExpired}">
                         ${proButtonText}
                     </button>
-                    <button class="toggle-role-btn px-3 py-1 text-xs font-medium rounded-full border transition-colors active:scale-95 duration-200 justify-center ${user.role === 'co-admin' ? 'bg-pink-100 text-pink-700 border-pink-200 hover:bg-pink-200 dark:bg-pink-900/50 dark:text-pink-300 dark:border-pink-700' : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700'}"
+                    <button class="toggle-role-btn px-3 py-1 text-[11px] sm:text-xs font-semibold rounded-full border transition-all active:scale-95 duration-200 justify-center text-center whitespace-nowrap ${user.role === 'co-admin' ? 'bg-pink-100 text-pink-700 border-pink-200 hover:bg-pink-200 dark:bg-pink-900/50 dark:text-pink-300 dark:border-pink-700' : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700'}"
                             data-uid="${user.uid}" data-role="co-admin" data-current="${user.role === 'co-admin'}" ${isPending ? 'disabled style="opacity: 0.5; cursor: not-allowed;"' : ''}>
                         ${user.role === 'co-admin' ? i18n.t('pro.revokeCoAdmin') : i18n.t('pro.makeCoAdmin')}
                     </button>
                     ${state.superAdmins.includes(authService.getCurrentUser()?.email) ? `
-                    <button class="delete-user-data-btn px-3 py-1 text-xs font-medium rounded-full border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-red-50 hover:text-red-600 hover:border-red-300 dark:hover:bg-red-950/30 dark:hover:text-red-400 dark:hover:border-red-700 transition-colors active:scale-95 duration-200 justify-center flex items-center gap-1.5"
+                    <button class="delete-user-data-btn px-3 py-1 text-[11px] sm:text-xs font-semibold rounded-full border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-red-50 hover:text-red-600 hover:border-red-300 dark:hover:bg-red-950/30 dark:hover:text-red-400 dark:hover:border-red-700 transition-all active:scale-95 duration-200 justify-center flex items-center gap-1.5 whitespace-nowrap"
                             data-uid="${user.uid}" data-email="${user.email}" data-pending="${isPending}">
-                        <i class="fas fa-trash-alt text-xs text-red-500"></i> Delete
+                        <i class="fas fa-trash-alt text-[10px] text-red-500"></i> Delete
                     </button>
                     ` : ''}
                 </div>
