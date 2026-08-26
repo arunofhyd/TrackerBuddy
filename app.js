@@ -3421,27 +3421,27 @@ function renderLeaveOverviewList(leaveDates, leaveType) {
 
     leaveDates.forEach(leaveDate => {
         const item = document.createElement('div');
-        item.className = 'leave-overview-item flex flex-col sm:flex-row items-start sm:items-center justify-between p-3 rounded-lg border hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors gap-y-2';
+        item.className = 'leave-overview-item flex flex-col sm:flex-row items-start sm:items-center justify-between p-3.5 rounded-xl border border-gray-200 dark:border-gray-700/80 bg-gray-50/50 dark:bg-gray-800/40 hover:bg-gray-100/80 dark:hover:bg-gray-700/60 transition-all duration-200 gap-x-4 gap-y-3 shadow-sm';
         item.dataset.dateKey = leaveDate.date;
 
         item.innerHTML = `
             <div class="flex items-center gap-3 w-full sm:w-auto min-w-0">
-                <div class="w-4 h-4 rounded-full flex-shrink-0" style="background-color: ${leaveType.color};"></div>
+                <div class="w-4 h-4 rounded-full flex-shrink-0 shadow-sm" style="background-color: ${leaveType.color};"></div>
                 <div class="flex-grow min-w-0">
-                    <span class="font-medium truncate" title="${leaveDate.formatted}">${leaveDate.formatted}</span>
+                    <span class="font-semibold text-gray-800 dark:text-gray-100 text-sm truncate block" title="${leaveDate.formatted}">${leaveDate.formatted}</span>
                 </div>
             </div>
-            <div class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end mt-2 sm:mt-0">
-                <div class="day-type-toggle relative flex w-28 h-8 items-center rounded-full bg-gray-200 p-1 cursor-pointer flex-shrink-0" data-selected-value="${leaveDate.dayType}">
+            <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
+                <div class="day-type-toggle relative flex w-28 h-8 items-center rounded-full bg-gray-200 dark:bg-gray-700/80 p-1 cursor-pointer flex-shrink-0" data-selected-value="${leaveDate.dayType}">
                     <div class="toggle-bg absolute top-1 h-6 w-[calc(50%-0.25rem)] rounded-full bg-blue-500 shadow-md transition-transform duration-300 ease-in-out"></div>
                     <button type="button" class="toggle-btn relative z-10 w-1/2 h-full text-center text-xs font-semibold ${leaveDate.dayType === 'full' ? 'active' : ''}" data-value="full" data-i18n="tracker.full">${i18n.t('tracker.full')}</button>
                     <button type="button" class="toggle-btn relative z-10 w-1/2 h-full text-center text-xs font-semibold ${leaveDate.dayType === 'half' ? 'active' : ''}" data-value="half" data-i18n="tracker.half">${i18n.t('tracker.half')}</button>
                 </div>
-                <div class="flex items-center gap-1 flex-shrink-0">
-                    <button class="edit-leave-day-btn icon-btn" title="Edit this leave entry">
+                <div class="flex items-center gap-1.5 flex-shrink-0">
+                    <button class="edit-leave-day-btn p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/30 active:scale-95 transition-all duration-200" title="Edit this leave entry">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.5L16.732 3.732z"></path></svg>
                     </button>
-                    <button class="delete-leave-day-btn icon-btn text-red-500 hover:text-red-700 dark:text-red-500 dark:hover:text-red-700" title="Delete this leave entry">
+                    <button class="delete-leave-day-btn p-2 rounded-lg text-red-500 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 hover:bg-red-50 dark:hover:bg-red-900/30 active:scale-95 transition-all duration-200" title="Delete this leave entry">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
                     </button>
                 </div>
@@ -3835,7 +3835,7 @@ function renderLeaveCustomizationModal() {
 
     sortedDates.forEach(dateKey => {
         const item = document.createElement('div');
-        item.className = 'leave-day-item flex flex-col sm:flex-row items-center justify-between p-3 rounded-lg shadow-sm border';
+        item.className = 'leave-day-item flex flex-col sm:flex-row items-center justify-between p-3.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-800/40 hover:bg-gray-100/80 dark:hover:bg-gray-700/60 transition-all duration-200 gap-y-3 shadow-sm';
         item.dataset.dateKey = dateKey;
 
         const currentActivities = state.currentYearData.activities || {};
@@ -3844,17 +3844,17 @@ function renderLeaveCustomizationModal() {
         const currentDayType = existingLeave ? existingLeave.dayType : LEAVE_DAY_TYPES.FULL;
 
         item.innerHTML = `
-            <span class="font-medium mb-2 sm:mb-0 truncate min-w-0 w-full sm:w-auto text-left sm:text-left">${formatDateForDisplay(dateKey, i18n.currentLang)}</span>
-            <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 w-full sm:w-auto justify-end min-w-0">
-                <div class="leave-type-selector relative flex-grow w-full sm:w-36 min-w-0">
+            <span class="font-semibold text-gray-800 dark:text-gray-100 text-sm truncate min-w-0 w-full sm:w-auto text-left sm:text-left">${formatDateForDisplay(dateKey, i18n.currentLang)}</span>
+            <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-3 w-full sm:w-auto justify-end min-w-0">
+                <div class="leave-type-selector relative flex-grow w-full sm:w-40 min-w-0">
                 </div>
                 <div class="flex items-center justify-between sm:justify-start w-full sm:w-auto gap-2">
-                    <div class="day-type-toggle relative flex w-28 h-8 items-center rounded-full bg-gray-200 p-1 cursor-pointer flex-shrink-0" data-selected-value="${currentDayType}">
+                    <div class="day-type-toggle relative flex w-28 h-8 items-center rounded-full bg-gray-200 dark:bg-gray-700/80 p-1 cursor-pointer flex-shrink-0" data-selected-value="${currentDayType}">
                         <div class="toggle-bg absolute top-1 h-6 w-[calc(50%-0.25rem)] rounded-full bg-blue-500 shadow-md transition-transform duration-300 ease-in-out"></div>
                         <button type="button" class="toggle-btn relative z-10 w-1/2 h-full text-center text-xs font-semibold" data-value="full" data-i18n="tracker.full">${i18n.t('tracker.full')}</button>
                         <button type="button" class="toggle-btn relative z-10 w-1/2 h-full text-center text-xs font-semibold" data-value="half" data-i18n="tracker.half">${i18n.t('tracker.half')}</button>
                     </div>
-                    <button class="delete-leave-day-btn text-red-500 hover:text-red-700 p-2 flex-shrink-0" title="Remove this day">
+                    <button class="delete-leave-day-btn text-red-500 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 p-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/30 flex-shrink-0 active:scale-95 transition-all duration-200" title="Remove this day">
                         <i class="fas fa-trash-alt"></i>
                     </button>
                 </div>
@@ -7047,19 +7047,19 @@ function renderAdminUserList(users, searchQuery = '') {
 
             ${!isSuperAdmin ? `
             <div class="flex items-center gap-2 w-full sm:w-auto mt-2 sm:mt-0">
-                <div class="flex flex-wrap sm:flex-row gap-1.5 w-full sm:w-auto">
-                    <button class="toggle-role-btn flex-1 sm:flex-none px-3 py-1.5 text-xs font-semibold rounded-full transition-all active:scale-95 duration-200 justify-center ${user.role === 'pro' ? 'bg-blue-100 text-blue-700 hover:bg-blue-200 dark:bg-blue-900/50 dark:text-blue-300' : 'bg-gray-200/80 text-gray-700 hover:bg-gray-300 dark:bg-gray-700/60 dark:text-gray-200 dark:hover:bg-gray-700'}"
+                <div class="flex flex-row flex-wrap sm:flex-row gap-2 w-full sm:w-auto justify-end">
+                    <button class="toggle-role-btn px-3 py-1 text-xs font-medium rounded-full border transition-colors active:scale-95 duration-200 justify-center ${user.role === 'pro' ? 'bg-blue-100 text-blue-700 border-blue-200 hover:bg-blue-200 dark:bg-blue-900/50 dark:text-blue-300 dark:border-blue-700' : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700'}"
                             data-uid="${user.uid}" data-email="${user.email}" data-pending="${isPending}" data-role="pro" data-current="${user.role === 'pro'}" data-expired="${isExpired}">
                         ${proButtonText}
                     </button>
-                    <button class="toggle-role-btn flex-1 sm:flex-none px-3 py-1.5 text-xs font-semibold rounded-full transition-all active:scale-95 duration-200 justify-center ${user.role === 'co-admin' ? 'bg-pink-100 text-pink-700 hover:bg-pink-200 dark:bg-pink-900/50 dark:text-pink-300' : 'bg-gray-200/80 text-gray-700 hover:bg-gray-300 dark:bg-gray-700/60 dark:text-gray-200 dark:hover:bg-gray-700'}"
+                    <button class="toggle-role-btn px-3 py-1 text-xs font-medium rounded-full border transition-colors active:scale-95 duration-200 justify-center ${user.role === 'co-admin' ? 'bg-pink-100 text-pink-700 border-pink-200 hover:bg-pink-200 dark:bg-pink-900/50 dark:text-pink-300 dark:border-pink-700' : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700'}"
                             data-uid="${user.uid}" data-role="co-admin" data-current="${user.role === 'co-admin'}" ${isPending ? 'disabled style="opacity: 0.5; cursor: not-allowed;"' : ''}>
                         ${user.role === 'co-admin' ? i18n.t('pro.revokeCoAdmin') : i18n.t('pro.makeCoAdmin')}
                     </button>
                     ${state.superAdmins.includes(authService.getCurrentUser()?.email) ? `
-                    <button class="delete-user-data-btn flex-1 sm:flex-none px-3 py-1.5 text-xs font-semibold rounded-full bg-red-50 text-red-600 hover:bg-red-100 dark:bg-red-950/30 dark:text-red-400 dark:hover:bg-red-900/40 transition-all active:scale-95 duration-200 justify-center flex items-center gap-1"
+                    <button class="delete-user-data-btn px-3 py-1 text-xs font-medium rounded-full border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-red-50 hover:text-red-600 hover:border-red-300 dark:hover:bg-red-950/30 dark:hover:text-red-400 dark:hover:border-red-700 transition-colors active:scale-95 duration-200 justify-center flex items-center gap-1.5"
                             data-uid="${user.uid}" data-email="${user.email}" data-pending="${isPending}">
-                        <i class="fas fa-trash-alt text-[10px]"></i> Delete
+                        <i class="fas fa-trash-alt text-xs text-red-500"></i> Delete
                     </button>
                     ` : ''}
                 </div>
