@@ -1016,7 +1016,7 @@ export function renderCalendar(preserveFocus = false) {
         }
 
         const statCard = document.createElement('div');
-        statCard.className = "stats-card min-h-[100px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden flex flex-col justify-between";
+        statCard.className = "stats-card min-h-[100px] bg-slate-100/70 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden flex flex-col justify-between";
         statCard.innerHTML = `
             <div class="day-header flex items-center justify-between px-2 pt-1.5 min-h-[22px]">
                 <span class="text-[9px] uppercase font-bold tracking-wider text-slate-400 dark:text-slate-500">${state.i18n?.t('tog.wkAvg') || "Wk Avg"}</span>

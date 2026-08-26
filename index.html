@@ -295,14 +295,14 @@
                     <label for="tog-expectedDaily" class="text-[9px] uppercase font-bold text-slate-400 cursor-pointer whitespace-nowrap" data-i18n="tog.expectedPerDay">Expected / Day</label>
                     <input type="number" id="tog-expectedDaily" class="w-12 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded px-1 py-0.5 text-center text-xs font-mono font-bold focus:ring-1 focus:ring-blue-500 focus:outline-none" value="5.2" step="0.1">
                 </div>
-                <!-- Monthly Metrics (Total & Avg in one line) -->
-                <div class="flex items-center gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 shadow-2xs">
-                    <div class="flex items-center gap-1.5">
+                <!-- Monthly Metrics (Stacked on compact screens, single row on sm+) -->
+                <div class="flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 shadow-2xs">
+                    <div class="flex items-center justify-between sm:justify-start gap-2 w-full sm:w-auto">
                         <span class="text-[9px] uppercase font-bold text-slate-400 whitespace-nowrap" data-i18n="tog.monthlyTotal">Monthly Total</span>
                         <span id="tog-monthTotal" class="text-sm font-mono font-bold text-slate-900 dark:text-white leading-none">0.0</span>
                     </div>
-                    <div class="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-700"></div>
-                    <div class="flex items-center gap-1.5">
+                    <div class="hidden sm:block w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-700"></div>
+                    <div class="flex items-center justify-between sm:justify-start gap-2 w-full sm:w-auto">
                         <span class="text-[9px] uppercase font-bold text-slate-400 whitespace-nowrap" data-i18n="tog.monthlyAvg">Monthly Avg</span>
                         <div id="tog-monthAvg" class="text-sm font-mono font-bold leading-none flex items-baseline gap-1">0.0</div>
                     </div>
