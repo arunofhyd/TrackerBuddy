@@ -1016,67 +1016,15 @@ body.dark #tog-view .day-footer { background-color: #2e2005; }
     }
 }
 
-@keyframes demoFullLeaveToggle {
+@keyframes demoOverlayFade {
     0%, 32% {
-        background-color: transparent !important;
-        border-color: #e2e8f0 !important;
+        opacity: 0;
     }
     40%, 78% {
-        background-color: rgba(16, 185, 129, 0.25) !important;
-        border-color: rgba(16, 185, 129, 0.6) !important;
+        opacity: 1;
     }
     84%, 100% {
-        background-color: transparent !important;
-        border-color: #e2e8f0 !important;
-    }
-}
-
-@keyframes demoFullLeaveToggleDark {
-    0%, 32% {
-        background-color: transparent !important;
-        border-color: #1e293b !important;
-    }
-    40%, 78% {
-        background-color: rgba(16, 185, 129, 0.25) !important;
-        border-color: rgba(16, 185, 129, 0.6) !important;
-    }
-    84%, 100% {
-        background-color: transparent !important;
-        border-color: #1e293b !important;
-    }
-}
-
-@keyframes demoHalfLeaveToggle {
-    0%, 32% {
-        background-image: none !important;
-        background-color: transparent !important;
-        border-color: #e2e8f0 !important;
-    }
-    40%, 78% {
-        background-image: linear-gradient(to bottom right, rgba(59, 130, 246, 0.35) 50%, transparent 50%) !important;
-        border-color: rgba(59, 130, 246, 0.6) !important;
-    }
-    84%, 100% {
-        background-image: none !important;
-        background-color: transparent !important;
-        border-color: #e2e8f0 !important;
-    }
-}
-
-@keyframes demoHalfLeaveToggleDark {
-    0%, 32% {
-        background-image: none !important;
-        background-color: transparent !important;
-        border-color: #1e293b !important;
-    }
-    40%, 78% {
-        background-image: linear-gradient(to bottom right, rgba(59, 130, 246, 0.35) 50%, transparent 50%) !important;
-        border-color: rgba(59, 130, 246, 0.6) !important;
-    }
-    84%, 100% {
-        background-image: none !important;
-        background-color: transparent !important;
-        border-color: #1e293b !important;
+        opacity: 0;
     }
 }
 
@@ -1089,22 +1037,32 @@ body.dark #tog-view .day-footer { background-color: #2e2005; }
     transform-origin: top right;
 }
 
-.tog-demo-leave-full {
-    animation: demoFullLeaveToggle 5s infinite ease-in-out;
-}
-body.dark .tog-demo-leave-full {
-    animation: demoFullLeaveToggleDark 5s infinite ease-in-out;
-}
-
-.tog-demo-leave-half {
-    animation: demoHalfLeaveToggle 5s infinite ease-in-out;
-}
-body.dark .tog-demo-leave-half {
-    animation: demoHalfLeaveToggleDark 5s infinite ease-in-out;
-}
-
 .tog-demo-half-pill {
     animation: demoLegendToggle 5s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tog-demo-leave-full::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: rgba(16, 185, 129, 0.28);
+    border: 1.5px solid #10b981;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 1;
+    animation: demoOverlayFade 5s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tog-demo-leave-half::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(135deg, rgba(59, 130, 246, 0.4) 50%, transparent 50%);
+    border: 1.5px solid #3b82f6;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 1;
+    animation: demoOverlayFade 5s infinite cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Leave Legend Container */
