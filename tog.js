@@ -862,6 +862,9 @@ export function renderCalendar(preserveFocus = false) {
     const monthNames = state.i18n?.getValue('common.months') || ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
     if(DOM.monthLabel) DOM.monthLabel.innerText = `${monthNames[month]} ${year}`;
 
+    const translatedTotalLabel = (state.i18n?.t('tog.total') || 'Total').toLowerCase();
+    const translatedWkAvgLabel = state.i18n?.t('tog.wkAvg') || "Wk Avg";
+
     const firstDayOfMonth = new Date(year, month, 1);
     const startDate = getSunday(firstDayOfMonth);
 
@@ -961,8 +964,6 @@ export function renderCalendar(preserveFocus = false) {
                 if (overlayStyle) {
                      card.style.cssText = overlayStyle;
                 }
-
-                const translatedTotalLabel = (state.i18n?.t('tog.total') || 'Total').toLowerCase();
 
                 // Render card layout
                 card.innerHTML = `
