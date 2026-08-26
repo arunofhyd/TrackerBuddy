@@ -411,6 +411,16 @@ function switchView(viewToShow, viewToHide, callback) {
             } else {
                 mainContainer.classList.remove('is-app-view');
             }
+
+            // Ensure any other top views are cleanly hidden
+            const otherViews = [DOM.loadingView, DOM.welcomeView, DOM.loginView, DOM.appView, DOM.togView];
+            otherViews.forEach(v => {
+                if (v && v !== viewToShow) {
+                    v.classList.add('hidden');
+                    v.style.opacity = '0';
+                }
+            });
+
             viewToShow.classList.remove('hidden');
 
             requestAnimationFrame(() => {
@@ -1644,8 +1654,9 @@ function loadOfflineData() {
         defaultEndHour: endH
     });
     setupTbUserMenu(null);
-    // Switch directly to app view
-    restoreLastView(DOM.loginView);
+    // Switch directly to app view (hide whatever view is currently visible, e.g. loginView or loadingView)
+    const currentVisibleView = [DOM.loadingView, DOM.loginView, DOM.welcomeView].find(v => v && !v.classList.contains('hidden')) || DOM.loadingView;
+    restoreLastView(currentVisibleView);
     DOM.navTogBtn.classList.remove('hidden');
 }
 
