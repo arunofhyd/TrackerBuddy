@@ -362,8 +362,6 @@ let transitionState = {
 };
 
 function switchView(viewToShow, viewToHide, callback) {
-    const mainContainer = document.querySelector('.main-container');
-
     // Cancel pending show for the view we are about to hide
     if (viewToHide && viewToHide._pendingShowRAF) {
         cancelAnimationFrame(viewToHide._pendingShowRAF);
@@ -405,12 +403,6 @@ function switchView(viewToShow, viewToHide, callback) {
 
             // Ensure the view starts invisible for the fade-in
             viewToShow.style.opacity = '0';
-            
-            if (viewToShow === DOM.appView) {
-                mainContainer.classList.add('is-app-view');
-            } else {
-                mainContainer.classList.remove('is-app-view');
-            }
 
             // Ensure any other top views are cleanly hidden
             const otherViews = [DOM.loadingView, DOM.welcomeView, DOM.loginView, DOM.appView, DOM.togView];
