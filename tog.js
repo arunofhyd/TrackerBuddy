@@ -978,7 +978,7 @@ export function renderCalendar(preserveFocus = false) {
                     <div class="day-body relative flex items-center">
                         <input type="number" step="0.1"
                             data-key="${dateKey}" data-type="main"
-                            class="input-field bg-transparent border-none font-mono font-bold text-left text-xl w-full text-slate-900 dark:text-white pr-8"
+                            class="input-field bg-transparent border-none font-mono font-bold text-left text-[23px] leading-tight w-full text-slate-900 dark:text-white pr-8"
                             value="${val}" onchange="window.tog_handleInputChange('${dateKey}', this.value)">
                         <button onclick="window.tog_insertValue('${dateKey}', 'main')" class="icon-btn w-5 h-5 flex items-center justify-center text-slate-400 dark:text-slate-500 opacity-40 hover:opacity-100 active:opacity-100 focus:opacity-100 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 absolute right-[10px] top-1/2 -translate-y-1/2 transition-all" title="Insert Memory">
                             <!-- lucide arrow-down-to-line replacement -->
@@ -1026,7 +1026,7 @@ export function renderCalendar(preserveFocus = false) {
                 <span class="text-[9px] uppercase font-bold tracking-wider text-slate-400 dark:text-slate-500">${state.i18n?.t('tog.wkAvg') || "Wk Avg"}</span>
             </div>
             <div class="day-body relative flex items-center justify-between px-2 py-0.5">
-                <div class="font-mono font-bold text-left text-xl leading-none ${weekStatusColorClass}">
+                <div class="font-mono font-bold text-left text-[23px] leading-none ${weekStatusColorClass}">
                     ${weekAvg.toFixed(2)}
                 </div>
                 ${weekDiffString ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-bold ${weekDiff >= 0 ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-700/50' : 'bg-red-100 text-red-800 dark:bg-red-950/70 dark:text-red-300 border border-red-200/80 dark:border-red-700/50'} shadow-xs font-mono whitespace-nowrap" title="Week ${weekDiff >= 0 ? 'Surplus' : 'Deficit'}">${weekDiffString.trim()}</span>` : ''}
