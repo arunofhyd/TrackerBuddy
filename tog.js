@@ -980,7 +980,7 @@ export function renderCalendar(preserveFocus = false) {
                             data-key="${dateKey}" data-type="main"
                             class="input-field bg-transparent border-none font-mono font-bold text-left text-xl w-full text-slate-900 dark:text-white pr-8"
                             value="${val}" onchange="window.tog_handleInputChange('${dateKey}', this.value)">
-                        <button onclick="window.tog_insertValue('${dateKey}', 'main')" class="icon-btn w-5 h-5 flex items-center justify-center text-slate-300 hover:text-blue-600 hover:bg-slate-100 dark:hover:bg-slate-800 absolute right-[10px] top-1/2 -translate-y-1/2" title="Insert Memory">
+                        <button onclick="window.tog_insertValue('${dateKey}', 'main')" class="icon-btn w-5 h-5 flex items-center justify-center text-slate-400 dark:text-slate-500 opacity-40 hover:opacity-100 active:opacity-100 focus:opacity-100 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 absolute right-[10px] top-1/2 -translate-y-1/2 transition-all" title="Insert Memory">
                             <!-- lucide arrow-down-to-line replacement -->
                             <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down-to-line w-3 h-3"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
                         </button>
@@ -990,7 +990,7 @@ export function renderCalendar(preserveFocus = false) {
                             data-key="${dateKey}" data-type="bonus"
                             class="input-field bg-transparent border-none font-mono font-bold text-left text-xs w-full text-yellow-700 dark:text-yellow-500 placeholder-yellow-300 dark:placeholder-yellow-700 tog-bonus-input pr-6"
                             value="${bonusVal}" placeholder="-" onchange="window.tog_handleInputChange('${bonusKey}', this.value)">
-                        <button onclick="window.tog_insertValue('${bonusKey}', 'bonus')" class="icon-btn w-5 h-5 flex items-center justify-center text-yellow-500 hover:text-yellow-700 hover:bg-yellow-100 dark:hover:bg-yellow-900/50 absolute right-1 top-1/2 -translate-y-1/2" title="Insert Memory">
+                        <button onclick="window.tog_insertValue('${bonusKey}', 'bonus')" class="icon-btn w-5 h-5 flex items-center justify-center text-yellow-600 dark:text-yellow-500 opacity-40 hover:opacity-100 active:opacity-100 focus:opacity-100 hover:text-yellow-700 dark:hover:text-yellow-400 hover:bg-yellow-100/80 dark:hover:bg-yellow-900/50 absolute right-1 top-1/2 -translate-y-1/2 transition-all" title="Insert Memory">
                             <!-- lucide arrow-down-to-line replacement -->
                             <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down-to-line w-3 h-3"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
                         </button>
