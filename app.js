@@ -1775,7 +1775,29 @@ async function deleteActivity(dateKey, timeKey) {
     const originalYearlyData = JSON.parse(JSON.stringify(state.yearlyData));
     const updatedYearlyData = JSON.parse(JSON.stringify(state.yearlyData));
 
-    if (!updatedYearlyData[year] || !updatedYearlyData[year].activities[dateKey] || !updatedYearlyData[year].activities[dateKey][timeKey]) {
+    if (!updatedYearlyData[year]) {
+        updatedYearlyData[year] = { activities: {}, leaveOverrides: {} };
+    }
+    if (!updatedYearlyData[year].activities) {
+        updatedYearlyData[year].activities = {};
+    }
+
+    let dayData = updatedYearlyData[year].activities[dateKey];
+    const hasStored = dayData && Object.keys(dayData).filter(key => key !== '_userCleared' && key !== 'note' && key !== 'leave').length > 0;
+    const dateObj = new Date(dateKey + 'T00:00:00');
+
+    if (!hasStored && (!dayData || dayData._userCleared !== true) && dateObj.getDay() !== 0) {
+        dayData = dayData ? { ...dayData } : {};
+        const startH = state.defaultStartHour ?? 8;
+        const endH = state.defaultEndHour ?? 18;
+        for (let h = startH; h < endH; h++) {
+            const slotKey = `${String(h).padStart(2, '0')}:00-${String(h + 1).padStart(2, '0')}:00`;
+            if (!dayData[slotKey]) dayData[slotKey] = { text: "", order: h - startH };
+        }
+        updatedYearlyData[year].activities[dateKey] = dayData;
+    }
+
+    if (!updatedYearlyData[year].activities[dateKey] || !updatedYearlyData[year].activities[dateKey][timeKey]) {
         return;
     }
 
@@ -6791,7 +6813,7 @@ async function refreshAdminUserList(reset = true) {
         usersSnap.forEach(docSnap => {
             const data = docSnap.data();
             const rawEmail = data.email || data.userEmail || (docSnap.id.includes('@') ? docSnap.id : null);
-            const userEmail = rawEmail || `(Email syncs on next login - ${docSnap.id})`;
+            const userEmail = rawEmail || i18n.t('pro.emailSyncsOnNextLogin', { id: docSnap.id });
             const userDisplayName = data.displayName || data.name || (rawEmail ? rawEmail.split('@')[0] : docSnap.id);
 
             users.push({
@@ -7022,7 +7044,7 @@ function renderAdminUserList(users, searchQuery = '') {
                     ${(user.displayName || user.email || '?').charAt(0).toUpperCase()}
                 </div>
                 <div class="min-w-0 flex-grow">
-                    <p class="font-semibold text-gray-800 dark:text-gray-100 text-sm truncate">${sanitizeHTML(user.displayName || 'No Name')}</p>
+                    <p class="font-semibold text-gray-800 dark:text-gray-100 text-sm truncate">${sanitizeHTML(user.displayName || i18n.t('pro.noName'))}</p>
                     <p class="text-gray-500 dark:text-gray-400 truncate text-[11px]">${sanitizeHTML(user.email)}</p>
                     <div class="mt-1 flex items-center gap-2">
                         ${roleBadgeHTML}
@@ -7047,19 +7069,19 @@ function renderAdminUserList(users, searchQuery = '') {
 
             ${!isSuperAdmin ? `
             <div class="flex items-center gap-2 w-full sm:w-auto mt-2 sm:mt-0">
-                <div class="flex flex-wrap sm:flex-row gap-1.5 w-full sm:w-auto">
-                    <button class="toggle-role-btn flex-1 sm:flex-none px-3 py-1.5 text-xs font-semibold rounded-full transition-all active:scale-95 duration-200 justify-center ${user.role === 'pro' ? 'bg-blue-100 text-blue-700 hover:bg-blue-200 dark:bg-blue-900/50 dark:text-blue-300' : 'bg-gray-200/80 text-gray-700 hover:bg-gray-300 dark:bg-gray-700/60 dark:text-gray-200 dark:hover:bg-gray-700'}"
+                <div class="flex flex-col gap-1.5 w-full sm:w-auto min-w-[120px] justify-center items-stretch">
+                    <button class="toggle-role-btn px-3 py-1 text-[11px] sm:text-xs font-semibold rounded-full border transition-all active:scale-95 duration-200 justify-center text-center whitespace-nowrap ${user.role === 'pro' ? 'bg-blue-100 text-blue-700 border-blue-200 hover:bg-blue-200 dark:bg-blue-900/50 dark:text-blue-300 dark:border-blue-700' : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700'}"
                             data-uid="${user.uid}" data-email="${user.email}" data-pending="${isPending}" data-role="pro" data-current="${user.role === 'pro'}" data-expired="${isExpired}">
                         ${proButtonText}
                     </button>
-                    <button class="toggle-role-btn flex-1 sm:flex-none px-3 py-1.5 text-xs font-semibold rounded-full transition-all active:scale-95 duration-200 justify-center ${user.role === 'co-admin' ? 'bg-pink-100 text-pink-700 hover:bg-pink-200 dark:bg-pink-900/50 dark:text-pink-300' : 'bg-gray-200/80 text-gray-700 hover:bg-gray-300 dark:bg-gray-700/60 dark:text-gray-200 dark:hover:bg-gray-700'}"
+                    <button class="toggle-role-btn px-3 py-1 text-[11px] sm:text-xs font-semibold rounded-full border transition-all active:scale-95 duration-200 justify-center text-center whitespace-nowrap ${user.role === 'co-admin' ? 'bg-pink-100 text-pink-700 border-pink-200 hover:bg-pink-200 dark:bg-pink-900/50 dark:text-pink-300 dark:border-pink-700' : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700'}"
                             data-uid="${user.uid}" data-role="co-admin" data-current="${user.role === 'co-admin'}" ${isPending ? 'disabled style="opacity: 0.5; cursor: not-allowed;"' : ''}>
                         ${user.role === 'co-admin' ? i18n.t('pro.revokeCoAdmin') : i18n.t('pro.makeCoAdmin')}
                     </button>
                     ${state.superAdmins.includes(authService.getCurrentUser()?.email) ? `
-                    <button class="delete-user-data-btn flex-1 sm:flex-none px-3 py-1.5 text-xs font-semibold rounded-full bg-red-50 text-red-600 hover:bg-red-100 dark:bg-red-950/30 dark:text-red-400 dark:hover:bg-red-900/40 transition-all active:scale-95 duration-200 justify-center flex items-center gap-1"
+                    <button class="delete-user-data-btn px-3 py-1 text-[11px] sm:text-xs font-semibold rounded-full border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-red-50 hover:text-red-600 hover:border-red-300 dark:hover:bg-red-950/30 dark:hover:text-red-400 dark:hover:border-red-700 transition-all active:scale-95 duration-200 justify-center flex items-center gap-1.5 whitespace-nowrap"
                             data-uid="${user.uid}" data-email="${user.email}" data-pending="${isPending}">
-                        <i class="fas fa-trash-alt text-[10px]"></i> Delete
+                        <i class="fas fa-trash-alt text-[10px] text-red-500"></i> ${i18n.t('tracker.delete')}
                     </button>
                     ` : ''}
                 </div>
@@ -7468,7 +7490,7 @@ async function revokeProWhitelist(email) {
 // Helper for Super Admins to permanently delete a user & all their Firestore data
 async function deleteUserData(userId, email, isPending) {
     const targetLabel = email || userId;
-    if (!confirm(`Are you sure you want to permanently delete user "${targetLabel}" and all their stored data? This action cannot be undone.`)) {
+    if (!confirm(i18n.t('pro.confirmDeleteUserData', { label: targetLabel }))) {
         return;
     }
 
@@ -7499,11 +7521,11 @@ async function deleteUserData(userId, email, isPending) {
             }
         }
 
-        showMessage(`Permanently deleted user and data for ${targetLabel}`, 'success');
+        showMessage(i18n.t('pro.msgUserDeletedSuccess', { label: targetLabel }), 'success');
         await refreshAdminUserList(true);
     } catch (error) {
         Logger.error("Failed to delete user data:", error);
-        showMessage("Failed to delete user data: " + error.message, 'error');
+        showMessage(i18n.t('pro.msgUserDeletedFailed', { error: error.message }), 'error');
     }
 }
 

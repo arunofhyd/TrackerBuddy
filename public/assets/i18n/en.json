@@ -339,7 +339,12 @@
     "upgrade": "Upgrade to Pro",
     "standard": "Standard",
     "labelPro": "Pro",
-    "coAdmin": "Co-Admin"
+    "coAdmin": "Co-Admin",
+    "emailSyncsOnNextLogin": "(Email syncs on next login - {id})",
+    "noName": "No Name",
+    "confirmDeleteUserData": "Are you sure you want to permanently delete user \"{label}\" and all their stored data? This action cannot be undone.",
+    "msgUserDeletedSuccess": "Permanently deleted user and data for {label}",
+    "msgUserDeletedFailed": "Failed to delete user data: {error}"
   },
   "admin": {
     "dashboard": "Admin Dashboard",
