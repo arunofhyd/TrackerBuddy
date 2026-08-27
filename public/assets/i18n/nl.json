@@ -206,13 +206,13 @@
     "accrualDayOfMonth": "Opbouwdag van de maand",
     "projectedAnnualTotal": "Verwacht jaartotaal: {days} dagen",
     "accrualBadge": "Automatische opbouw",
-    "accrualTooltip": "Wordt {rate}d/maand opgebouwd op dag {dag} ({opgebouwd}d opgebouwd van {total}d totaal)",
+    "accrualTooltip": "Wordt {rate}d/maand opgebouwd op dag {day} ({accrued}d opgebouwd van {total}d totaal)",
     "accrualOverviewHeader": "Maandelijkse opbouwsamenvatting",
-    "accrualOverviewSubtitle": "Wordt opgebouwd +{tarief} dag(en) op de {dag} van elke maand • {opgebouwde} dagen opgebouwd vanaf {maand}",
-    "accrualRatePerMonth": "+{tarief} dagen / maand op dag {dag}",
-    "accruedToDate": "Opgebouwd tot datum: {opgebouwd} dagen",
+    "accrualOverviewSubtitle": "Wordt +{rate} dag(en) opgebouwd op de {day} van elke maand • {accrued} dagen opgebouwd vanaf {month}",
+    "accrualRatePerMonth": "+{rate} dagen / maand op dag {day}",
+    "accruedToDate": "Opgelopen tot datum: {accrued} dagen",
     "remainingBalance": "Beschikbaar saldo: {balance} dagen",
-    "annualProjected": "Jaarlijks verwacht: {totaal} dagen"
+    "annualProjected": "Jaarlijks verwacht: {total} dagen"
   },
   "search": {
     "placeholder": "Zoek activiteiten, notities...",
@@ -344,7 +344,12 @@
     "upgrade": "Upgraden naar Pro",
     "standard": "Standaard",
     "labelPro": "Pro",
-    "coAdmin": "Co-Beheerder"
+    "coAdmin": "Co-Beheerder",
+    "emailSyncsOnNextLogin": "(E-mail wordt gesynchroniseerd bij volgende aanmelding - {id})",
+    "noName": "Geen naam",
+    "confirmDeleteUserData": "Weet u zeker dat u gebruiker \"{label}\" en al zijn opgeslagen gegevens permanent wilt verwijderen? Deze actie kan niet ongedaan worden gemaakt.",
+    "msgUserDeletedSuccess": "Permanent verwijderde gebruiker en gegevens voor {label}",
+    "msgUserDeletedFailed": "Kan gebruikersgegevens niet verwijderen: {error}"
   },
   "admin": {
     "dashboard": "Beheerdersdashboard",

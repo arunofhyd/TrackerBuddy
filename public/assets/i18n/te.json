@@ -212,7 +212,7 @@
     "accrualRatePerMonth": "{day} రోజున +{rate} రోజులు / నెల",
     "accruedToDate": "తేదీకి చేరింది: {accrued} రోజులు",
     "remainingBalance": "అందుబాటులో ఉన్న బ్యాలెన్స్: {balance} రోజులు",
-    "annualProjected": "వార్షిక అంచనా: {మొత్తం} రోజులు"
+    "annualProjected": "వార్షిక అంచనా: {total} రోజులు"
   },
   "search": {
     "placeholder": "కార్యకలాపాలు, గమనికలను శోధించండి...",
@@ -344,7 +344,12 @@
     "upgrade": "Proకి అప్‌గ్రేడ్ చేయండి",
     "standard": "ప్రామాణికం",
     "labelPro": "ప్రో",
-    "coAdmin": "సహ-నిర్వాహకుడు"
+    "coAdmin": "సహ-నిర్వాహకుడు",
+    "emailSyncsOnNextLogin": "(తదుపరి లాగిన్‌లో ఇమెయిల్ సమకాలీకరించబడుతుంది - {id})",
+    "noName": "పేరు లేదు",
+    "confirmDeleteUserData": "మీరు వినియోగదారు \"{label}\" మరియు వారి నిల్వ చేసిన మొత్తం డేటాను శాశ్వతంగా తొలగించాలనుకుంటున్నారా? ఈ చర్య రద్దు చేయబడదు.",
+    "msgUserDeletedSuccess": "{label} కోసం వినియోగదారు మరియు డేటా శాశ్వతంగా తొలగించబడింది",
+    "msgUserDeletedFailed": "వినియోగదారు డేటాను తొలగించడంలో విఫలమైంది: {error}"
   },
   "admin": {
     "dashboard": "అడ్మిన్ డ్యాష్‌బోర్డ్",

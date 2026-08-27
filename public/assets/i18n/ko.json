@@ -301,7 +301,7 @@
     "confirmRemove": "회원 삭제",
     "confirmRemoveMessage": "<strong>{name}</strong>을(를) 팀에서 제거하려고 합니다. 이 작업은 취소할 수 없습니다.",
     "msgRemoveSuccess": "회원이 성공적으로 제거되었습니다.",
-    "msgRemoveFailed": "구성원을 제거하지 못했습니다: {오류}",
+    "msgRemoveFailed": "구성원을 제거하지 못했습니다: {error}",
     "msgAdminCannotLeave": "팀 관리자로서 탈퇴하려면 팀을 삭제해 주세요.",
     "msgOnlyAdminCanDelete": "팀 관리자만이 팀을 삭제할 수 있는 권한을 갖습니다.",
     "msgOnlyAdminCanRemove": "팀 관리자만이 구성원을 제거할 수 있는 권한을 갖습니다.",
@@ -344,7 +344,12 @@
     "upgrade": "Pro로 업그레이드",
     "standard": "표준",
     "labelPro": "프로",
-    "coAdmin": "공동 관리자"
+    "coAdmin": "공동 관리자",
+    "emailSyncsOnNextLogin": "(다음 로그인 시 이메일이 동기화됩니다 - {id})",
+    "noName": "이름 없음",
+    "confirmDeleteUserData": "사용자 \"{label}\"과(와) 저장된 모든 데이터를 영구적으로 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.",
+    "msgUserDeletedSuccess": "{label}의 사용자 및 데이터가 영구적으로 삭제되었습니다.",
+    "msgUserDeletedFailed": "사용자 데이터 삭제 실패: {error}"
   },
   "admin": {
     "dashboard": "관리자 대시보드",

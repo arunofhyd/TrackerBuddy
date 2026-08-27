@@ -206,11 +206,11 @@
     "accrualDayOfMonth": "Hari Akrual dalam Bulan",
     "projectedAnnualTotal": "Proyeksi total tahunan: {days} hari",
     "accrualBadge": "Akrual Otomatis",
-    "accrualTooltip": "Mengumpulkan sebesar {rate}d/bulan pada hari {hari} ({accrued}d bertambah sebesar {total}d total)",
+    "accrualTooltip": "Mengumpulkan {rate}d/bulan pada hari {day} ({accrued}d diperoleh dari total {total}d)",
     "accrualOverviewHeader": "Ringkasan Akrual Bulanan",
     "accrualOverviewSubtitle": "Mengumpulkan +{rate} hari pada {day} setiap bulan • {accrued} hari terakumulasi pada {month}",
     "accrualRatePerMonth": "+{rate} hari / bulan pada hari {day}",
-    "accruedToDate": "Masih Harus Dibayar Sampai Saat Ini: {masih harus dibayar} hari",
+    "accruedToDate": "Masih Harus Dibayar Hingga Saat Ini: {accrued} hari",
     "remainingBalance": "Saldo Tersedia: {balance} hari",
     "annualProjected": "Proyeksi Tahunan: {total} hari"
   },
@@ -344,7 +344,12 @@
     "upgrade": "Tingkatkan ke Pro",
     "standard": "Standar",
     "labelPro": "Pro",
-    "coAdmin": "Co-Admin"
+    "coAdmin": "Co-Admin",
+    "emailSyncsOnNextLogin": "(Sinkronisasi email pada login berikutnya - {id})",
+    "noName": "Tanpa Nama",
+    "confirmDeleteUserData": "Apakah Anda yakin ingin menghapus pengguna \"{label}\" dan semua data tersimpannya secara permanen? Tindakan ini tidak dapat dibatalkan.",
+    "msgUserDeletedSuccess": "Pengguna dan data yang dihapus secara permanen untuk {label}",
+    "msgUserDeletedFailed": "Gagal menghapus data pengguna: {error}"
   },
   "admin": {
     "dashboard": "Dasbor Admin",

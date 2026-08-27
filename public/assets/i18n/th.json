@@ -210,7 +210,7 @@
     "accrualOverviewHeader": "สรุปยอดคงค้างรายเดือน",
     "accrualOverviewSubtitle": "สะสม +{rate} วันใน {day} ของแต่ละเดือน • {accrued} วันสะสม ณ วันที่ {month}",
     "accrualRatePerMonth": "+{rate} วัน / เดือน ในวันที่ {day}",
-    "accruedToDate": "สะสมถึงวันที่: {accured} วัน",
+    "accruedToDate": "สะสมถึงวันที่: {accrued} วัน",
     "remainingBalance": "ยอดคงเหลือที่มีอยู่: {balance} วัน",
     "annualProjected": "คาดการณ์รายปี: {total} วัน"
   },
@@ -345,7 +345,12 @@
     "standard": "ทั่วไป",
     "labelPro": "โปร",
     "coAdmin": "โคแอดมิน",
-    "msgRoleUpdated": "บทบาทของผู้ใช้ได้รับการอัปเดตเป็น {role}"
+    "msgRoleUpdated": "บทบาทของผู้ใช้ได้รับการอัปเดตเป็น {role}",
+    "emailSyncsOnNextLogin": "(การซิงค์อีเมลในการเข้าสู่ระบบครั้งถัดไป - {id})",
+    "noName": "ไม่มีชื่อ",
+    "confirmDeleteUserData": "คุณแน่ใจหรือไม่ว่าต้องการลบผู้ใช้ \"{label}\" และข้อมูลที่เก็บไว้ทั้งหมดอย่างถาวร การดำเนินการนี้ไม่สามารถยกเลิกได้",
+    "msgUserDeletedSuccess": "ลบผู้ใช้และข้อมูลอย่างถาวรสำหรับ {label}",
+    "msgUserDeletedFailed": "ไม่สามารถลบข้อมูลผู้ใช้: {error}"
   },
   "admin": {
     "dashboard": "หน้าแอดมิน",

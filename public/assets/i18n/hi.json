@@ -204,15 +204,15 @@
     "startingBalance": "आरंभिक शेष (1 जनवरी)",
     "monthlyAccrualRate": "मासिक उपार्जन (दिन/महीना)",
     "accrualDayOfMonth": "महीने का संचयी दिन",
-    "projectedAnnualTotal": "अनुमानित वार्षिक कुल: {दिन} दिन",
+    "projectedAnnualTotal": "अनुमानित वार्षिक कुल: {days} दिन",
     "accrualBadge": "स्वत: उपार्जित",
-    "accrualTooltip": "दिन {दिन} पर {दर}डी/माह अर्जित होता है ({कुल}डी कुल का {अर्जित}डी अर्जित होता है)",
+    "accrualTooltip": "{rate}d/माह दिन {day} अर्जित होता है ({accrued}d कुल {total}d अर्जित होता है)",
     "accrualOverviewHeader": "मासिक संचय सारांश",
-    "accrualOverviewSubtitle": "प्रत्येक माह के {दिन} को +{रेट} दिन अर्जित होते हैं • {माह} के अनुसार अर्जित हुए दिन।",
-    "accrualRatePerMonth": "+{दर} दिन/माह पर दिन {दिन}",
-    "accruedToDate": "तिथि तक अर्जित: {उपार्जित} दिन",
-    "remainingBalance": "उपलब्ध शेष राशि: {शेष राशि} दिन",
-    "annualProjected": "वार्षिक अनुमानित: {कुल} दिन"
+    "accrualOverviewSubtitle": "प्रत्येक माह के {day} को +{rate} दिन अर्जित होते हैं • {month} को {accrued} दिन अर्जित होते हैं",
+    "accrualRatePerMonth": "+{rate} दिन/माह पर दिन {day}",
+    "accruedToDate": "तिथि तक अर्जित: {accrued} दिन",
+    "remainingBalance": "उपलब्ध शेष राशि: {balance} दिन",
+    "annualProjected": "वार्षिक अनुमानित: {total} दिन"
   },
   "search": {
     "placeholder": "गतिविधियाँ, नोट्स खोजें...",
@@ -294,20 +294,20 @@
     "editRoomCodeDesc": "अपनी टीम के लिए एक नया अद्वितीय कस्टम रूम कोड दर्ज करें (3-20 अक्षर)।",
     "newRoomCode": "नया कक्ष कोड",
     "msgRoomCodeInvalid": "रूम कोड 3 से 20 अल्फ़ान्यूमेरिक वर्ण या हाइफ़न के बीच होना चाहिए।",
-    "msgRoomCodeInUse": "कक्ष कोड '{कोड}' पहले से ही किसी अन्य टीम द्वारा उपयोग में है।",
-    "msgRoomCodeUpdated": "कक्ष कोड को '{कोड}' में सफलतापूर्वक अपडेट किया गया!",
+    "msgRoomCodeInUse": "कक्ष कोड '{code}' पहले से ही किसी अन्य टीम द्वारा उपयोग में है।",
+    "msgRoomCodeUpdated": "कक्ष कोड को '{code}' में सफलतापूर्वक अपडेट किया गया!",
     "removeMember": "सदस्य हटाएँ",
     "removeMemberTitle": "सदस्य हटाएँ",
     "confirmRemove": "सदस्य हटाएँ",
     "confirmRemoveMessage": "आप <strong>{name}</strong> को टीम से निकालने वाले हैं. इस एक्शन को वापस नहीं किया जा सकता।",
     "msgRemoveSuccess": "सदस्य सफलतापूर्वक हटाया गया.",
-    "msgRemoveFailed": "सदस्य को हटाने में विफल: {त्रुटि}",
+    "msgRemoveFailed": "सदस्य को हटाने में विफल: {error}",
     "msgAdminCannotLeave": "टीम व्यवस्थापक के रूप में, कृपया छोड़ने के लिए टीम को हटा दें।",
     "msgOnlyAdminCanDelete": "टीम को हटाने की अनुमति केवल टीम एडमिन के पास है।",
     "msgOnlyAdminCanRemove": "सदस्यों को हटाने की अनुमति केवल टीम व्यवस्थापक के पास है।",
     "msgAdminCannotRemoveSelf": "टीम व्यवस्थापक के रूप में, आप स्वयं को टीम से नहीं हटा सकते।",
     "msgOnlyAdminCanUpdateRoomCode": "केवल टीम एडमिन या सुपर एडमिन को ही रूम कोड अपडेट करने की अनुमति है।",
-    "teamMembersHeader": "टीम के सदस्य - {गिनती}"
+    "teamMembersHeader": "टीम के सदस्य - {count}"
   },
   "pro": {
     "setDuration": "प्रो अवधि निर्धारित करें",
@@ -344,7 +344,12 @@
     "upgrade": "प्रो में अपग्रेड करें",
     "standard": "मानक",
     "labelPro": "प्रो",
-    "coAdmin": "को-एडमिन"
+    "coAdmin": "को-एडमिन",
+    "emailSyncsOnNextLogin": "(अगले लॉगिन पर ईमेल सिंक हो जाता है - {id})",
+    "noName": "कोई नाम नहीं",
+    "confirmDeleteUserData": "क्या आप वाकई उपयोगकर्ता \"{label}\" और उनके सभी संग्रहीत डेटा को स्थायी रूप से हटाना चाहते हैं? इस कार्रवाई को वापस नहीं लिया जा सकता।",
+    "msgUserDeletedSuccess": "{label} के लिए उपयोगकर्ता और डेटा स्थायी रूप से हटा दिए गए",
+    "msgUserDeletedFailed": "उपयोगकर्ता डेटा हटाने में विफल: {error}"
   },
   "admin": {
     "dashboard": "व्यवस्थापक डैशबोर्ड",

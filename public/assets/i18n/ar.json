@@ -206,12 +206,12 @@
     "accrualDayOfMonth": "يوم الاستحقاق من الشهر",
     "projectedAnnualTotal": "الإجمالي السنوي المتوقع: {days} يوم",
     "accrualBadge": "الاستحقاق التلقائي",
-    "accrualTooltip": "يستحق {rate} يومًا/شهرًا في اليوم {day} ({acrued}d المتراكم من إجمالي {total}d)",
+    "accrualTooltip": "يتراكم {rate}يوم/شهر في اليوم {day} ({accrued}d المتراكم من إجمالي {total}d)",
     "accrualOverviewHeader": "ملخص الاستحقاق الشهري",
-    "accrualOverviewSubtitle": "يتراكم +{معدل} يوم (أيام) في {اليوم} من كل شهر • {acrued} من الأيام المتراكمة اعتبارًا من {month}",
-    "accrualRatePerMonth": "+{معدل} أيام / شهر في يوم {يوم}",
-    "accruedToDate": "المستحق حتى التاريخ: {acrued} من الأيام",
-    "remainingBalance": "الرصيد المتوفر: {الرصيد} يوم",
+    "accrualOverviewSubtitle": "يستحق +{rate} يومًا (أيامًا) في {day} من كل شهر • {accrued} يومًا متراكمًا اعتبارًا من {month}",
+    "accrualRatePerMonth": "+{rate} أيام / شهر في اليوم {day}",
+    "accruedToDate": "المستحق حتى التاريخ: {accrued} يوم",
+    "remainingBalance": "الرصيد المتاح: {balance} يوم",
     "annualProjected": "المتوقع السنوي: {total} يوم"
   },
   "search": {
@@ -301,7 +301,7 @@
     "confirmRemove": "إزالة العضو",
     "confirmRemoveMessage": "أنت على وشك إزالة <strong>{name}</strong> من الفريق. لا يمكن التراجع عن هذا الإجراء.",
     "msgRemoveSuccess": "تمت إزالة العضو بنجاح.",
-    "msgRemoveFailed": "فشلت إزالة العضو: {خطأ}",
+    "msgRemoveFailed": "فشلت إزالة العضو: {error}",
     "msgAdminCannotLeave": "كمشرف للفريق، يرجى حذف الفريق للمغادرة.",
     "msgOnlyAdminCanDelete": "مسؤول الفريق فقط لديه الإذن بحذف الفريق.",
     "msgOnlyAdminCanRemove": "مسؤول الفريق فقط لديه الإذن بإزالة الأعضاء.",
@@ -344,7 +344,12 @@
     "upgrade": "الترقية إلى Pro",
     "standard": "قياسي",
     "labelPro": "برو",
-    "coAdmin": "كو-أدمن"
+    "coAdmin": "كو-أدمن",
+    "emailSyncsOnNextLogin": "(مزامنة البريد الإلكتروني عند تسجيل الدخول التالي - {id})",
+    "noName": "لا اسم",
+    "confirmDeleteUserData": "هل أنت متأكد من أنك تريد حذف المستخدم \"{label}\" وجميع بياناته المخزنة نهائيًا؟ لا يمكن التراجع عن هذا الإجراء.",
+    "msgUserDeletedSuccess": "تم حذف المستخدم والبيانات نهائيًا لـ {label}",
+    "msgUserDeletedFailed": "فشل حذف بيانات المستخدم: {error}"
   },
   "admin": {
     "dashboard": "لوحة تحكم المشرف",

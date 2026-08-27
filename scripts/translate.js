@@ -22,36 +22,73 @@ const localesDir = path.join(__dirname, '..', 'public', 'assets', 'i18n');
 // Map internal codes -> Google Translate codes where they differ
 const langMap = { zh: 'zh-CN' };
 
+const http2 = require('http2');
+
+let h2Session = null;
+function getH2Session() {
+    if (!h2Session || h2Session.destroyed || h2Session.closed) {
+        h2Session = http2.connect('https://translate.googleapis.com');
+        h2Session.on('error', () => {
+            try { h2Session.destroy(); } catch (e) {}
+            h2Session = null;
+        });
+    }
+    return h2Session;
+}
+
 function translateText(text, targetLang) {
     if (targetLang === SOURCE_LANG) return Promise.resolve(text);
     if (typeof text !== 'string' || text.trim() === '') return Promise.resolve(text);
 
     const lang = langMap[targetLang] || targetLang;
-    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=${lang}&dt=t&q=${encodeURIComponent(text)}`;
+
+    // Protect template placeholders like {error}, {label}, {role}, {id}
+    const vars = [];
+    const maskedText = text.replace(/\{[a-zA-Z0-9_]+\}/g, (m) => {
+        vars.push(m);
+        return `___${vars.length - 1}___`;
+    });
+
+    const pathQuery = `/translate_a/single?client=gtx&sl=en&tl=${encodeURIComponent(lang)}&dt=t&q=${encodeURIComponent(maskedText)}`;
 
     return new Promise((resolve) => {
-        https.get(url, (res) => {
-            let data = '';
-            res.on('data', (chunk) => { data += chunk; });
-            res.on('end', () => {
-                try {
-                    const json = JSON.parse(data);
-                    if (json && Array.isArray(json[0])) {
-                        // Google may split long text into multiple segments — join them all.
-                        const out = json[0].map(seg => (seg && seg[0]) ? seg[0] : '').join('');
-                        resolve(out || text);
-                    } else {
-                        resolve(text);
-                    }
-                } catch (e) {
-                    console.error('  parse error for', lang, e.message);
-                    resolve(text); // fallback: keep English
-                }
-            });
-        }).on('error', (err) => {
-            console.error('  request error for', lang, err.message);
-            resolve(text); // fallback: keep English
+        let session;
+        try {
+            session = getH2Session();
+        } catch (e) {
+            console.error('  session error for', lang, e.message);
+            return resolve(text);
+        }
+
+        const req = session.request({
+            ':path': pathQuery,
+            'user-agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36'
         });
+
+        let data = '';
+        req.on('data', (chunk) => { data += chunk; });
+        req.on('end', () => {
+            try {
+                const json = JSON.parse(data);
+                if (json && Array.isArray(json[0])) {
+                    let out = json[0].map(seg => (seg && seg[0]) ? seg[0] : '').join('');
+                    vars.forEach((v, i) => {
+                        out = out.replace(new RegExp(`_+\\s*${i}\\s*_+`, 'g'), v);
+                    });
+                    resolve(out || text);
+                } else {
+                    resolve(text);
+                }
+            } catch (e) {
+                console.error('  parse error for', lang, e.message);
+                resolve(text);
+            }
+        });
+        req.on('error', (err) => {
+            console.error('  request error for', lang, err.message);
+            resolve(text);
+        });
+        req.end();
     });
 }
 
@@ -125,6 +162,9 @@ async function run() {
         console.log(`  saved ${file}`);
     }
 
+    if (h2Session && !h2Session.destroyed) {
+        h2Session.close();
+    }
     console.log(`\nDone! Translated ${grandTotal} value(s) across ${files.length} language file(s).`);
 }
 

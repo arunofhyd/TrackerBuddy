@@ -208,8 +208,8 @@
     "accrualBadge": "Acréscimo automático",
     "accrualTooltip": "Acumula {rate}d/mês no dia {day} ({accrued}d acumulado de {total}d total)",
     "accrualOverviewHeader": "Resumo de acumulação mensal",
-    "accrualOverviewSubtitle": "Acumula +{rate} dia(s) no {dia} de cada mês • {accrued} dias acumulados a partir de {mês}",
-    "accrualRatePerMonth": "+{taxa} dias/mês no dia {dia}",
+    "accrualOverviewSubtitle": "Acumula +{rate} dia(s) em {day} de cada mês • {accrued} dias acumulados a partir de {month}",
+    "accrualRatePerMonth": "+{rate} dias/mês no dia {day}",
     "accruedToDate": "Acumulado até a data: {accrued} dias",
     "remainingBalance": "Saldo disponível: {balance} dias",
     "annualProjected": "Anual projetado: {total} dias"
@@ -307,7 +307,7 @@
     "msgOnlyAdminCanRemove": "Somente o administrador da equipe tem permissão para remover membros.",
     "msgAdminCannotRemoveSelf": "Como administrador da equipe, você não pode sair da equipe.",
     "msgOnlyAdminCanUpdateRoomCode": "Somente administradores ou superadministradores da equipe têm permissão para atualizar o código da sala.",
-    "teamMembersHeader": "Membros da equipe - {contagem}"
+    "teamMembersHeader": "Membros da equipe - {count}"
   },
   "pro": {
     "setDuration": "Duração Pro",
@@ -345,7 +345,12 @@
     "standard": "Normal",
     "labelPro": "Pro",
     "coAdmin": "Co-Administrador",
-    "msgRoleUpdated": "Função do usuário atualizada para {role}."
+    "msgRoleUpdated": "Função do usuário atualizada para {role}.",
+    "emailSyncsOnNextLogin": "(O e-mail é sincronizado no próximo login - {id})",
+    "noName": "Sem nome",
+    "confirmDeleteUserData": "Tem certeza de que deseja excluir permanentemente o usuário \"{label}\" e todos os seus dados armazenados? Esta ação não pode ser desfeita.",
+    "msgUserDeletedSuccess": "Usuário e dados excluídos permanentemente de {label}",
+    "msgUserDeletedFailed": "Falha ao excluir dados do usuário: {error}"
   },
   "admin": {
     "dashboard": "Painel Admin",

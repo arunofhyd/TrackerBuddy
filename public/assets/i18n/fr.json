@@ -206,12 +206,12 @@
     "accrualDayOfMonth": "Jour du mois d'accumulation",
     "projectedAnnualTotal": "Total annuel projeté : {days} jours",
     "accrualBadge": "Accumulation automatique",
-    "accrualTooltip": "Accumule {rate}d/mois le jour {jour} ({accumulé}d accumulé sur {total}d total)",
+    "accrualTooltip": "Accumulation {rate}d/mois le jour {day} ({accrued}d cumulé sur {total}d total)",
     "accrualOverviewHeader": "Sommaire des cumuls mensuels",
-    "accrualOverviewSubtitle": "Accumule +{taux} jour(s) le {jour} de chaque mois • {accumulé} jours accumulés à partir du {mois}",
-    "accrualRatePerMonth": "+{rate} jours/mois le jour {jour}",
-    "accruedToDate": "Accumulé à ce jour : {accumulé} jours",
-    "remainingBalance": "Solde disponible : {solde} jours",
+    "accrualOverviewSubtitle": "Accumule +{rate} jour(s) le {day} de chaque mois • {accrued} jours accumulés à partir du {month}",
+    "accrualRatePerMonth": "+{rate} jours / mois le jour {day}",
+    "accruedToDate": "Cumulé à ce jour : {accrued} jours",
+    "remainingBalance": "Solde disponible : {balance} jours",
     "annualProjected": "Annuel prévu : {total} jours"
   },
   "search": {
@@ -301,7 +301,7 @@
     "confirmRemove": "Supprimer un membre",
     "confirmRemoveMessage": "Vous êtes sur le point de supprimer <strong>{name}</strong> de l'équipe. Cette action ne peut pas être annulée.",
     "msgRemoveSuccess": "Membre supprimé avec succès.",
-    "msgRemoveFailed": "Échec de la suppression du membre : {erreur}",
+    "msgRemoveFailed": "Échec de la suppression du membre : {error}",
     "msgAdminCannotLeave": "En tant qu'administrateur de l'équipe, veuillez supprimer l'équipe pour quitter.",
     "msgOnlyAdminCanDelete": "Seul l'administrateur de l'équipe est autorisé à supprimer l'équipe.",
     "msgOnlyAdminCanRemove": "Seul l'administrateur de l'équipe est autorisé à supprimer des membres.",
@@ -344,7 +344,12 @@
     "upgrade": "Passer à Pro",
     "standard": "Standard",
     "labelPro": "Pro",
-    "coAdmin": "Co-Admin"
+    "coAdmin": "Co-Admin",
+    "emailSyncsOnNextLogin": "(L'e-mail se synchronise lors de la prochaine connexion - {id})",
+    "noName": "Sans nom",
+    "confirmDeleteUserData": "Êtes-vous sûr de vouloir supprimer définitivement l'utilisateur \"{label}\" et toutes ses données stockées ? Cette action ne peut pas être annulée.",
+    "msgUserDeletedSuccess": "Utilisateur et données définitivement supprimés pour {label}",
+    "msgUserDeletedFailed": "Échec de la suppression des données utilisateur : {error}"
   },
   "admin": {
     "dashboard": "Tableau de bord admin",

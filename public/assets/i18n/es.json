@@ -204,14 +204,14 @@
     "startingBalance": "Saldo inicial (1 de enero)",
     "monthlyAccrualRate": "Acumulación Mensual (Días / Mes)",
     "accrualDayOfMonth": "Día de acumulación del mes",
-    "projectedAnnualTotal": "Total anual proyectado: {días} días",
+    "projectedAnnualTotal": "Total anual proyectado: {days} días",
     "accrualBadge": "Acumulación automática",
     "accrualTooltip": "Acumula {rate}d/mes el día {day} ({accrued}d acumulado de {total}d total)",
     "accrualOverviewHeader": "Resumen de acumulación mensual",
-    "accrualOverviewSubtitle": "Acumula +{rate} día(s) el {día} de cada mes • {acumulado} días acumulados a partir del {mes}",
-    "accrualRatePerMonth": "+{rate} días/mes el día {día}",
-    "accruedToDate": "Acumulado hasta la fecha: {acumulado} días",
-    "remainingBalance": "Saldo disponible: {saldo} días",
+    "accrualOverviewSubtitle": "Acumula +{rate} día(s) el {day} de cada mes • {accrued} días acumulados a partir de {month}",
+    "accrualRatePerMonth": "+{rate} días/mes el día {day}",
+    "accruedToDate": "Acumulado a la fecha: {accrued} días",
+    "remainingBalance": "Saldo disponible: {balance} días",
     "annualProjected": "Anual proyectado: {total} días"
   },
   "search": {
@@ -295,7 +295,7 @@
     "newRoomCode": "Nuevo código de habitación",
     "msgRoomCodeInvalid": "El código de habitación debe tener entre 3 y 20 caracteres alfanuméricos o guiones.",
     "msgRoomCodeInUse": "Otro equipo ya está utilizando el código de sala '{code}'.",
-    "msgRoomCodeUpdated": "¡El código de habitación se actualizó correctamente a '{código}'!",
+    "msgRoomCodeUpdated": "¡El código de habitación se actualizó correctamente a '{code}'!",
     "removeMember": "Eliminar miembro",
     "removeMemberTitle": "Eliminar miembro",
     "confirmRemove": "Eliminar miembro",
@@ -345,7 +345,12 @@
     "standard": "Estándar",
     "labelPro": "Pro",
     "coAdmin": "Co-Admin",
-    "msgRoleUpdated": "Rol de usuario actualizado a {role}."
+    "msgRoleUpdated": "Rol de usuario actualizado a {role}.",
+    "emailSyncsOnNextLogin": "(El correo electrónico se sincroniza en el siguiente inicio de sesión: {id})",
+    "noName": "Sin nombre",
+    "confirmDeleteUserData": "¿Está seguro de que desea eliminar permanentemente al usuario \"{label}\" y todos sus datos almacenados? Esta acción no se puede deshacer.",
+    "msgUserDeletedSuccess": "Usuario y datos eliminados permanentemente para {label}",
+    "msgUserDeletedFailed": "No se pudieron eliminar los datos del usuario: {error}"
   },
   "admin": {
     "dashboard": "Panel Admin",

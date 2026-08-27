@@ -208,7 +208,7 @@
     "accrualBadge": "Auto Akruan",
     "accrualTooltip": "Terakru {rate}d/month on day {day} ({accrued}d accrued of {total}d total)",
     "accrualOverviewHeader": "Ringkasan Akruan Bulanan",
-    "accrualOverviewSubtitle": "Hari terakru +{kadar} pada {hari} setiap bulan • {akru} hari terakru pada {bulan}",
+    "accrualOverviewSubtitle": "Terakru +{rate} hari pada {day} setiap bulan • {accrued} hari terakru pada {month}",
     "accrualRatePerMonth": "+{rate} hari / bulan pada hari {day}",
     "accruedToDate": "Terakru hingga Tarikh: {accrued} hari",
     "remainingBalance": "Baki Tersedia: {balance} hari",
@@ -345,7 +345,12 @@
     "standard": "Standard",
     "labelPro": "Pro",
     "coAdmin": "Pentadbir Bersama",
-    "msgRoleUpdated": "Peranan pengguna dikemas kini kepada {role}."
+    "msgRoleUpdated": "Peranan pengguna dikemas kini kepada {role}.",
+    "emailSyncsOnNextLogin": "(E-mel disegerakkan pada log masuk seterusnya - {id})",
+    "noName": "Tiada Nama",
+    "confirmDeleteUserData": "Adakah anda pasti mahu memadamkan pengguna \"{label}\" secara kekal dan semua data mereka yang disimpan? Tindakan ini tidak boleh dibuat asal.",
+    "msgUserDeletedSuccess": "Pengguna dan data dipadamkan secara kekal untuk {label}",
+    "msgUserDeletedFailed": "Gagal memadamkan data pengguna: {error}"
   },
   "admin": {
     "dashboard": "Dashboard Admin",

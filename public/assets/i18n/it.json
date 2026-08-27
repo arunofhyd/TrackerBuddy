@@ -208,11 +208,11 @@
     "accrualBadge": "Accumulo automatico",
     "accrualTooltip": "Matura {rate}d/mese il giorno {day} ({accrued}d maturato su {total}d total)",
     "accrualOverviewHeader": "Riepilogo della competenza mensile",
-    "accrualOverviewSubtitle": "Matura +{rate} giorno/i il {giorno} di ogni mese • {maturato} giorni maturati a partire dal {mese}",
-    "accrualRatePerMonth": "+{tariffa} giorni/mese il giorno {day}",
+    "accrualOverviewSubtitle": "Matura +{rate} giorno/i al {day} di ogni mese • {accrued} giorni maturati a partire dal {month}",
+    "accrualRatePerMonth": "+{rate} giorni / mese il giorno {day}",
     "accruedToDate": "Maturato fino alla data: {accrued} giorni",
-    "remainingBalance": "Saldo disponibile: {saldo} giorni",
-    "annualProjected": "Proiezione annuale: {totale} giorni"
+    "remainingBalance": "Saldo disponibile: {balance} giorni",
+    "annualProjected": "Proiezione annuale: {total} giorni"
   },
   "search": {
     "placeholder": "Cerca...",
@@ -301,7 +301,7 @@
     "confirmRemove": "Rimuovi membro",
     "confirmRemoveMessage": "Stai per rimuovere <strong>{name}</strong> dal team. Questa azione non può essere annullata.",
     "msgRemoveSuccess": "Membro rimosso con successo.",
-    "msgRemoveFailed": "Impossibile rimuovere il membro: {errore}",
+    "msgRemoveFailed": "Impossibile rimuovere il membro: {error}",
     "msgAdminCannotLeave": "In qualità di amministratore del team, elimina il team per andartene.",
     "msgOnlyAdminCanDelete": "Solo l'amministratore del team ha l'autorizzazione per eliminare il team.",
     "msgOnlyAdminCanRemove": "Solo l'amministratore del team ha l'autorizzazione per rimuovere i membri.",
@@ -345,7 +345,12 @@
     "standard": "Standard",
     "labelPro": "Pro",
     "coAdmin": "Co-Admin",
-    "msgRoleUpdated": "Ruolo utente aggiornato a {role}."
+    "msgRoleUpdated": "Ruolo utente aggiornato a {role}.",
+    "emailSyncsOnNextLogin": "(L'e-mail si sincronizza al prossimo accesso - {id})",
+    "noName": "Nessun nome",
+    "confirmDeleteUserData": "Sei sicuro di voler eliminare definitivamente l'utente \"{label}\" e tutti i suoi dati memorizzati? Questa azione non può essere annullata.",
+    "msgUserDeletedSuccess": "Utente e dati eliminati definitivamente per {label}",
+    "msgUserDeletedFailed": "Impossibile eliminare i dati utente: {error}"
   },
   "admin": {
     "dashboard": "Admin",

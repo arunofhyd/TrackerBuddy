@@ -204,7 +204,7 @@
     "startingBalance": "Startguthaben (1. Januar)",
     "monthlyAccrualRate": "Monatliche Abgrenzung (Tage/Monat)",
     "accrualDayOfMonth": "Abgrenzungstag des Monats",
-    "projectedAnnualTotal": "Voraussichtliche Jahressumme: {Tage} Tage",
+    "projectedAnnualTotal": "Projected annual total: {days} days",
     "accrualBadge": "Automatische Abgrenzung",
     "accrualTooltip": "Sammelt {rate}d/Monat am Tag {day} an ({accrued}d angesammelt von {total}d total)",
     "accrualOverviewHeader": "Monatliche Rückstellungsübersicht",
@@ -301,7 +301,7 @@
     "confirmRemove": "Mitglied entfernen",
     "confirmRemoveMessage": "Sie sind dabei, <strong>{name}</strong> aus dem Team zu entfernen. Diese Aktion kann nicht rückgängig gemacht werden.",
     "msgRemoveSuccess": "Mitglied erfolgreich entfernt.",
-    "msgRemoveFailed": "Mitglied konnte nicht entfernt werden: {Fehler}",
+    "msgRemoveFailed": "Mitglied konnte nicht entfernt werden: {error}",
     "msgAdminCannotLeave": "Als Teamadministrator löschen Sie bitte das Team, um es zu verlassen.",
     "msgOnlyAdminCanDelete": "Nur der Teamadministrator hat die Berechtigung, das Team zu löschen.",
     "msgOnlyAdminCanRemove": "Nur der Teamadministrator hat die Berechtigung, Mitglieder zu entfernen.",
@@ -344,7 +344,12 @@
     "upgrade": "Upgrade auf Pro",
     "standard": "Standard",
     "labelPro": "Pro",
-    "coAdmin": "Co-Admin"
+    "coAdmin": "Co-Admin",
+    "emailSyncsOnNextLogin": "(E-Mail-Synchronisierung beim nächsten Login – {id})",
+    "noName": "Kein Name",
+    "confirmDeleteUserData": "Sind Sie sicher, dass Sie den Benutzer „{label}“ und alle darin gespeicherten Daten dauerhaft löschen möchten? Diese Aktion kann nicht rückgängig gemacht werden.",
+    "msgUserDeletedSuccess": "Benutzer und Daten für {label} wurden endgültig gelöscht.",
+    "msgUserDeletedFailed": "Benutzerdaten konnten nicht gelöscht werden: {error}"
   },
   "admin": {
     "dashboard": "Admin-Dashboard",

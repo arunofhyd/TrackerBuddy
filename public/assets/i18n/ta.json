@@ -206,9 +206,9 @@
     "accrualDayOfMonth": "மாதத்தின் திரட்டல் நாள்",
     "projectedAnnualTotal": "திட்டமிடப்பட்ட ஆண்டு மொத்தம்: {days} நாட்கள்",
     "accrualBadge": "தானாக திரட்டுதல்",
-    "accrualTooltip": "{rate}d/month நாளில் {day} (மொத்தம்}d இல் {accrued}d திரட்டப்பட்டது)",
+    "accrualTooltip": "{rate}d/மாதம் நாள் {day} ({accrued}d மொத்தம் {total}d இல்)",
     "accrualOverviewHeader": "மாதாந்திர திரட்டல் சுருக்கம்",
-    "accrualOverviewSubtitle": "ஒவ்வொரு மாதத்தின் {day} அன்று +{rate} நாட்கள்",
+    "accrualOverviewSubtitle": "ஒவ்வொரு மாதத்தின் {day} அன்று +{rate} நாள்(கள்) பெறுகிறது • {accrued} நாட்கள் {month} வரை திரட்டப்பட்டது",
     "accrualRatePerMonth": "நாள் {day} அன்று +{rate} நாட்கள் / மாதம்",
     "accruedToDate": "தேதி வரை திரட்டப்பட்டது: {accrued} நாட்கள்",
     "remainingBalance": "இருப்பு: {balance} நாட்கள்",
@@ -344,7 +344,12 @@
     "upgrade": "Pro-க்கு மேம்படுத்தவும்",
     "standard": "வழக்கமான",
     "labelPro": "ப்ரோ",
-    "coAdmin": "துணை நிர்வாகி"
+    "coAdmin": "துணை நிர்வாகி",
+    "emailSyncsOnNextLogin": "(அடுத்த உள்நுழைவில் மின்னஞ்சல் ஒத்திசைவு - {id})",
+    "noName": "பெயர் இல்லை",
+    "confirmDeleteUserData": "\"{label}\" பயனரையும் அவர் சேமித்த எல்லாத் தரவையும் நிரந்தரமாக நீக்க விரும்புகிறீர்களா? இந்தச் செயலைச் செயல்தவிர்க்க முடியாது.",
+    "msgUserDeletedSuccess": "நிரந்தரமாக நீக்கப்பட்ட பயனர் மற்றும் தரவு {label}",
+    "msgUserDeletedFailed": "பயனர் தரவை நீக்க முடியவில்லை: {error}"
   },
   "admin": {
     "dashboard": "நிர்வாக டாஷ்போர்டு",

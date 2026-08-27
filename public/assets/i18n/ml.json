@@ -204,15 +204,15 @@
     "startingBalance": "ആരംഭ ബാലൻസ് (ജനുവരി 1)",
     "monthlyAccrualRate": "പ്രതിമാസ ശേഖരണം (ദിവസങ്ങൾ / മാസം)",
     "accrualDayOfMonth": "മാസത്തിലെ സമാഹരണ ദിവസം",
-    "projectedAnnualTotal": "പ്രൊജക്റ്റ് ചെയ്ത വാർഷിക ആകെത്തുക: {day} ദിവസം",
+    "projectedAnnualTotal": "പ്രൊജക്റ്റ് ചെയ്ത വാർഷിക ആകെത്തുക: {days} ദിവസം",
     "accrualBadge": "സ്വയമേവ ശേഖരിക്കൽ",
-    "accrualTooltip": "{rate}d/മാസം {day}-ന് സമാഹരിക്കുന്നു (ആകെ {മൊത്തം}d-ൻ്റെ {accrued}d സമാഹരിച്ചു)",
+    "accrualTooltip": "{rate}d/മാസം {day} ദിവസം സമാഹരിക്കുന്നു ({accrued}d മൊത്തം {total}d)",
     "accrualOverviewHeader": "പ്രതിമാസ സംഗ്രഹം",
     "accrualOverviewSubtitle": "ഓരോ മാസത്തെയും {day}-ന് +{rate} ദിവസം(കൾ) ശേഖരിക്കുന്നു • {month}-ലെ {accrued} ദിവസങ്ങൾ",
     "accrualRatePerMonth": "+{rate} ദിവസം / മാസം, ദിവസം {day}",
     "accruedToDate": "തീയതി വരെ സമാഹരിച്ചത്: {accrued} ദിവസം",
     "remainingBalance": "ലഭ്യമായ ബാലൻസ്: {balance} ദിവസം",
-    "annualProjected": "വാർഷിക പ്രൊജക്റ്റ്: {മൊത്തം} ദിവസം"
+    "annualProjected": "വാർഷിക പ്രൊജക്റ്റ്: {total} ദിവസം"
   },
   "search": {
     "placeholder": "തിരയുക...",
@@ -345,7 +345,12 @@
     "standard": "സാധാരണം",
     "labelPro": "പ്രോ",
     "coAdmin": "കോ-അഡ്മിൻ",
-    "msgRoleUpdated": "ഉപയോക്തൃ റോൾ {role} എന്നതിലേക്ക് അപ്ഡേറ്റ് ചെയ്തു."
+    "msgRoleUpdated": "ഉപയോക്തൃ റോൾ {role} എന്നതിലേക്ക് അപ്ഡേറ്റ് ചെയ്തു.",
+    "emailSyncsOnNextLogin": "(അടുത്ത ലോഗിൻ ചെയ്യുമ്പോൾ ഇമെയിൽ സമന്വയിപ്പിക്കുന്നു - {id})",
+    "noName": "പേരില്ല",
+    "confirmDeleteUserData": "\"{label}\" എന്ന ഉപയോക്താവിനെയും അവരുടെ സംഭരിച്ചിരിക്കുന്ന എല്ലാ ഡാറ്റയെയും ശാശ്വതമായി ഇല്ലാതാക്കണമെന്ന് തീർച്ചയാണോ? ഈ പ്രവർത്തനം പഴയപടിയാക്കാനാകില്ല.",
+    "msgUserDeletedSuccess": "{label} എന്നതിനായുള്ള ഉപയോക്താവും ഡാറ്റയും ശാശ്വതമായി ഇല്ലാതാക്കി",
+    "msgUserDeletedFailed": "ഉപയോക്തൃ ഡാറ്റ ഇല്ലാതാക്കുന്നതിൽ പരാജയപ്പെട്ടു: {error}"
   },
   "admin": {
     "dashboard": "അഡ്മിൻ ഡാഷ്ബോർഡ്",

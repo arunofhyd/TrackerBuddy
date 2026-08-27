@@ -206,11 +206,11 @@
     "accrualDayOfMonth": "Ngày tích lũy trong tháng",
     "projectedAnnualTotal": "Tổng số dự kiến ​​hàng năm: {days} ngày",
     "accrualBadge": "Tự động tích lũy",
-    "accrualTooltip": "Tích lũy {rate}d/tháng vào ngày {day} ({acrued}d tích lũy trong tổng số {total}d)",
+    "accrualTooltip": "Tích lũy {rate}d/tháng vào ngày {day} ({accrued}d tích lũy trong tổng số {total}d)",
     "accrualOverviewHeader": "Tóm tắt tích lũy hàng tháng",
-    "accrualOverviewSubtitle": "Tích lũy +{rate} ngày vào {ngày} mỗi tháng • Tích lũy {tỷ lệ} ngày kể từ {tháng}",
+    "accrualOverviewSubtitle": "Tích lũy +{rate} ngày vào {day} của mỗi tháng • {accrued} ngày tích lũy kể từ {month}",
     "accrualRatePerMonth": "+{rate} ngày/tháng vào ngày {day}",
-    "accruedToDate": "Tích lũy đến ngày: {acrued} ngày",
+    "accruedToDate": "Tích lũy đến ngày: {accrued} ngày",
     "remainingBalance": "Số dư khả dụng: {balance} ngày",
     "annualProjected": "Dự kiến ​​hàng năm: {total} ngày"
   },
@@ -299,7 +299,7 @@
     "removeMember": "Xóa thành viên",
     "removeMemberTitle": "Xóa thành viên",
     "confirmRemove": "Xóa thành viên",
-    "confirmRemoveMessage": "Bạn sắp xóa <strong>{name</strong> khỏi nhóm. Không thể hoàn tác hành động này.",
+    "confirmRemoveMessage": "Bạn sắp xóa <strong>{name}</strong> khỏi nhóm. Không thể hoàn tác hành động này.",
     "msgRemoveSuccess": "Đã xóa thành viên thành công.",
     "msgRemoveFailed": "Không xóa được thành viên: {error}",
     "msgAdminCannotLeave": "Với tư cách là quản trị viên nhóm, vui lòng xóa nhóm để rời đi.",
@@ -345,7 +345,12 @@
     "standard": "Thường",
     "labelPro": "Pro",
     "coAdmin": "Co-Admin",
-    "msgRoleUpdated": "Vai trò của người dùng đã được cập nhật thành {role}."
+    "msgRoleUpdated": "Vai trò của người dùng đã được cập nhật thành {role}.",
+    "emailSyncsOnNextLogin": "(Email đồng bộ hóa vào lần đăng nhập tiếp theo - {id})",
+    "noName": "Không Tên",
+    "confirmDeleteUserData": "Bạn có chắc chắn muốn xóa vĩnh viễn người dùng \"{label}\" và tất cả dữ liệu được lưu trữ của họ không? Không thể hoàn tác hành động này.",
+    "msgUserDeletedSuccess": "Đã xóa vĩnh viễn người dùng và dữ liệu cho {label}",
+    "msgUserDeletedFailed": "Không xóa được dữ liệu người dùng: {error}"
   },
   "admin": {
     "dashboard": "Trang Admin",

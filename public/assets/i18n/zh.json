@@ -301,7 +301,7 @@
     "confirmRemove": "删除会员",
     "confirmRemoveMessage": "您即将从团队中删除<strong>{name}</strong>。此操作无法撤消。",
     "msgRemoveSuccess": "会员删除成功。",
-    "msgRemoveFailed": "无法删除成员：{错误}",
+    "msgRemoveFailed": "无法删除成员：{error}",
     "msgAdminCannotLeave": "作为团队管理员，请删除要离开的团队。",
     "msgOnlyAdminCanDelete": "只有团队管理员有权限删除团队。",
     "msgOnlyAdminCanRemove": "只有团队管理员有权删除成员。",
@@ -345,7 +345,12 @@
     "standard": "标准版",
     "labelPro": "Pro",
     "coAdmin": "副管",
-    "msgRoleUpdated": "用户角色已更新为 {role}。"
+    "msgRoleUpdated": "用户角色已更新为 {role}。",
+    "emailSyncsOnNextLogin": "（下次登录时同步电子邮件 - {id}）",
+    "noName": "未命名",
+    "confirmDeleteUserData": "您确定要永久删除用户“{label}”及其所有存储的数据吗？此操作无法撤消。",
+    "msgUserDeletedSuccess": "已永久删除 {label} 的用户和数据",
+    "msgUserDeletedFailed": "删除用户数据失败：{error}"
   },
   "admin": {
     "dashboard": "管理后台",
