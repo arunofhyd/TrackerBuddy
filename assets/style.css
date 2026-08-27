@@ -447,7 +447,9 @@ body.dark .stat-card-info p {
         body.dark #today-btn-day:hover { background-color: #4b5563; }
         #month-view-controls { border-radius: 9999px; clip-path: inset(0 round 9999px); isolation: isolate; }
         #leave-pills-container { border-radius: 9999px; }
+        #daily-note-input { border-radius: 9999px; }
         body.dark #month-view-controls { background-color: #111827; border-color: #4b5563; }
+        body.dark #daily-note-input { background-color: #111827; border-color: #4b5563; color: #f9fafb; }
         body.dark .calendar-day-cell.current-month { background-color: #1f2937; border-color: #374151; }
         body.dark .calendar-day-cell.other-month { background-color: #111827; border-color: #1f2937; }
         body.dark .calendar-day-cell:hover { background-color: #374151; }
