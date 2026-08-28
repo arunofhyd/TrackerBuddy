@@ -77,13 +77,16 @@
             flex: 1 0 auto;
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: flex-start;
             width: 100%;
         }
         /* --- Initial Load & View Transitions --- */
         #content-wrapper, #main-footer { opacity: 0; transition: opacity 0.5s ease-in-out; }
         .view-container {
             transition: opacity 0.3s ease-in-out;
+            margin-bottom: auto;
+        }
+        #welcome-view, #login-view, #loading-view {
             margin-top: auto;
             margin-bottom: auto;
         }
