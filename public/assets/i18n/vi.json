@@ -346,7 +346,7 @@
     "labelPro": "Pro",
     "coAdmin": "Co-Admin",
     "msgRoleUpdated": "Vai trò của người dùng đã được cập nhật thành {role}.",
-    "emailSyncsOnNextLogin": "(Email đồng bộ hóa vào lần đăng nhập tiếp theo - {id})",
+    "emailSyncsOnNextLogin": "(Email đồng bộ hóa vào lần đăng nhập tiếp theo)",
     "noName": "Không Tên",
     "confirmDeleteUserData": "Bạn có chắc chắn muốn xóa vĩnh viễn người dùng \"{label}\" và tất cả dữ liệu được lưu trữ của họ không? Không thể hoàn tác hành động này.",
     "msgUserDeletedSuccess": "Đã xóa vĩnh viễn người dùng và dữ liệu cho {label}",

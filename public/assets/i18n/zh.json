@@ -346,7 +346,7 @@
     "labelPro": "Pro",
     "coAdmin": "副管",
     "msgRoleUpdated": "用户角色已更新为 {role}。",
-    "emailSyncsOnNextLogin": "（下次登录时同步电子邮件 - {id}）",
+    "emailSyncsOnNextLogin": "（下次登录时同步电子邮件）",
     "noName": "未命名",
     "confirmDeleteUserData": "您确定要永久删除用户“{label}”及其所有存储的数据吗？此操作无法撤消。",
     "msgUserDeletedSuccess": "已永久删除 {label} 的用户和数据",

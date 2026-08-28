@@ -346,7 +346,7 @@
     "labelPro": "Pro",
     "coAdmin": "Co-Admin",
     "msgRoleUpdated": "Rol de usuario actualizado a {role}.",
-    "emailSyncsOnNextLogin": "(El correo electrónico se sincroniza en el siguiente inicio de sesión: {id})",
+    "emailSyncsOnNextLogin": "(El correo electrónico se sincroniza en el siguiente inicio de sesión)",
     "noName": "Sin nombre",
     "confirmDeleteUserData": "¿Está seguro de que desea eliminar permanentemente al usuario \"{label}\" y todos sus datos almacenados? Esta acción no se puede deshacer.",
     "msgUserDeletedSuccess": "Usuario y datos eliminados permanentemente para {label}",

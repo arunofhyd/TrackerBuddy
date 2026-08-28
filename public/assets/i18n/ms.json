@@ -346,7 +346,7 @@
     "labelPro": "Pro",
     "coAdmin": "Pentadbir Bersama",
     "msgRoleUpdated": "Peranan pengguna dikemas kini kepada {role}.",
-    "emailSyncsOnNextLogin": "(E-mel disegerakkan pada log masuk seterusnya - {id})",
+    "emailSyncsOnNextLogin": "(E-mel disegerakkan pada log masuk seterusnya)",
     "noName": "Tiada Nama",
     "confirmDeleteUserData": "Adakah anda pasti mahu memadamkan pengguna \"{label}\" secara kekal dan semua data mereka yang disimpan? Tindakan ini tidak boleh dibuat asal.",
     "msgUserDeletedSuccess": "Pengguna dan data dipadamkan secara kekal untuk {label}",

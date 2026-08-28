@@ -345,7 +345,7 @@
     "standard": "標準",
     "labelPro": "Pro",
     "coAdmin": "共同管理者",
-    "emailSyncsOnNextLogin": "(次回ログイン時にメールが同期されます - {id})",
+    "emailSyncsOnNextLogin": "(次回ログイン時にメールが同期されます)",
     "noName": "名前なし",
     "confirmDeleteUserData": "ユーザー「{label}」と保存されているすべてのデータを完全に削除してもよろしいですか?この操作は元に戻すことができません。",
     "msgUserDeletedSuccess": "{label} のユーザーとデータは完全に削除されました",

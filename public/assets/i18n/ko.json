@@ -345,7 +345,7 @@
     "standard": "표준",
     "labelPro": "프로",
     "coAdmin": "공동 관리자",
-    "emailSyncsOnNextLogin": "(다음 로그인 시 이메일이 동기화됩니다 - {id})",
+    "emailSyncsOnNextLogin": "(다음 로그인 시 이메일이 동기화됩니다)",
     "noName": "이름 없음",
     "confirmDeleteUserData": "사용자 \"{label}\"과(와) 저장된 모든 데이터를 영구적으로 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.",
     "msgUserDeletedSuccess": "{label}의 사용자 및 데이터가 영구적으로 삭제되었습니다.",

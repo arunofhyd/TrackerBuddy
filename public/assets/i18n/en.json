@@ -340,7 +340,7 @@
     "standard": "Standard",
     "labelPro": "Pro",
     "coAdmin": "Co-Admin",
-    "emailSyncsOnNextLogin": "(Email syncs on next login - {id})",
+    "emailSyncsOnNextLogin": "(Email syncs on next login)",
     "noName": "No Name",
     "confirmDeleteUserData": "Are you sure you want to permanently delete user \"{label}\" and all their stored data? This action cannot be undone.",
     "msgUserDeletedSuccess": "Permanently deleted user and data for {label}",

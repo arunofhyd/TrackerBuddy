@@ -345,7 +345,7 @@
     "standard": "Standard",
     "labelPro": "Pro",
     "coAdmin": "Co-Admin",
-    "emailSyncsOnNextLogin": "(L'e-mail se synchronise lors de la prochaine connexion - {id})",
+    "emailSyncsOnNextLogin": "(L'e-mail se synchronise lors de la prochaine connexion)",
     "noName": "Sans nom",
     "confirmDeleteUserData": "Êtes-vous sûr de vouloir supprimer définitivement l'utilisateur \"{label}\" et toutes ses données stockées ? Cette action ne peut pas être annulée.",
     "msgUserDeletedSuccess": "Utilisateur et données définitivement supprimés pour {label}",

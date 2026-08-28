@@ -474,14 +474,29 @@ async function handleUserLogin(user) {
 
     switchView(DOM.loadingView, DOM.loginView);
 
-    // Update lastSeen, createdAt, and auto-sync email and name to Firestore
+    // Update lastSeen, and sync email/name/creationTime without overwriting original createdAt
     try {
-        await setDoc(doc(db, COLLECTIONS.USERS, user.uid), {
+        const userDocRef = doc(db, COLLECTIONS.USERS, user.uid);
+        const userDocSnap = await getDoc(userDocRef);
+        const existingData = userDocSnap.exists() ? userDocSnap.data() : null;
+
+        const userDataToSync = {
             email: user.email,
             displayName: user.displayName || (user.email ? user.email.split('@')[0] : 'User'),
-            lastSeen: serverTimestamp(),
-            createdAt: serverTimestamp()
-        }, { merge: true });
+            lastSeen: serverTimestamp()
+        };
+
+        // Sync real account creation time from Firebase Auth metadata
+        if (user.metadata?.creationTime) {
+            userDataToSync.creationTime = new Date(user.metadata.creationTime).toISOString();
+            if (!existingData?.createdAt) {
+                userDataToSync.createdAt = new Date(user.metadata.creationTime);
+            }
+        } else if (!existingData?.createdAt) {
+            userDataToSync.createdAt = serverTimestamp();
+        }
+
+        await setDoc(userDocRef, userDataToSync, { merge: true });
     } catch (e) {
         // Silent fail or log if needed
     }
@@ -1616,6 +1631,7 @@ async function saveDataToFirestore(data, partialUpdate = null) {
 
     if (partialUpdate) {
         try {
+            partialUpdate.lastSeen = serverTimestamp();
             await updateDoc(doc(db, COLLECTIONS.USERS, state.userId), partialUpdate);
             return;
         } catch (e) {
@@ -1623,7 +1639,8 @@ async function saveDataToFirestore(data, partialUpdate = null) {
             Logger.warn("Partial update failed, falling back to full merge:", e);
         }
     }
-    await setDoc(doc(db, COLLECTIONS.USERS, state.userId), data, { merge: true });
+    const fullData = data ? { ...data, lastSeen: serverTimestamp() } : { lastSeen: serverTimestamp() };
+    await setDoc(doc(db, COLLECTIONS.USERS, state.userId), fullData, { merge: true });
 }
 
 function loadOfflineData() {
@@ -6807,7 +6824,7 @@ async function refreshAdminUserList(reset = true) {
         usersSnap.forEach(docSnap => {
             const data = docSnap.data();
             const rawEmail = data.email || data.userEmail || (docSnap.id.includes('@') ? docSnap.id : null);
-            const userEmail = rawEmail || i18n.t('pro.emailSyncsOnNextLogin', { id: docSnap.id });
+            const userEmail = rawEmail || i18n.t('pro.emailSyncsOnNextLogin');
             const userDisplayName = data.displayName || data.name || (rawEmail ? rawEmail.split('@')[0] : docSnap.id);
 
             users.push({
@@ -6815,14 +6832,14 @@ async function refreshAdminUserList(reset = true) {
                 email: userEmail,
                 displayName: userDisplayName,
                 photoURL: data.photoURL || null,
-                creationTime: safeDate(data.createdAt || data.creationTime || data.proSince || data.lastSeen),
-                lastSignInTime: safeDate(data.lastSeen || data.lastSignInTime || data.updatedAt),
+                creationTime: safeDate(data.creationTime || data.createdAt || data.proSince),
+                lastSignInTime: safeDate(data.lastSeen || data.lastUpdated || data.updatedAt || data.lastSignInTime),
                 role: data.role || USER_ROLES.STANDARD,
                 isPro: data.isPro || false,
                 teamId: data.teamId || null,
                 proSince: safeDate(data.proSince),
                 proExpiry: safeDate(data.proExpiry),
-                lastSeen: safeDate(data.lastSeen),
+                lastSeen: safeDate(data.lastSeen || data.lastUpdated || data.updatedAt || data.lastSignInTime),
                 status: 'active'
             });
         });

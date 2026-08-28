@@ -345,7 +345,7 @@
     "standard": "Standard",
     "labelPro": "Pro",
     "coAdmin": "Co-Admin",
-    "emailSyncsOnNextLogin": "(E-Mail-Synchronisierung beim nächsten Login – {id})",
+    "emailSyncsOnNextLogin": "(E-Mail-Synchronisierung beim nächsten Login)",
     "noName": "Kein Name",
     "confirmDeleteUserData": "Sind Sie sicher, dass Sie den Benutzer „{label}“ und alle darin gespeicherten Daten dauerhaft löschen möchten? Diese Aktion kann nicht rückgängig gemacht werden.",
     "msgUserDeletedSuccess": "Benutzer und Daten für {label} wurden endgültig gelöscht.",

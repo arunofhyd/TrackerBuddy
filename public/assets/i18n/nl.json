@@ -345,7 +345,7 @@
     "standard": "Standaard",
     "labelPro": "Pro",
     "coAdmin": "Co-Beheerder",
-    "emailSyncsOnNextLogin": "(E-mail wordt gesynchroniseerd bij volgende aanmelding - {id})",
+    "emailSyncsOnNextLogin": "(E-mail wordt gesynchroniseerd bij volgende aanmelding)",
     "noName": "Geen naam",
     "confirmDeleteUserData": "Weet u zeker dat u gebruiker \"{label}\" en al zijn opgeslagen gegevens permanent wilt verwijderen? Deze actie kan niet ongedaan worden gemaakt.",
     "msgUserDeletedSuccess": "Permanent verwijderde gebruiker en gegevens voor {label}",

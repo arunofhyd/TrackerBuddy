@@ -345,7 +345,7 @@
     "standard": "Standard",
     "labelPro": "Pro",
     "coAdmin": "Współadministrator",
-    "emailSyncsOnNextLogin": "(E-mail synchronizuje się przy następnym logowaniu - {id})",
+    "emailSyncsOnNextLogin": "(E-mail synchronizuje się przy następnym logowaniu)",
     "noName": "Brak imienia",
     "confirmDeleteUserData": "Czy na pewno chcesz trwale usunąć użytkownika „{label}” i wszystkie zapisane na nim dane? Tej akcji nie można cofnąć.",
     "msgUserDeletedSuccess": "Trwale usunięty użytkownik i dane dla {label}",
