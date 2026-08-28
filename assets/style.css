@@ -254,11 +254,15 @@
         .activity-text-editable, .time-editable {
             min-height: 28px;
             outline: none;
-            padding: 3px 6px;
-            border-radius: 6px;
+            padding: 3px 8px;
+            border-radius: 4px;
             cursor: text;
             border-bottom: none;
             transition: background-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .time-editable {
+            display: inline-block;
+            white-space: nowrap;
         }
         .activity-text-editable:hover, .time-editable:hover {
             background-color: rgba(0, 0, 0, 0.04);
