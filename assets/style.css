@@ -86,7 +86,11 @@
             transition: opacity 0.3s ease-in-out;
             margin-bottom: auto;
         }
-        #welcome-view, #login-view, #loading-view {
+        #app-view {
+            margin-top: clamp(1rem, 3.5vh, 2.5rem);
+            margin-bottom: auto;
+        }
+        #tog-view, #welcome-view, #login-view, #loading-view {
             margin-top: auto;
             margin-bottom: auto;
         }
@@ -439,6 +443,7 @@ body.dark .stat-card-info p {
         /* --- Mobile Responsive --- */
         @media (max-width: 767px) {
             .main-container { padding: 0.75rem; }
+            #app-view { margin-top: 0.5rem; }
             #calendar-view { gap: 0.15rem; }
             .day-number { font-size: 0.75em; margin-bottom: 1px; }
             .activity-indicator { width: 5px; height: 5px; margin-top: 1px; }
