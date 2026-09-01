@@ -1470,7 +1470,7 @@ async function saveData(action) {
     const isNewDay = !hasPersistedActivities && !dayDataCopy._userCleared;
     let populatedDefaultSlots = false;
 
-    if (isNewDay && (action.type === ACTION_TYPES.ADD_SLOT || action.type === ACTION_TYPES.UPDATE_ACTIVITY_TEXT)) {
+    if (isNewDay && (action.type === ACTION_TYPES.ADD_SLOT || action.type === ACTION_TYPES.UPDATE_ACTIVITY_TEXT || action.type === ACTION_TYPES.UPDATE_TIME)) {
         if (state.selectedDate.getDay() !== 0) {
             const startH = state.defaultStartHour ?? 8;
             const endH = state.defaultEndHour ?? 18;
@@ -1769,7 +1769,11 @@ async function updateActivityOrder() {
     try {
         const timestamp = Date.now();
         state.lastUpdated = timestamp;
-        await persistData({ yearlyData: updatedYearlyData, leaveTypes: state.leaveTypes, lastUpdated: timestamp });
+        const partialUpdate = {
+            [`yearlyData.${year}.activities.${dateKey}`]: newDayData,
+            lastUpdated: timestamp
+        };
+        await persistData({ yearlyData: updatedYearlyData, leaveTypes: state.leaveTypes, lastUpdated: timestamp }, partialUpdate);
         showMessage(i18n.t("messages.activitiesReordered"), 'success');
     } catch (error) {
         Logger.error("Failed to reorder activities:", error);
@@ -1830,14 +1834,23 @@ async function deleteActivity(dateKey, timeKey) {
         // Persist the changes
         if (state.isOnlineMode && state.userId) {
             const userDocRef = doc(db, COLLECTIONS.USERS, state.userId);
-            const fieldPathToDelete = `yearlyData.${year}.activities.${dateKey}.${timeKey}`;
-            const updates = {
-                [fieldPathToDelete]: deleteField(),
-                lastUpdated: timestamp
-            };
+            let updates;
+            if (!hasStored) {
+                // Since this day had unpersisted default slots, write the entire day object to Firestore
+                updates = {
+                    [`yearlyData.${year}.activities.${dateKey}`]: updatedYearlyData[year].activities[dateKey],
+                    lastUpdated: timestamp
+                };
+            } else {
+                const fieldPathToDelete = `yearlyData.${year}.activities.${dateKey}.${timeKey}`;
+                updates = {
+                    [fieldPathToDelete]: deleteField(),
+                    lastUpdated: timestamp
+                };
 
-            if (dayHasNoMoreActivities) {
-                updates[`yearlyData.${year}.activities.${dateKey}._userCleared`] = true;
+                if (dayHasNoMoreActivities) {
+                    updates[`yearlyData.${year}.activities.${dateKey}._userCleared`] = true;
+                }
             }
 
             await updateDoc(userDocRef, updates);
