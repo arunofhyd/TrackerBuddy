@@ -16,7 +16,7 @@ export const createInitialState = () => ({
     leaveTypes: [],
     isLoggingLeave: false,
     selectedLeaveTypeId: null,
-    leaveSelection: new Set(),
+    leaveSelection: new Map(),
     initialLeaveSelection: new Set(),
     isRangeMode: false,
     rangeStartDate: null,

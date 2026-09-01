@@ -712,7 +712,7 @@ function renderActionButtons() {
         // Dynamically show Delete button if ANY selected date contains an existing leave
         const currentActivities = state.currentYearData?.activities || {};
         let hasExistingLeave = false;
-        for (const dateKey of state.leaveSelection) {
+        for (const dateKey of state.leaveSelection.keys()) {
             if (currentActivities[dateKey]?.leave) {
                 hasExistingLeave = true;
                 break;
@@ -765,7 +765,7 @@ function renderCalendarComponent(props) {
         activities = {},
         leaveTypes = [],
         selectedDate = null,
-        leaveSelection = new Set(),
+        leaveSelection = new Map(),
         selectedLeaveTypeId = null,
         currentView = VIEW_MODES.MONTH
     } = props;
@@ -820,8 +820,11 @@ function renderCalendarComponent(props) {
         let styleAttr = '';
         if (selectedLeaveTypeId && leaveSelection.has(dateKey)) {
             classes.push('leave-selecting');
-            if (selectedColor) {
-                 styleAttr = `--selected-leave-color: ${selectedColor}; --selected-leave-bg: ${selectedColor}15;`;
+            const dayLeaveTypeId = (leaveSelection.get && leaveSelection.get(dateKey)) || selectedLeaveTypeId;
+            const dayLeaveType = leaveTypes.find(lt => lt.id === dayLeaveTypeId);
+            const dayColor = dayLeaveType ? dayLeaveType.color : selectedColor;
+            if (dayColor) {
+                 styleAttr = `--selected-leave-color: ${dayColor}; --selected-leave-bg: ${dayColor}15;`;
             }
         }
 
@@ -3502,11 +3505,15 @@ async function editLeaveDay(dateKey) {
     // Close the overview modal
     closeLeaveOverviewModal();
 
+    const year = new Date(dateKey + 'T00:00:00').getFullYear();
+    const existingLeave = state.yearlyData[year]?.activities?.[dateKey]?.leave;
+    const leaveTypeId = existingLeave?.typeId || null;
+
     // Set up the customization modal with just this one day
     setState({
-        leaveSelection: new Set([dateKey]),
+        leaveSelection: new Map([[dateKey, leaveTypeId]]),
         initialLeaveSelection: new Set([dateKey]),
-        selectedLeaveTypeId: null
+        selectedLeaveTypeId: leaveTypeId
     });
 
     // Open the customization modal
@@ -3661,7 +3668,7 @@ function openLeaveCustomizationModal() {
         return;
     }
     state.previousActiveElement = document.activeElement;
-    setState({ initialLeaveSelection: new Set(state.leaveSelection) });
+    setState({ initialLeaveSelection: new Set(state.leaveSelection.keys ? state.leaveSelection.keys() : state.leaveSelection) });
     DOM.customizeLeaveModal.classList.add('visible');
     renderLeaveCustomizationModal();
     // Focus first interactive element
@@ -3824,7 +3831,8 @@ function setupDayTypeToggle(toggleElement) {
 function renderLeaveCustomizationModal() {
     const list = DOM.leaveDaysList;
     list.innerHTML = '';
-    const sortedDates = Array.from(state.leaveSelection).sort();
+    const dateKeys = state.leaveSelection.keys ? Array.from(state.leaveSelection.keys()) : Array.from(state.leaveSelection);
+    const sortedDates = dateKeys.sort();
     const year = state.currentMonth.getFullYear();
     const visibleLeaveTypes = getVisibleLeaveTypesForYear(year);
 
@@ -3886,7 +3894,8 @@ function renderLeaveCustomizationModal() {
 
         const currentActivities = state.currentYearData.activities || {};
         const existingLeave = currentActivities[dateKey]?.leave;
-        const currentLeaveTypeId = existingLeave ? existingLeave.typeId : modalBulkTypeId;
+        const selectedTypeForDate = state.leaveSelection.get ? state.leaveSelection.get(dateKey) : null;
+        const currentLeaveTypeId = selectedTypeForDate || (existingLeave ? existingLeave.typeId : modalBulkTypeId);
         const currentDayType = existingLeave ? existingLeave.dayType : LEAVE_DAY_TYPES.FULL;
 
         item.innerHTML = `
@@ -4061,7 +4070,7 @@ async function saveLoggedLeaves() {
             state.previousActiveElement.focus();
             state.previousActiveElement = null;
         }
-        setState({ selectedLeaveTypeId: null, leaveSelection: new Set(), initialLeaveSelection: new Set() });
+        setState({ selectedLeaveTypeId: null, leaveSelection: new Map(), initialLeaveSelection: new Set() });
         // Removed legacy button logic
         updateView();
         setButtonLoadingState(button, false);
@@ -6063,7 +6072,7 @@ async function confirmTimeSlots() {
         if (!state.leaveSelection || state.leaveSelection.size === 0) return;
 
         state.pendingConfirmCallback = async () => {
-            const selectedDateKeys = Array.from(state.leaveSelection);
+            const selectedDateKeys = state.leaveSelection.keys ? Array.from(state.leaveSelection.keys()) : Array.from(state.leaveSelection);
             const currentYear = state.currentMonth.getFullYear();
             const updatedYearlyData = JSON.parse(JSON.stringify(state.yearlyData || {}));
             const timestamp = Date.now();
@@ -6084,7 +6093,7 @@ async function confirmTimeSlots() {
                 setState({
                     yearlyData: updatedYearlyData,
                     currentYearData: currentYearData,
-                    leaveSelection: new Set()
+                    leaveSelection: new Map()
                 });
 
                 try {
@@ -6195,7 +6204,7 @@ async function confirmTimeSlots() {
     });
 
     DOM.cancelSelectionBtn?.addEventListener('click', () => {
-        setState({ selectedLeaveTypeId: null, leaveSelection: new Set() });
+        setState({ selectedLeaveTypeId: null, leaveSelection: new Map() });
         renderLeavePills();
         renderCalendar();
         renderActionButtons();
@@ -6214,10 +6223,10 @@ async function confirmTimeSlots() {
         const leaveTypeId = pill.dataset.id;
         if (state.selectedLeaveTypeId === leaveTypeId) {
             // Deselect/Cancel
-            setState({ selectedLeaveTypeId: null, leaveSelection: new Set() });
+            setState({ selectedLeaveTypeId: null, leaveSelection: new Map() });
         } else {
-            // Select new type and start fresh
-            setState({ selectedLeaveTypeId: leaveTypeId, leaveSelection: new Set() });
+            // Switch to new leave type while preserving already selected days with their types
+            setState({ selectedLeaveTypeId: leaveTypeId });
         }
         updateView();
     });
@@ -6312,8 +6321,11 @@ async function confirmTimeSlots() {
         const dateKey = state.contextMenuDate;
         hideContextMenu();
         if (dateKey) {
+            const year = new Date(dateKey + 'T00:00:00').getFullYear();
+            const leaveData = state.yearlyData[year]?.activities?.[dateKey]?.leave;
+            const typeId = leaveData?.typeId || null;
             // Enter edit mode directly into modal
-            setState({ leaveSelection: new Set([dateKey]) });
+            setState({ leaveSelection: new Map([[dateKey, typeId]]) });
             openLeaveCustomizationModal();
         }
     });
@@ -6329,7 +6341,7 @@ async function confirmTimeSlots() {
                 // Extract the leave type ID so we can enter selection mode for that specific type
                 setState({
                     selectedLeaveTypeId: leaveData.typeId,
-                    leaveSelection: new Set([dateKey])
+                    leaveSelection: new Map([[dateKey, leaveData.typeId]])
                 });
                 updateView();
             } else {
@@ -6338,7 +6350,7 @@ async function confirmTimeSlots() {
                 if (visibleLeaveTypes.length > 0) {
                     setState({
                         selectedLeaveTypeId: visibleLeaveTypes[0].id,
-                        leaveSelection: new Set([dateKey])
+                        leaveSelection: new Map([[dateKey, visibleLeaveTypes[0].id]])
                     });
                     updateView();
                 }
@@ -6369,9 +6381,21 @@ async function confirmTimeSlots() {
         if (state.selectedLeaveTypeId) {
             // Toggle selection
             if (state.leaveSelection.has(dateKey)) {
-                state.leaveSelection.delete(dateKey);
+                const currentTypeForDate = state.leaveSelection.get ? state.leaveSelection.get(dateKey) : state.selectedLeaveTypeId;
+                if (currentTypeForDate === state.selectedLeaveTypeId) {
+                    state.leaveSelection.delete(dateKey);
+                } else {
+                    // Update to the newly active leave type
+                    if (state.leaveSelection.set) {
+                        state.leaveSelection.set(dateKey, state.selectedLeaveTypeId);
+                    }
+                }
             } else {
-                state.leaveSelection.add(dateKey);
+                if (state.leaveSelection.set) {
+                    state.leaveSelection.set(dateKey, state.selectedLeaveTypeId);
+                } else {
+                    state.leaveSelection.add(dateKey);
+                }
             }
             // Haptic feedback
             triggerHapticFeedback('light');
