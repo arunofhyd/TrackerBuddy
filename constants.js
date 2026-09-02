@@ -50,7 +50,7 @@ export const COLOR_MAP = {
     '#22c55e': 'Green',
     '#14b8a6': 'Teal',
     '#06b6d4': 'Cyan',
-    '#3b82f6': 'Blue',
+    '#1d4ed8': 'Blue',
     '#8b5cf6': 'Violet',
     '#d946ef': 'Fuchsia',
     '#ec4899': 'Pink',
