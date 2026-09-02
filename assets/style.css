@@ -996,6 +996,12 @@ body.dark .role-badge.pending {
 }
 
 /* --- TOG Tracker Styles --- */
+@media (min-width: 1024px) {
+    #tog-view {
+        zoom: 1.15;
+    }
+}
+
 #tog-view .input-field { transition: all 0.2s; outline: none; background-color: transparent; }
 #tog-view .btn-outline { transition: all 0.2s; display: flex; align-items: center; gap: 0.5rem; }
 #tog-view .calendar-grid .icon-btn { padding: 2px; border-radius: 4px; transition: all 0.2s ease; cursor: pointer; opacity: 0.4; }
