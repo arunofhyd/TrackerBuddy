@@ -973,7 +973,7 @@ export function renderCalendar(preserveFocus = false) {
                 card.innerHTML = `
                     <div class="day-header flex items-center justify-between">
                         <span class="${dayText}">${currentLoopDate.getDate()}</span>
-                        ${showTopTotalBadge ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300 border border-blue-200/80 dark:border-blue-700/50 shadow-xs whitespace-nowrap font-mono" title="Total used: ${dailySum.toFixed(2)}">${dailySum.toFixed(2)} ${translatedTotalLabel}</span>` : ''}
+                        ${showTopTotalBadge ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-[#0071e3] text-white shadow-xs whitespace-nowrap font-mono" title="Total used: ${dailySum.toFixed(2)}">${dailySum.toFixed(2)} ${translatedTotalLabel}</span>` : ''}
                     </div>
                     <div class="day-body relative flex items-center">
                         <input type="number" step="0.1"
