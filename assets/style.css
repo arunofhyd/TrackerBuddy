@@ -1000,8 +1000,11 @@ body.dark .role-badge.pending {
 #tog-view .btn-outline { transition: all 0.2s; display: flex; align-items: center; gap: 0.5rem; }
 #tog-view .calendar-grid .icon-btn { padding: 2px; border-radius: 4px; transition: all 0.2s ease; cursor: pointer; opacity: 0.4; }
 #tog-view .calendar-grid .icon-btn:hover,
-#tog-view .calendar-grid .icon-btn:focus,
-#tog-view .calendar-grid .icon-btn:active { opacity: 1; }
+#tog-view .calendar-grid .icon-btn:focus { opacity: 1; }
+#tog-view .calendar-grid .icon-btn:active {
+    opacity: 1;
+    transform: translateY(-50%) scale(0.95);
+}
 
 /* Grid Layout */
 #tog-view .calendar-grid {

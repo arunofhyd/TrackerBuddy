@@ -652,10 +652,10 @@ function renderHeader(user) {
             DOM.menuAvatar.innerHTML = generateAvatarSVG('guest', 'G', 36);
         }
         if (DOM.userName) {
-            DOM.userName.innerText = i18n?.t ? (i18n.t('auth.guest') || 'Guest') : 'Guest';
+            DOM.userName.innerText = state.i18n?.t ? (state.i18n.t('auth.guest') || 'Guest') : 'Guest';
         }
         if (DOM.userEmail) {
-            DOM.userEmail.innerText = i18n?.t ? (i18n.t('auth.localGuestMode') || 'Local Guest Mode') : 'Local Guest Mode';
+            DOM.userEmail.innerText = state.i18n?.t ? (state.i18n.t('auth.localGuestMode') || 'Local Guest Mode') : 'Local Guest Mode';
         }
     }
 }
