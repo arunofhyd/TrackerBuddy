@@ -998,12 +998,19 @@ body.dark .role-badge.pending {
 /* --- TOG Tracker Styles --- */
 #tog-view .input-field { transition: all 0.2s; outline: none; background-color: transparent; }
 #tog-view .btn-outline { transition: all 0.2s; display: flex; align-items: center; gap: 0.5rem; }
-#tog-view .calendar-grid .icon-btn { padding: 2px; border-radius: 4px; transition: all 0.2s ease; cursor: pointer; opacity: 0.4; }
+#tog-view .calendar-grid .icon-btn {
+    padding: 2px;
+    border-radius: 4px;
+    transition: transform 0.15s ease-in-out, opacity 0.15s ease-in-out, background-color 0.15s ease, color 0.15s ease;
+    cursor: pointer;
+    opacity: 0.4;
+}
 #tog-view .calendar-grid .icon-btn:hover,
 #tog-view .calendar-grid .icon-btn:focus { opacity: 1; }
 #tog-view .calendar-grid .icon-btn:active {
     opacity: 1;
-    transform: translateY(-50%) scale(0.95);
+    transform: translateY(calc(-50% + 1.5px)) scale(0.88);
+    transition: transform 0.1s ease-in-out;
 }
 
 /* Grid Layout */
@@ -1182,8 +1189,12 @@ body.dark .tog-bonus-input { color: #eab308 !important; } /* text-yellow-500 */
     background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
 }
 
+#tog-view .scroll-container {
+    overflow-x: auto;
+    padding: 6px 8px 12px 8px;
+    margin: -6px -8px 0 -8px;
+}
 @media (max-width: 1024px) {
-    #tog-view .scroll-container { overflow-x: auto; padding-bottom: 10px; }
     #tog-view .calendar-grid { min-width: 900px; }
 }
 
