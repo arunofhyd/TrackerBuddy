@@ -788,7 +788,7 @@ function renderCalendarComponent(props) {
 
     const emptyCellsBefore = [];
     for (let i = 0; i < firstDayOfMonth.getDay(); i++) {
-        emptyCellsBefore.push(html`<div class="calendar-day-cell other-month"><div class="calendar-day-content"></div></div>`);
+        emptyCellsBefore.push(html`<div class="calendar-day-cell other-month" aria-hidden="true"><div class="calendar-day-content"></div></div>`);
     }
 
     const dayCells = [];
@@ -831,8 +831,24 @@ function renderCalendarComponent(props) {
         const isFullLeave = leaveData && leaveData.dayType === LEAVE_DAY_TYPES.FULL;
         const isSunday = date.getDay() === 0;
 
+        const formattedDateStr = date.toLocaleDateString(i18n?.currentLang || undefined, {
+            weekday: 'long',
+            month: 'long',
+            day: 'numeric'
+        });
+        let cellAriaLabel = formattedDateStr;
+        if (leaveData && leaveType) {
+            cellAriaLabel += `, ${leaveType.name} (${leaveData.dayType === LEAVE_DAY_TYPES.HALF ? (i18n.t('tracker.half') || 'Half day') : (i18n.t('tracker.full') || 'Full day')})`;
+        }
+        if (hasActivity) {
+            cellAriaLabel += `, ${i18n.t('tracker.activity') || 'has activities'}`;
+        }
+        if (noteText) {
+            cellAriaLabel += `, note: ${noteText}`;
+        }
+
         dayCells.push(html`
-            <div class="${classes.join(' ')}" data-date="${dateKey}" style="${styleAttr}">
+            <div class="${classes.join(' ')}" data-date="${dateKey}" style="${styleAttr}" role="button" tabindex="0" aria-label="${cellAriaLabel}">
                 ${leaveIndicator}
                 <div class="calendar-day-content">
                     <div class="day-number" style="${isFullLeave ? 'color: white' : (isSunday ? 'color: #ef4444' : '')}">${day}</div>
@@ -848,7 +864,7 @@ function renderCalendarComponent(props) {
     const remainingCells = 42 - totalCells;
     const emptyCellsAfter = [];
     for (let i = 0; i < remainingCells; i++) {
-        emptyCellsAfter.push(html`<div class="calendar-day-cell other-month"><div class="calendar-day-content"></div></div>`);
+        emptyCellsAfter.push(html`<div class="calendar-day-cell other-month" aria-hidden="true"><div class="calendar-day-content"></div></div>`);
     }
 
     return html`${header}${emptyCellsBefore}${dayCells}${emptyCellsAfter}`;
@@ -3487,11 +3503,11 @@ function renderLeaveOverviewList(leaveDates, leaveType) {
                     <button type="button" class="toggle-btn relative z-10 w-1/2 h-full text-center text-xs font-semibold ${leaveDate.dayType === 'half' ? 'active' : ''}" data-value="half" data-i18n="tracker.half">${i18n.t('tracker.half')}</button>
                 </div>
                 <div class="flex items-center gap-1 flex-shrink-0">
-                    <button class="edit-leave-day-btn icon-btn" title="Edit this leave entry">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.5L16.732 3.732z"></path></svg>
+                    <button class="edit-leave-day-btn icon-btn" title="Edit this leave entry" aria-label="${i18n.t('common.edit') || 'Edit'} ${leaveDate.formatted}">
+                        <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.5L16.732 3.732z"></path></svg>
                     </button>
-                    <button class="delete-leave-day-btn icon-btn text-red-500 hover:text-red-700 dark:text-red-500 dark:hover:text-red-700" title="Delete this leave entry">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                    <button class="delete-leave-day-btn icon-btn text-red-500 hover:text-red-700 dark:text-red-500 dark:hover:text-red-700" title="Delete this leave entry" aria-label="${i18n.t('common.delete') || 'Delete'} ${leaveDate.formatted}">
+                        <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
                     </button>
                 </div>
             </div>
@@ -3909,8 +3925,8 @@ function renderLeaveCustomizationModal() {
                         <button type="button" class="toggle-btn relative z-10 w-1/2 h-full text-center text-xs font-semibold" data-value="full" data-i18n="tracker.full">${i18n.t('tracker.full')}</button>
                         <button type="button" class="toggle-btn relative z-10 w-1/2 h-full text-center text-xs font-semibold" data-value="half" data-i18n="tracker.half">${i18n.t('tracker.half')}</button>
                     </div>
-                    <button class="delete-leave-day-btn text-red-500 hover:text-red-700 p-2 flex-shrink-0" title="Remove this day">
-                        <i class="fas fa-trash-alt"></i>
+                    <button class="delete-leave-day-btn text-red-500 hover:text-red-700 p-2 flex-shrink-0" title="Remove this day" aria-label="${i18n.t('common.delete') || 'Remove this day'}">
+                        <i aria-hidden="true" class="fas fa-trash-alt"></i>
                     </button>
                 </div>
             </div>
@@ -4163,12 +4179,12 @@ function renderTeamSection() {
                     <div class="text-center">
                         <div class="room-code text-sm sm:text-base">
                             <span>${state.currentTeam}</span>
-                            <button id="copy-room-code-btn" class="icon-btn hover:border hover:border-white ms-2" title="${i18n.t('team.copyCode')}">
-                                <i class="fa-regular fa-copy text-white"></i>
+                            <button id="copy-room-code-btn" class="icon-btn hover:border hover:border-white ms-2" title="${i18n.t('team.copyCode')}" aria-label="${i18n.t('team.copyCode') || 'Copy room code'}">
+                                <i aria-hidden="true" class="fa-regular fa-copy text-white"></i>
                             </button>
                             ${(isAdmin || isSuperAdmin) ? html`
-                            <button id="open-edit-room-code-btn" class="icon-btn hover:border hover:border-white ms-1" title="${i18n.t('team.editRoomCode') || 'Edit Room Code'}">
-                                <i class="fa-solid fa-pencil text-white text-xs"></i>
+                            <button id="open-edit-room-code-btn" class="icon-btn hover:border hover:border-white ms-1" title="${i18n.t('team.editRoomCode') || 'Edit Room Code'}" aria-label="${i18n.t('team.editRoomCode') || 'Edit Room Code'}">
+                                <i aria-hidden="true" class="fa-solid fa-pencil text-white text-xs"></i>
                             </button>
                             ` : ''}
                         </div>
@@ -4780,13 +4796,13 @@ function renderTeamDashboard() {
     if (!isWeekView) {
         const firstDay = new Date(state.teamDashboardStartDate.getFullYear(), state.teamDashboardStartDate.getMonth(), 1).getDay();
         for (let i = 0; i < firstDay; i++) {
-            emptyCellsBeforeTemplates.push(html`<div class="calendar-day-cell other-month"><div class="calendar-day-content"></div></div>`);
+            emptyCellsBeforeTemplates.push(html`<div class="calendar-day-cell other-month" aria-hidden="true"><div class="calendar-day-content"></div></div>`);
         }
 
         const totalCells = firstDay + numDays;
         const remainingCells = Math.ceil(totalCells / 7) * 7 - totalCells;
         for (let i = 0; i < remainingCells; i++) {
-            emptyCellsAfterTemplates.push(html`<div class="calendar-day-cell other-month"><div class="calendar-day-content"></div></div>`);
+            emptyCellsAfterTemplates.push(html`<div class="calendar-day-cell other-month" aria-hidden="true"><div class="calendar-day-content"></div></div>`);
         }
     }
 
@@ -4810,8 +4826,10 @@ function renderTeamDashboard() {
         if (isSunday) classes.push('is-sunday');
         if (isToday) classes.push('is-today');
 
+        const teamDayLabel = date.toLocaleDateString(i18n?.currentLang || undefined, { weekday: 'short', month: 'short', day: 'numeric' }) + (dayLeaves.length > 0 ? `, ${dayLeaves.length} members on leave` : '');
+
         return html`
-            <div class="${classes.join(' ')}" data-dashboard-date="${dateKey}">
+            <div class="${classes.join(' ')}" data-dashboard-date="${dateKey}" role="button" tabindex="0" aria-label="${teamDayLabel}">
                 <div class="calendar-day-content pointer-events-none">
                     <div class="day-number" style="${isSunday ? 'color: #ef4444' : ''}">${date.getDate()}</div>
                     ${indicatorsTemplate}
@@ -4955,8 +4973,8 @@ function renderTeamDashboard() {
                         </div>
                         ` : html``}
                         ${canRemove ? html`
-                        <button class="remove-member-btn px-3 py-1.5 text-xs font-semibold bg-red-100 hover:bg-red-200 dark:bg-red-900/50 dark:hover:bg-red-900/70 text-red-600 dark:text-red-300 rounded-full transition-all active:scale-95 flex items-center gap-1.5 whitespace-nowrap flex-shrink-0 shadow-sm" title="${i18n.t('team.removeMember') || 'Remove Member'}" data-remove-member-id="${member.userId}" data-remove-member-name="${displayName}">
-                            <i class="fa-solid fa-circle-xmark text-xs"></i>
+                        <button class="remove-member-btn px-3 py-1.5 text-xs font-semibold bg-red-100 hover:bg-red-200 dark:bg-red-900/50 dark:hover:bg-red-900/70 text-red-600 dark:text-red-300 rounded-full transition-all active:scale-95 flex items-center gap-1.5 whitespace-nowrap flex-shrink-0 shadow-sm" title="${i18n.t('team.removeMember') || 'Remove Member'}" aria-label="${i18n.t('team.removeMember') || 'Remove member'} ${displayName}" data-remove-member-id="${member.userId}" data-remove-member-name="${displayName}">
+                            <i aria-hidden="true" class="fa-solid fa-circle-xmark text-xs"></i>
                             <span>${i18n.t('common.remove') || 'Remove'}</span>
                         </button>
                         ` : html``}
@@ -6367,6 +6385,16 @@ async function confirmTimeSlots() {
         }
     });
 
+
+    DOM.calendarView?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            const cell = e.target.closest('.calendar-day-cell.current-month');
+            if (cell) {
+                e.preventDefault();
+                cell.click();
+            }
+        }
+    });
 
     DOM.calendarView?.addEventListener('click', (e) => {
         const cell = e.target.closest('.calendar-day-cell.current-month');

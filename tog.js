@@ -969,30 +969,34 @@ export function renderCalendar(preserveFocus = false) {
                      card.style.cssText = overlayStyle;
                 }
 
+                const cellDateLabel = currentLoopDate.toLocaleDateString(state.i18n?.currentLang || undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+
                 // Render card layout
                 card.innerHTML = `
                     <div class="day-header flex items-center justify-between">
                         <span class="${dayText}">${currentLoopDate.getDate()}</span>
-                        ${showTopTotalBadge ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-[#0071e3] text-white shadow-xs whitespace-nowrap font-mono" title="Total used: ${dailySum.toFixed(2)}">${dailySum.toFixed(2)} ${translatedTotalLabel}</span>` : ''}
+                        ${showTopTotalBadge ? `<span role="status" aria-label="Total: ${dailySum.toFixed(2)} ${translatedTotalLabel}" class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-[#0071e3] text-white shadow-xs whitespace-nowrap font-mono" title="Total used: ${dailySum.toFixed(2)}">${dailySum.toFixed(2)} ${translatedTotalLabel}</span>` : ''}
                     </div>
                     <div class="day-body relative flex items-center">
                         <input type="number" step="0.1"
                             data-key="${dateKey}" data-type="main"
+                            aria-label="${cellDateLabel} hours"
                             class="input-field bg-transparent border-none font-mono font-bold text-left text-[23px] leading-tight w-full text-slate-900 dark:text-white pr-8"
                             value="${val}" onchange="window.tog_handleInputChange('${dateKey}', this.value)">
-                        <button onclick="window.tog_insertValue('${dateKey}', 'main')" class="icon-btn w-5 h-5 flex items-center justify-center text-slate-400 dark:text-slate-500 opacity-40 hover:opacity-100 active:opacity-100 focus:opacity-100 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 absolute right-[10px] top-1/2 -translate-y-1/2 transition-all" title="Insert Memory">
+                        <button onclick="window.tog_insertValue('${dateKey}', 'main')" class="icon-btn w-5 h-5 flex items-center justify-center text-slate-400 dark:text-slate-500 opacity-40 hover:opacity-100 active:opacity-100 focus:opacity-100 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 absolute right-[10px] top-1/2 -translate-y-1/2 transition-all" title="Insert Memory" aria-label="Insert memory hours for ${cellDateLabel}">
                             <!-- lucide arrow-down-to-line replacement -->
-                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down-to-line w-3 h-3"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
+                            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down-to-line w-3 h-3"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
                         </button>
                     </div>
                     <div class="day-footer relative flex items-center">
                         <input type="number" step="0.1"
                             data-key="${dateKey}" data-type="bonus"
+                            aria-label="${cellDateLabel} bonus hours"
                             class="input-field bg-transparent border-none font-mono font-bold text-left text-xs w-full text-yellow-700 dark:text-yellow-500 placeholder-yellow-300 dark:placeholder-yellow-700 tog-bonus-input pr-6"
                             value="${bonusVal}" placeholder="-" onchange="window.tog_handleInputChange('${bonusKey}', this.value)">
-                        <button onclick="window.tog_insertValue('${bonusKey}', 'bonus')" class="icon-btn w-5 h-5 flex items-center justify-center text-yellow-600 dark:text-yellow-500 opacity-40 hover:opacity-100 active:opacity-100 focus:opacity-100 hover:text-yellow-700 dark:hover:text-yellow-400 hover:bg-yellow-100/80 dark:hover:bg-yellow-900/50 absolute right-1 top-1/2 -translate-y-1/2 transition-all" title="Insert Memory">
+                        <button onclick="window.tog_insertValue('${bonusKey}', 'bonus')" class="icon-btn w-5 h-5 flex items-center justify-center text-yellow-600 dark:text-yellow-500 opacity-40 hover:opacity-100 active:opacity-100 focus:opacity-100 hover:text-yellow-700 dark:hover:text-yellow-400 hover:bg-yellow-100/80 dark:hover:bg-yellow-900/50 absolute right-1 top-1/2 -translate-y-1/2 transition-all" title="Insert Memory" aria-label="Insert bonus hours for ${cellDateLabel}">
                             <!-- lucide arrow-down-to-line replacement -->
-                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down-to-line w-3 h-3"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
+                            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down-to-line w-3 h-3"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
                         </button>
                     </div>
                 `;
@@ -1020,6 +1024,8 @@ export function renderCalendar(preserveFocus = false) {
         }
 
         const statCard = document.createElement('div');
+        statCard.setAttribute('role', 'region');
+        statCard.setAttribute('aria-label', `Weekly summary: average ${weekAvg.toFixed(2)}, total ${weekTotal.toFixed(2)}`);
         statCard.className = "stats-card min-h-[100px] bg-slate-100/70 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden flex flex-col justify-between";
         statCard.innerHTML = `
             <div class="day-header flex items-center justify-between px-2 pt-1.5 min-h-[22px]">
