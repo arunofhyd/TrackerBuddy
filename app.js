@@ -828,7 +828,7 @@ function renderCalendarComponent(props) {
             }
         }
 
-        const isFullLeave = leaveData && leaveData.dayType === LEAVE_DAY_TYPES.FULL;
+        const isFullLeave = leaveData && leaveType && leaveData.dayType === LEAVE_DAY_TYPES.FULL;
         const isSunday = date.getDay() === 0;
 
         const formattedDateStr = date.toLocaleDateString(i18n?.currentLang || undefined, {
@@ -5098,6 +5098,12 @@ function renderTeamDashboard() {
 
     // Attach Calendar Cell Listeners
     DOM.teamDashboardContent.querySelectorAll('.calendar-day-cell.current-month').forEach(cell => {
+        cell.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                cell.click();
+            }
+        });
         cell.addEventListener('click', (e) => {
             const dateKey = cell.dataset.dashboardDate;
             if (!dateKey) return;
@@ -7396,22 +7402,17 @@ function setupModalAccessibility() {
             } else if (!isOpen && modal.dataset.a11yOpen) {
                 delete modal.dataset.a11yOpen;
                 // Return focus to whatever opened the modal
-                if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') {
+                if (lastFocusedBeforeModal && document.body.contains(lastFocusedBeforeModal) && typeof lastFocusedBeforeModal.focus === 'function') {
                     lastFocusedBeforeModal.focus();
-                    lastFocusedBeforeModal = null;
                 }
+                lastFocusedBeforeModal = null;
             }
         });
         observer.observe(modal, { attributes: true, attributeFilter: ['class'] });
 
-        // Trap Tab within the modal, and close on Escape.
+        // Trap Tab within the modal
         modal.addEventListener('keydown', (e) => {
             if (!modal.classList.contains('visible')) return;
-
-            if (e.key === 'Escape') {
-                modal.classList.remove('visible');
-                return;
-            }
 
             if (e.key === 'Tab') {
                 const focusable = getFocusable(modal);
@@ -7427,6 +7428,22 @@ function setupModalAccessibility() {
                 }
             }
         });
+    });
+
+    // Global Escape handler to reliably close any active modal
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            const visibleModals = document.querySelectorAll('.smooth-modal.visible, .spotlight-overlay.visible');
+            if (visibleModals.length > 0) {
+                const topModal = visibleModals[visibleModals.length - 1];
+                const closeBtn = topModal.querySelector('#close-help-btn, #tog-close-help-btn, .close-modal-btn, [id*="close"]');
+                if (closeBtn && typeof closeBtn.click === 'function') {
+                    closeBtn.click();
+                } else {
+                    topModal.classList.remove('visible');
+                }
+            }
+        }
     });
 }
 
