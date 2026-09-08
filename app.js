@@ -802,10 +802,10 @@ function renderCalendarComponent(props) {
         }
         const hasActivity = Object.keys(dayData).some(key => key !== '_userCleared' && key !== 'note' && key !== 'leave' && dayData[key].text?.trim());
         const leaveData = dayData.leave;
-
+        let leaveType = null;
         let leaveIndicator = html``;
         if (leaveData) {
-            const leaveType = leaveTypes.find(lt => lt.id === leaveData.typeId);
+            leaveType = leaveTypes.find(lt => lt.id === leaveData.typeId);
             if (leaveType) {
                 leaveIndicator = html`<div class="leave-indicator ${leaveData.dayType}-day" style="background-color: ${leaveType.color};"></div>`;
             }
