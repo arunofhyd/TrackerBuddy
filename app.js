@@ -169,6 +169,8 @@ function initUI() {
         editingLeaveTypeId: document.getElementById('editing-leave-type-id'),
         leaveNameInput: document.getElementById('leave-name-input'),
         leaveDaysInput: document.getElementById('leave-days-input'),
+        leaveCarryoverInput: document.getElementById('leave-carryover-input'),
+        annualTotalProjectedText: document.getElementById('annual-total-projected-text'),
         accrualModeFixedBtn: document.getElementById('accrual-mode-fixed-btn'),
         accrualModeMonthlyBtn: document.getElementById('accrual-mode-monthly-btn'),
         accrualFieldsContainer: document.getElementById('accrual-fields-container'),
@@ -178,6 +180,7 @@ function initUI() {
         accrualProjectedText: document.getElementById('accrual-projected-text'),
         standardDaysContainer: document.getElementById('standard-days-container'),
         limitLeaveToYearBtn: document.getElementById('limit-leave-to-year-btn'),
+        applyAllYearsHint: document.getElementById('apply-all-years-hint'),
         leaveColorPicker: document.getElementById('leave-color-picker'),
         deleteLeaveTypeBtn: document.getElementById('delete-leave-type-btn'),
         weekendOptionModal: document.getElementById('weekend-option-modal'),
@@ -2747,6 +2750,7 @@ function getEffectiveLeaveTypeConfig(lt, year) {
     return {
         ...lt,
         totalDays: override.totalDays !== undefined ? override.totalDays : lt.totalDays,
+        carryover: override.carryover !== undefined ? override.carryover : lt.carryover,
         accrual: override.accrual !== undefined ? override.accrual : lt.accrual
     };
 }
@@ -2850,6 +2854,36 @@ function updateAccrualPreview() {
     }
 }
 
+function updateAnnualTotalPreview() {
+    if (!DOM.annualTotalProjectedText) return;
+    const rawBase = parseFloat(DOM.leaveDaysInput?.value);
+    const carryover = Math.max(0, parseFloat(DOM.leaveCarryoverInput?.value) || 0);
+    if (!isNaN(rawBase) && carryover > 0) {
+        const total = parseFloat((rawBase + carryover).toFixed(2));
+        DOM.annualTotalProjectedText.textContent = i18n.t('tracker.annualTotalWithCarryover', {
+            total,
+            base: rawBase,
+            carryover
+        }) || `Total available: ${total} days (${rawBase} annual + ${carryover} carryover)`;
+        DOM.annualTotalProjectedText.classList.remove('hidden');
+    } else {
+        DOM.annualTotalProjectedText.classList.add('hidden');
+    }
+}
+
+function updateApplyAllYearsHint() {
+    if (!DOM.applyAllYearsHint) return;
+    const isEditing = Boolean(DOM.editingLeaveTypeId?.value);
+    const applyToAllYears = DOM.limitLeaveToYearBtn?.dataset.limited === 'true';
+    if (isEditing && applyToAllYears) {
+        const year = state.currentMonth.getFullYear();
+        DOM.applyAllYearsHint.textContent = i18n.t('tracker.applyAllYearsPastPreserved', { year }) || `Applies to ${year} & future years (past years preserved)`;
+        DOM.applyAllYearsHint.classList.remove('hidden');
+    } else {
+        DOM.applyAllYearsHint.classList.add('hidden');
+    }
+}
+
 function openLeaveTypeModal(leaveType = null) {
     state.previousActiveElement = document.activeElement;
     DOM.leaveTypeModal.classList.add('visible');
@@ -2857,30 +2891,37 @@ function openLeaveTypeModal(leaveType = null) {
         const year = state.currentMonth.getFullYear();
         const effectiveConfig = getEffectiveLeaveTypeConfig(leaveType, year);
         const totalDays = effectiveConfig.totalDays;
+        const carryover = Math.max(0, parseFloat(effectiveConfig.carryover) || 0);
         const accrual = effectiveConfig.accrual;
 
         DOM.leaveTypeModalTitle.dataset.i18n = 'editLeaveType';
         DOM.leaveTypeModalTitle.innerHTML = i18n.t('tracker.editLeaveType');
         DOM.editingLeaveTypeId.value = leaveType.id;
         DOM.leaveNameInput.value = leaveType.name;
-        DOM.leaveDaysInput.value = totalDays ?? '';
         selectColorInPicker(leaveType.color);
 
         if (accrual && accrual.enabled) {
             setLeaveModalAccrualMode('monthly');
+            DOM.leaveDaysInput.value = totalDays ?? '';
+            if (DOM.leaveCarryoverInput) DOM.leaveCarryoverInput.value = 0;
             if (DOM.accrualStartBalanceInput) DOM.accrualStartBalanceInput.value = accrual.startingBalance ?? 0;
             if (DOM.accrualMonthlyRateInput) DOM.accrualMonthlyRateInput.value = accrual.monthlyRate ?? 1;
             if (DOM.accrualDayInput) DOM.accrualDayInput.value = accrual.accrualDay ?? 1;
             updateAccrualPreview();
         } else {
             setLeaveModalAccrualMode('fixed');
+            const numericTotal = parseFloat(totalDays);
+            DOM.leaveDaysInput.value = !isNaN(numericTotal) ? Math.max(0, parseFloat((numericTotal - carryover).toFixed(2))) : '';
+            if (DOM.leaveCarryoverInput) DOM.leaveCarryoverInput.value = carryover;
             if (DOM.accrualStartBalanceInput) DOM.accrualStartBalanceInput.value = 0;
             if (DOM.accrualMonthlyRateInput) DOM.accrualMonthlyRateInput.value = 1;
             if (DOM.accrualDayInput) DOM.accrualDayInput.value = 1;
+            updateAnnualTotalPreview();
         }
 
         // By default, changes are year-specific. User must click "Apply to all years" to make global changes.
         DOM.limitLeaveToYearBtn.dataset.limited = 'false';
+        updateApplyAllYearsHint();
         DOM.deleteLeaveTypeBtn.classList.remove('hidden');
     } else {
         DOM.leaveTypeModalTitle.dataset.i18n = 'addNewLeaveType';
@@ -2888,15 +2929,18 @@ function openLeaveTypeModal(leaveType = null) {
         DOM.editingLeaveTypeId.value = '';
         DOM.leaveNameInput.value = '';
         DOM.leaveDaysInput.value = '';
+        if (DOM.leaveCarryoverInput) DOM.leaveCarryoverInput.value = 0;
         selectColorInPicker(null);
 
         setLeaveModalAccrualMode('fixed');
         if (DOM.accrualStartBalanceInput) DOM.accrualStartBalanceInput.value = 0;
         if (DOM.accrualMonthlyRateInput) DOM.accrualMonthlyRateInput.value = 1;
         if (DOM.accrualDayInput) DOM.accrualDayInput.value = 1;
+        updateAnnualTotalPreview();
 
         // By default, creating a leave type is year-specific.
         DOM.limitLeaveToYearBtn.dataset.limited = 'false';
+        updateApplyAllYearsHint();
         DOM.deleteLeaveTypeBtn.classList.add('hidden');
     }
     DOM.leaveNameInput.focus();
@@ -2937,6 +2981,7 @@ async function saveLeaveType() {
     const isAccrualEnabled = currentLeaveModalMode === 'monthly';
 
     let totalDays;
+    let carryoverData = null;
     let accrualData = null;
 
     if (isAccrualEnabled) {
@@ -2958,7 +3003,10 @@ async function saveLeaveType() {
         };
         totalDays = parseFloat((startBalance + (12 * monthlyRate)).toFixed(2));
     } else {
-        totalDays = parseFloat(DOM.leaveDaysInput.value);
+        const baseDays = parseFloat(DOM.leaveDaysInput.value);
+        const carryover = Math.max(0, parseFloat(DOM.leaveCarryoverInput?.value) || 0);
+        totalDays = !isNaN(baseDays) ? parseFloat((baseDays + carryover).toFixed(2)) : NaN;
+        carryoverData = carryover > 0 ? carryover : null;
         accrualData = { enabled: false };
     }
 
@@ -2994,23 +3042,40 @@ async function saveLeaveType() {
         globalLeaveType.color = color;
 
         if (applyToAllYears) {
-            // Remove limitYear property if it exists to make it global
-            if (globalLeaveType.limitYear) {
-                delete globalLeaveType.limitYear;
-            }
-
-            // Apply changes to totalDays & accrual globally
-            globalLeaveType.totalDays = totalDays;
-            if (accrualData && accrualData.enabled) {
-                globalLeaveType.accrual = accrualData;
-            } else {
-                delete globalLeaveType.accrual;
-            }
-
-            // Since it's applied globally, remove all year-specific totalDays & accrual overrides for this leave type
+            // Preserve existing configuration for past years (< currentYear) before updating global defaults
             Object.keys(updatedYearlyData).forEach(y => {
-                if (updatedYearlyData[y].leaveOverrides && updatedYearlyData[y].leaveOverrides[id]) {
+                const yearNum = parseInt(y, 10);
+                if (isNaN(yearNum)) return;
+
+                if (yearNum < currentYear) {
+                    if (!updatedYearlyData[y].leaveOverrides) {
+                        updatedYearlyData[y].leaveOverrides = {};
+                    }
+                    const existingOverride = updatedYearlyData[y].leaveOverrides[id] || {};
+
+                    if (globalLeaveType.limitYear && globalLeaveType.limitYear !== yearNum) {
+                        // Leave type did not exist in this past year; keep it hidden there
+                        updatedYearlyData[y].leaveOverrides[id] = {
+                            ...existingOverride,
+                            hidden: true
+                        };
+                    } else if (!existingOverride.hidden) {
+                        const snapshottedOverride = { ...existingOverride };
+                        if (snapshottedOverride.totalDays === undefined && globalLeaveType.totalDays !== undefined) {
+                            snapshottedOverride.totalDays = globalLeaveType.totalDays;
+                        }
+                        if (snapshottedOverride.carryover === undefined && globalLeaveType.carryover !== undefined) {
+                            snapshottedOverride.carryover = globalLeaveType.carryover;
+                        }
+                        if (snapshottedOverride.accrual === undefined && globalLeaveType.accrual !== undefined) {
+                            snapshottedOverride.accrual = JSON.parse(JSON.stringify(globalLeaveType.accrual));
+                        }
+                        updatedYearlyData[y].leaveOverrides[id] = snapshottedOverride;
+                    }
+                } else if (updatedYearlyData[y].leaveOverrides && updatedYearlyData[y].leaveOverrides[id]) {
+                    // For currentYear & future years, remove year-specific overrides so they inherit the new global config
                     delete updatedYearlyData[y].leaveOverrides[id].totalDays;
+                    delete updatedYearlyData[y].leaveOverrides[id].carryover;
                     delete updatedYearlyData[y].leaveOverrides[id].accrual;
                     // If override object is empty (and not hidden), clean it up
                     if (Object.keys(updatedYearlyData[y].leaveOverrides[id]).length === 0) {
@@ -3018,6 +3083,24 @@ async function saveLeaveType() {
                     }
                 }
             });
+
+            // Remove limitYear property if it exists to make it global for current & future years
+            if (globalLeaveType.limitYear) {
+                delete globalLeaveType.limitYear;
+            }
+
+            // Apply changes to totalDays, carryover & accrual globally
+            globalLeaveType.totalDays = totalDays;
+            if (carryoverData !== null) {
+                globalLeaveType.carryover = carryoverData;
+            } else {
+                delete globalLeaveType.carryover;
+            }
+            if (accrualData && accrualData.enabled) {
+                globalLeaveType.accrual = accrualData;
+            } else {
+                delete globalLeaveType.accrual;
+            }
         } else {
             // Default logic: Changes apply to current year only
             if (!updatedYearlyData[currentYear]) {
@@ -3032,6 +3115,11 @@ async function saveLeaveType() {
 
             // Set override for this year specifically
             updatedYearlyData[currentYear].leaveOverrides[id].totalDays = totalDays;
+            if (carryoverData !== null) {
+                updatedYearlyData[currentYear].leaveOverrides[id].carryover = carryoverData;
+            } else {
+                delete updatedYearlyData[currentYear].leaveOverrides[id].carryover;
+            }
             if (accrualData && accrualData.enabled) {
                 updatedYearlyData[currentYear].leaveOverrides[id].accrual = accrualData;
             } else {
@@ -3041,6 +3129,9 @@ async function saveLeaveType() {
     } else {
         // Adding a new leave type
         const newLeaveType = { id, name, totalDays, color };
+        if (carryoverData !== null) {
+            newLeaveType.carryover = carryoverData;
+        }
         if (accrualData && accrualData.enabled) {
             newLeaveType.accrual = accrualData;
         }
@@ -3060,6 +3151,9 @@ async function saveLeaveType() {
             }
 
             updatedYearlyData[currentYear].leaveOverrides[id].totalDays = totalDays;
+            if (carryoverData !== null) {
+                updatedYearlyData[currentYear].leaveOverrides[id].carryover = carryoverData;
+            }
             if (accrualData && accrualData.enabled) {
                 updatedYearlyData[currentYear].leaveOverrides[id].accrual = accrualData;
             }
@@ -3083,20 +3177,28 @@ async function saveLeaveType() {
 
         // Use granular update if possible
         if (state.isOnlineMode && state.userId) {
-            const updates = {};
-            const leaveTypesUpdate = { leaveTypes: newLeaveTypes };
-
-            // Construct granular updates for leaveOverrides
-            if (updatedYearlyData[currentYear]?.leaveOverrides) {
-               updates[`yearlyData.${currentYear}.leaveOverrides`] = updatedYearlyData[currentYear].leaveOverrides;
-            }
+            const partialUpdate = {
+                leaveTypes: newLeaveTypes,
+                lastUpdated: timestamp
+            };
 
             const dataToSave = {
                 leaveTypes: newLeaveTypes,
                 lastUpdated: timestamp
             };
 
-            if (updatedYearlyData[currentYear]) {
+            if (applyToAllYears) {
+                dataToSave.yearlyData = {};
+                Object.keys(updatedYearlyData).forEach(y => {
+                    if (updatedYearlyData[y]?.leaveOverrides !== undefined) {
+                        partialUpdate[`yearlyData.${y}.leaveOverrides`] = updatedYearlyData[y].leaveOverrides;
+                        dataToSave.yearlyData[y] = {
+                            leaveOverrides: updatedYearlyData[y].leaveOverrides
+                        };
+                    }
+                });
+            } else if (updatedYearlyData[currentYear]) {
+                partialUpdate[`yearlyData.${currentYear}.leaveOverrides`] = updatedYearlyData[currentYear].leaveOverrides || {};
                 dataToSave.yearlyData = {
                     [currentYear]: {
                         leaveOverrides: updatedYearlyData[currentYear].leaveOverrides || {}
@@ -3104,10 +3206,9 @@ async function saveLeaveType() {
                 };
             }
 
-            // We use setDoc with merge: true, which is fine for leaveTypes (array replacement)
-            // and fine for leaveOverrides (map merge).
-            // Crucially, we are NOT including 'activities' in dataToSave, so concurrent activity edits are safe.
-            await saveDataToFirestore(dataToSave);
+            // Use partialUpdate (updateDoc) so cleared leaveOverrides keys are replaced cleanly
+            // without touching 'activities' in any year.
+            await saveDataToFirestore(dataToSave, partialUpdate);
         } else {
             saveDataToLocalStorage({
                 yearlyData: updatedYearlyData,
@@ -6163,9 +6264,12 @@ async function confirmTimeSlots() {
     DOM.limitLeaveToYearBtn?.addEventListener('click', () => {
         const isLimited = DOM.limitLeaveToYearBtn.dataset.limited === 'true';
         DOM.limitLeaveToYearBtn.dataset.limited = !isLimited;
+        updateApplyAllYearsHint();
     });
     DOM.accrualModeFixedBtn?.addEventListener('click', () => setLeaveModalAccrualMode('fixed'));
     DOM.accrualModeMonthlyBtn?.addEventListener('click', () => setLeaveModalAccrualMode('monthly'));
+    DOM.leaveDaysInput?.addEventListener('input', updateAnnualTotalPreview);
+    DOM.leaveCarryoverInput?.addEventListener('input', updateAnnualTotalPreview);
     DOM.accrualStartBalanceInput?.addEventListener('input', updateAccrualPreview);
     DOM.accrualMonthlyRateInput?.addEventListener('input', updateAccrualPreview);
     DOM.accrualDayInput?.addEventListener('input', updateAccrualPreview);
